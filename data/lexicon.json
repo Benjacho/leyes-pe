@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-10",
+  "terms": [
+    {
+      "id": "uit",
+      "termino": "Unidad Impositiva Tributaria (UIT)",
+      "definicion": "Valor de referencia en soles fijado anualmente por decreto supremo para determinar impuestos, infracciones, multas y umbrales legales.",
+      "ancla": {
+        "norma": "DS-133-2013-EF",
+        "art": "TP-XV",
+        "needle": "La Unidad Impositiva Tributaria (UIT) es un valor de referencia"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "PeLaw.Logic (cantidades tipadas)"
+    },
+    {
+      "id": "tuo",
+      "termino": "Texto Único Ordenado (TUO)",
+      "definicion": "Compilación oficial aprobada por decreto supremo que integra y renumera una ley con sus modificatorias vigentes sin crear normas nuevas.",
+      "ancla": {
+        "norma": "DS-006-2026-JUS",
+        "art": "1",
+        "needle": "Son actos administrativos"
+      },
+      "nota_ancla": "Ejemplo vivo en el corpus: D.S. N.° 006-2026-JUS (TUO de la Ley N.° 27444), que derogó al D.S. N.° 004-2019-JUS y restauró la numeración hasta el art. 244.",
+      "nivel": "L1",
+      "nodo_ontologia": "Law (consolidación normativa)"
+    },
+    {
+      "id": "ley-organica",
+      "termino": "Ley orgánica",
+      "definicion": "Ley aprobada por mayoría absoluta del Congreso que regula la estructura y el funcionamiento de las entidades del Estado; comparte rango de ley con la ley ordinaria.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "106",
+        "needle": "Mediante leyes orgánicas se regulan la estructura y el funcionamiento"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "Tier.rangoLey"
+    },
+    {
+      "id": "decreto-legislativo",
+      "termino": "Decreto legislativo",
+      "definicion": "Norma con rango y fuerza de ley dictada por el Poder Ejecutivo previa delegación expresa del Congreso sobre materia y plazo determinados.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "104",
+        "needle": "puede delegar en el Poder Ejecutivo la facultad de legislar, mediante decretos legislativos"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "Tier.rangoLey"
+    },
+    {
+      "id": "decreto-urgencia",
+      "termino": "Decreto de urgencia",
+      "definicion": "Medida extraordinaria con fuerza de ley dictada por el Presidente de la República en materia económica y financiera cuando lo requiere el interés nacional.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "118",
+        "needle": "mediante decretos de urgencia con fuerza de ley, en materia económica y financiera"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "Tier.rangoLey"
+    },
+    {
+      "id": "decreto-supremo",
+      "termino": "Decreto supremo",
+      "definicion": "Norma reglamentaria de carácter general dictada por el Poder Ejecutivo; desarrolla la ley sin transgredirla ni desnaturalizarla.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "118",
+        "needle": "reglamentar las leyes sin transgredirlas ni desnaturalizarlas"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "Tier.decretoSupremo"
+    },
+    {
+      "id": "resolucion-ministerial",
+      "termino": "Resolución ministerial",
+      "definicion": "Disposición sectorial dictada por un ministro de Estado dentro de las competencias de su cartera; está subordinada a la ley y al decreto supremo.",
+      "ancla": {
+        "norma": "LEY-29158",
+        "art": "25",
+        "needle": "El Ministro de Estado, con arreglo a la Constitución Política del Perú"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "Tier.resolucionMinisterial"
+    },
+    {
+      "id": "ordenanza-regional",
+      "termino": "Ordenanza regional",
+      "definicion": "Norma con rango de ley en su circunscripción emitida por el Consejo Regional; su relación con decretos nacionales es de competencia, no de jerarquía.",
+      "ancla": {
+        "norma": "LEY-27867",
+        "art": "38",
+        "needle": "Las Ordenanzas Regionales norman asuntos de carácter general"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "Scope.regional + Tier.rangoLey"
+    },
+    {
+      "id": "silencio-positivo",
+      "termino": "Silencio administrativo positivo",
+      "definicion": "Regla por la cual la solicitud del administrado se entiende aprobada si la entidad no resuelve dentro del plazo legal en procedimientos de evaluación previa.",
+      "ancla": {
+        "norma": "DS-006-2026-JUS",
+        "art": "33",
+        "needle": "están sujetos a silencio positivo"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "Procedimiento administrativo (TUO LPAG)"
+    },
+    {
+      "id": "silencio-negativo",
+      "termino": "Silencio administrativo negativo",
+      "definicion": "Regla excepcional en materias sensibles (salud, ambiente, recursos naturales, defensa) que permite al administrado impugnar ante la falta de respuesta oportuna.",
+      "ancla": {
+        "norma": "DS-006-2026-JUS",
+        "art": "34",
+        "needle": "el silencio negativo es aplicable en aquellos casos"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "Procedimiento administrativo (TUO LPAG)"
+    },
+    {
+      "id": "tipicidad",
+      "termino": "Principio de tipicidad sancionadora",
+      "definicion": "Solo son sancionables las conductas previstas expresamente como infracciones en norma con rango de ley, sin interpretación extensiva ni analogía.",
+      "ancla": {
+        "norma": "DS-006-2026-JUS",
+        "art": "230",
+        "needle": "Tipicidad.- Solo constituyen conductas sancionables administrativamente"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "Potestad sancionadora + STC 00020-2015-PI/TC"
+    },
+    {
+      "id": "dictamen",
+      "termino": "Dictamen de comisión",
+      "definicion": "Pronunciamiento técnico y político previo de una comisión dictaminadora sobre un proyecto de ley; requisito constitucional antes de pasar a votación en cámara.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "105",
+        "needle": "previamente aprobado por las respectivas comisiones dictaminadoras"
+      },
+      "nivel": "L0",
+      "nodo_ontologia": "Ciclo bicameral SPLey (stage_rank 2)"
+    },
+    {
+      "id": "texto-sustitutorio",
+      "termino": "Texto sustitutorio",
+      "definicion": "Fórmula legal consolidada presentada en comisión o durante el debate del Pleno que reemplaza al texto original del proyecto de ley sometido a votación.",
+      "ancla": null,
+      "nota_ancla": "Definido operativamente en el Reglamento del Congreso y detectado en SPLey mediante FORMULA_MARKER_RE en py/congreso_ci.py (stage_rank 4).",
+      "nivel": "L0",
+      "nodo_ontologia": "Ciclo bicameral SPLey (stage_rank 4)"
+    },
+    {
+      "id": "autografa",
+      "termino": "Autógrafa de ley",
+      "definicion": "Texto final aprobado por el Parlamento y enviado al Presidente de la República para su promulgación u observación dentro de un plazo de quince días útiles.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "108",
+        "needle": "para su promulgación dentro de un plazo de quince días"
+      },
+      "nivel": "L0",
+      "nodo_ontologia": "Ciclo bicameral SPLey (EC_AUTOGRAFA)"
+    },
+    {
+      "id": "observacion-presidencial",
+      "termino": "Observación presidencial",
+      "definicion": "Facultad del Presidente de la República para devolver total o parcialmente una autógrafa al Congreso antes de promulgarla, reabriendo el debate parlamentario.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "108",
+        "needle": "tiene observaciones que hacer sobre el todo o una parte de la ley aprobada"
+      },
+      "nivel": "L0",
+      "nodo_ontologia": "Ciclo bicameral SPLey (retorno a activo)"
+    },
+    {
+      "id": "efectos-diferidos",
+      "termino": "Vigencia diferida (vacatio legis / sententiae)",
+      "definicion": "Postergación expresa de la entrada en vigor de una ley o de los efectos de una sentencia del TC hasta una fecha o condición posterior a su publicación.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "109",
+        "needle": "disposición contraria de la misma ley que posterga su vigencia"
+      },
+      "nivel": "L2",
+      "nodo_ontologia": "PIRuling.effectiveFrom"
+    },
+    {
+      "id": "derogacion",
+      "termino": "Derogación",
+      "definicion": "Pérdida de vigencia de una norma dispuesta por otra norma posterior de igual o mayor rango; es distinta de la expulsión judicial por inconstitucionalidad.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "103",
+        "needle": "La ley se deroga sólo por otra ley"
+      },
+      "nivel": "L3",
+      "nodo_ontologia": "Repeal + Status.repealed"
+    },
+    {
+      "id": "no-reviviscencia",
+      "termino": "No reviviscencia",
+      "definicion": "Regla constitucional y civil según la cual derogar o declarar inconstitucional una ley derogatoria no devuelve vigencia a las normas que esta había derogado antes.",
+      "ancla": {
+        "norma": "LEY-31307",
+        "art": "82",
+        "needle": "no recobran vigencia las disposiciones legales que ella hubiera derogado"
+      },
+      "ancla_secundaria": {
+        "norma": "DL-295",
+        "art": "TP-I",
+        "needle": "Por la derogación de una ley no recobran vigencia las que ella hubiere derogado"
+      },
+      "nivel": "L3",
+      "nodo_ontologia": "PeLaw.TC.no_revival_when_repealer_expelled"
+    },
+    {
+      "id": "precedente-vinculante",
+      "termino": "Precedente vinculante del TC",
+      "definicion": "Regla normativa expresa fijada en una sentencia del Tribunal Constitucional con efecto obligatorio general; desde julio de 2021 exige cinco votos conformes del Pleno.",
+      "ancla": {
+        "norma": "LEY-31307",
+        "art": "TP-VI",
+        "needle": "Precedente vinculante"
+      },
+      "nivel": "L3",
+      "nodo_ontologia": "PrecRule + PrecGraph.bindingAt"
+    },
+    {
+      "id": "control-difuso",
+      "termino": "Control difuso de constitucionalidad",
+      "definicion": "Deber de los jueces de preferir la Constitución sobre una ley incompatible al resolver un caso concreto; inaplica la norma solo entre las partes y no la expulsa del ordenamiento.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "138",
+        "needle": "los jueces prefieren la primera"
+      },
+      "nivel": "L3",
+      "nodo_ontologia": "ProcKind.pa (fuera de PIRuling)"
+    },
+    {
+      "id": "control-concentrado",
+      "termino": "Control concentrado (proceso de inconstitucionalidad)",
+      "definicion": "Facultad exclusiva del Tribunal Constitucional para expulsar total o parcialmente una norma con rango de ley con cinco votos conformes; rige al día siguiente de El Peruano.",
+      "ancla": {
+        "norma": "LEY-28301",
+        "art": "5",
+        "needle": "casos en los que se exigen cinco votos conformes"
+      },
+      "ancla_secundaria": {
+        "norma": "CON-1993",
+        "art": "204",
+        "needle": "Al día siguiente de la publicación, dicha norma queda sin efecto"
+      },
+      "nivel": "L3",
+      "nodo_ontologia": "PIRuling + PeLaw.TC.expel_requires_quorum"
+    },
+    {
+      "id": "conexidad",
+      "termino": "Inconstitucionalidad por conexidad",
+      "definicion": "Extensión expresa de una declaración de inconstitucionalidad a otros preceptos vinculados por conexión o consecuencia; siempre exige una declaración principal válida.",
+      "ancla": {
+        "norma": "LEY-31307",
+        "art": "77",
+        "needle": "debe extenderse por conexión o consecuencia"
+      },
+      "nivel": "L3",
+      "nodo_ontologia": "Count.conexidad + PIRuling.wf"
+    },
+    {
+      "id": "iniciativa-gasto",
+      "termino": "Prohibición de iniciativa de gasto parlamentaria",
+      "definicion": "Límite constitucional que impide a los parlamentarios crear o aumentar gastos públicos, salvo en lo relativo al presupuesto propio del Congreso.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "79",
+        "needle": "no tienen iniciativa para crear ni aumentar gastos públicos"
+      },
+      "nivel": "L1",
+      "nodo_ontologia": "Linter check 6 (Riesgo legislativo)"
+    },
+    {
+      "id": "libertad-contractual",
+      "termino": "Libertad contractual y santidad de contratos",
+      "definicion": "Garantía constitucional según la cual los términos contractuales válidamente pactados no pueden ser modificados por leyes ni otras disposiciones posteriores.",
+      "ancla": {
+        "norma": "CON-1993",
+        "art": "62",
+        "needle": "Los términos contractuales no pueden ser modificados por leyes"
+      },
+      "nivel": "L1",
+      "nodo_ontologia": "Linter check 6 (Riesgo legislativo)"
+    }
+  ]
+}

@@ -87,7 +87,7 @@ class TestZipShape(unittest.TestCase):
 
     def test_required_top_level_files(self):
         files = vault_files()
-        for rel in ("README.md", "00 Inicio.md", "TC/Precedentes.md", "vault-manifest.json"):
+        for rel in ("README.md", "00 Inicio.md", "Ontologia.md", "Lexicon.md", "TC/Precedentes.md", "vault-manifest.json"):
             self.assertIn(rel, files)
         for rel in (".obsidian/app.json", ".obsidian/core-plugins.json", ".obsidian/graph.json"):
             self.assertIn(rel, files)

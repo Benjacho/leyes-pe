@@ -346,6 +346,8 @@ FEED_OUT = WEB / "congreso" / "feed.xml"
 THEOREM_LOCS = DATA / "theorem_locs.json"
 TC_OUT = WEB / "tc.json"
 TC_HTML = WEB / "tc.html"
+VAULT_HTML = WEB / "vault.html"
+VAULT_INDEX = WEB / "vault-index.json"
 EXPORT_SCRIPT = ROOT / "py" / "export_dataset.py"
 RELEASE_TAG = "v0.4.0"
 RELEASE_URL = f"{REPO_URL}/releases/tag/{RELEASE_TAG}"
@@ -358,16 +360,17 @@ RELEASE_VAULT_BYTES = 2_720_000
 CLI_CMD = "uvx leyes-pe lint --preset ley-32069"
 CHANGELOG_HTML = WEB / "changelog.html"
 CHANGELOG_TITLE = "Changelog · leyes-pe"
-NAV = (("/mapa", "Mapa"), ("/tc", "TC"), ("/congreso", "Congreso"), ("/lint", "Linter"), ("/changelog", "Changelog"))
+NAV = (("/mapa", "Mapa"), ("/vault", "Vault"), ("/tc", "TC"), ("/congreso", "Congreso"), ("/lint", "Linter"))
 TOPBARS = {
     "web/index.html": {"current": ""},
     "web/mapa.html": {"current": "/mapa", "png": ("m-png", "Descargar PNG de 1200 por 675 píxeles")},
+    "web/vault.html": {"current": "/vault"},
     "web/tc.html": {"current": "/tc"},
     "web/congreso.html": {"current": "/congreso", "rss": True},
     "web/congreso/mapa.html": {"current": "/congreso", "rss": True,
                                "png": ("cgx-png", "Descargar PNG de 1200 por 675 píxeles de la escala activa")},
     "web/lint.html": {"current": "/lint"},
-    "web/changelog.html": {"current": "/changelog"},
+    "web/changelog.html": {"current": ""},
 }
 CG_HOME_ROWS = {
     "PL_MAPE_4": ("Ley MAPE", "Art. 307-A tipifica minería sin exigir ilicitud"),
@@ -3171,6 +3174,12 @@ def render_sitemap(snap_iso: str, congreso_iso: str) -> str:
         "    <priority>0.9</priority>\n"
         "  </url>\n"
         "  <url>\n"
+        f"    <loc>{SITE}/vault</loc>\n"
+        f"    <lastmod>{snap_iso}</lastmod>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>0.9</priority>\n"
+        "  </url>\n"
+        "  <url>\n"
         f"    <loc>{SITE}/tc</loc>\n"
         f"    <lastmod>{snap_iso}</lastmod>\n"
         "    <changefreq>weekly</changefreq>\n"
@@ -3242,6 +3251,7 @@ def render_llms_txt(K: dict, cases: list[dict], CG: dict, full: bool = False) ->
 
 - [Observatorio y casos críticos]({SITE}/): portada en cinco capítulos: 6 casos verificados con calculadora interactiva de multas del art. 89 de la Ley N.° 32069 y la jerarquía normativa en Lean 4, issue tracker del Congreso ({K['cg_issue_range']}), herramientas (linter, vault de Obsidian y CLI), explorador de {K['published_total']} hallazgos confiables ({K['holds_total']} señales de extracción retenidas detrás de toggle) y metodología con preguntas frecuentes.
 - [El plano de la legislación peruana]({SITE}/mapa): visualización interactiva de las {K['laws_total']} normas y {K['articles_total']} artículos en un solo plano, con arcos de remisiones vigentes y rotas, celdas fantasma y descarga PNG 1200x675.
+- [Bóveda normativa en Markdown]({SITE}/vault): visor web tipo Obsidian sobre las {K['vault_notes']} notas Markdown (85 normas, 11,029 artículos verbatim, 2,817 remisiones probadas en Lean 4, fallos TC y choques del Congreso) con grafo local, backlinks y consumo directo para agentes vía [`/ontologia.md`]({SITE}/ontologia.md), [`/lexicon.md`]({SITE}/lexicon.md) y [`/md/index.md`]({SITE}/md/index.md) (rutas en minúsculas ASCII, `text/markdown; charset=utf-8`; ej. `/md/normas/ley-32069.md`). Para consultar un artículo puntual sin descargar normas largas, usa `uvx leyes-pe ref <LEY> <ART>`.
 - [Tribunal Constitucional en Lean 4]({SITE}/tc): mapa interactivo de 12 fallos verificados con SHA-256 de tc.gob.pe frente al SPIJ, cronología de los 57 precedentes vinculantes (Informe 023-2025-MGS, 5 aristas y quiebre de 5 votos de julio 2021) y auditoría de 63 notas de inconstitucionalidad en 13 normas vigentes del SPIJ ({K['theorems_tc']} teoremas en PeLaw.TC y PeLaw.TCCases).
 - [Monitor del Congreso 2026-2031]({SITE}/congreso): censo bicameral de {K['cg_census']} expedientes, {K['cg_scanned']} proyectos activos escaneados y {K['cg_findings']} choques verificados palabra por palabra contra la Constitución y las leyes vigentes del SPIJ, con fichas citables, filtros por cámara, estado, bancada, categoría y severidad, y tarjetas PNG 1200x675.
 - [Mapa del Congreso 2026-2031]({SITE}/congreso/mapa): mapa interactivo a pantalla completa con dos escalas: los {K['cg_scanned']} proyectos activos con {K['cg_findings']} arcos de choque hacia {K['cg_norms']} normas vigentes del SPIJ, y el [censo completo de {K['cg_census']} expedientes]({SITE}/congreso/mapa?escala=censo) (un trazo por expediente, agrupados por cámara y etapa), con fichas citables, búsqueda en todo el censo y descarga PNG 1200x675.
@@ -4113,13 +4123,13 @@ def render_tools(K: dict) -> str:
         '<ul class="tool-facts"><li><b>100 %</b> local</li><li><b>&lt; 1 ms</b> por auditoría</li><li><b>0</b> bytes enviados</li></ul>'
         '<a class="tool-cta" href="/lint">Abrir linter <span aria-hidden="true">→</span></a></article>'
         '<article class="tool tool--vault" aria-labelledby="tool-vault-t">'
-        '<p class="tool-k"><img class="tool-logo" src="/obsidian.svg" width="20" height="20" alt="">Vault de Obsidian</p>'
-        '<h3 class="tool-t" id="tool-vault-t">Todo el corpus como un grafo navegable</h3>'
-        f'<p class="tool-p">Cada norma es una nota y cada remisión probada en Lean 4 es un <code>[[wikilink]]</code>.</p>'
-        f'<ul class="tool-facts"><li><b>{K["vault_notes"]}</b> notas Markdown</li><li><b>{K["refs_live"]}</b> '
-        '<code>[[wikilinks]]</code> verificados</li><li><code>graph.json</code> listo</li></ul>'
-        + ext(f"{dl}/{RELEASE_VAULT}", f"Descargar vault ({vault_mb}) {OUT_ARROW}", "tool-cta")
-        + '</article>'
+        '<p class="tool-k"><img class="tool-logo" src="/obsidian.svg" width="20" height="20" alt="">Bóveda Markdown · Obsidian</p>'
+        '<h3 class="tool-t" id="tool-vault-t">Todo el corpus en Markdown, en la web y para agentes</h3>'
+        f'<p class="tool-p">Explora las 85 normas, <code>ontologia.md</code> y <code>lexicon.md</code> en el navegador o consúmelos vía <code>curl</code>.</p>'
+        f'<ul class="tool-facts"><li><b>{K["vault_notes"]}</b> notas <code>.md</code></li><li><b>{K["refs_live"]}</b> '
+        'enlaces Lean 4</li><li><code>/ontologia.md</code> + <code>.zip</code></li></ul>'
+        '<a class="tool-cta" href="/vault">Abrir bóveda web →</a>'
+        '</article>'
         '<article class="tool tool--cli" aria-labelledby="tool-cli-t">'
         f'<p class="tool-k"><span class="tool-ic">{CLI_ICON}</span>CLI offline · leyes-pe {K["release_version"]}</p>'
         '<h3 class="tool-t" id="tool-cli-t">Lo mismo desde la terminal, sin red</h3>'
@@ -4231,6 +4241,8 @@ def render_topbar(current: str, rss: bool = False, png: tuple[str, str] | None =
 def render_footer(K: dict) -> str:
     links = (
         ('<a href="/changelog">Changelog</a>'),
+        ('<a href="/ontologia.md">ontologia.md</a>'),
+        ('<a href="/lexicon.md">lexicon.md</a>'),
         ext(REPO_URL, "GitHub"),
         ext(PYPI_URL, "PyPI"),
         '<a href="/congreso/feed.xml">RSS</a>',
@@ -4576,7 +4588,7 @@ def hierarchy_web(hierarchy: dict, axioms: dict, locs: dict, cases: list[dict], 
 def vault_notes(summary: dict) -> int:
     """Markdown notes in leyes-pe-obsidian-vault.zip, from the budget pinned in py/export_obsidian.py."""
     E = export_obsidian.EXPECTED
-    notes = E["norms"] + E["findings"] + E["collisions"] + E["bills"] + E["ramas"] + E.get("tc_notes", 0) + 2
+    notes = E["norms"] + E["findings"] + E["collisions"] + E["bills"] + E["ramas"] + E.get("tc_notes", 0) + E.get("guide_notes", 0) + 2
     if notes + 4 != E["files"] or E["ref_links"] != summary["refs_proved_live"] or E["norms"] != summary["laws_total"]:
         raise SystemExit("py/export_obsidian.py EXPECTED disagrees with data/summary.json or its own file budget")
     return notes
@@ -4963,6 +4975,38 @@ def build() -> tuple[str, str, dict]:
     ):
         tc_doc = inject(tc_doc, name, content)
     tc_doc = fill_numbers(tc_doc, K)
+    vault_doc = VAULT_HTML.read_text(encoding="utf-8")
+    vault_desc = (
+        f"Bóveda abierta en Markdown de {K['laws_total']} normas peruanas ({K['articles_total']} artículos), "
+        f"ontologia.md, lexicon.md y {K['refs_live']} remisiones probadas en Lean 4."
+    )
+    vault_meta = meta_block(
+        "web/vault.html",
+        "Bóveda normativa en Markdown · leyes-pe",
+        vault_desc,
+        f"{SITE}/vault",
+        "Bóveda normativa peruana en Markdown",
+        vault_desc,
+        "og.png",
+        "Visor web tipo Obsidian de leyes-pe con 243 archivos Markdown, ontologia.md, lexicon.md, grafo local y backlinks.",
+    )
+    vault_ld = _ld_script([{
+        "@type": "WebPage",
+        "@id": f"{SITE}/vault#webpage",
+        "name": "Bóveda normativa en Markdown · leyes-pe",
+        "description": vault_desc,
+        "url": f"{SITE}/vault",
+        "inLanguage": "es-PE",
+        "dateModified": snap_iso,
+        "isPartOf": {"@id": f"{SITE}/#website"},
+    }])
+    for name, content in (
+        ("meta-vault", vault_meta),
+        ("jsonld-vault", vault_ld),
+        ("topbar", render_topbar(**TOPBARS["web/vault.html"])),
+    ):
+        vault_doc = inject(vault_doc, name, content)
+    vault_doc = fill_numbers(vault_doc, K)
     feed_str = render_feed(CG, K, max(scan_dt, audit_dt), audit_dt)
     sitemap_str = render_sitemap(snap_iso, congreso_iso)
     llms_str = render_llms_txt(K, cases, CG)
@@ -4974,6 +5018,9 @@ def build() -> tuple[str, str, dict]:
         "tc.css": digest((WEB / "tc.css").read_bytes()),
         "tc.js": digest((WEB / "tc.js").read_bytes()),
         "tc.json": digest(tc_str),
+        "vault.css": digest((WEB / "vault.css").read_bytes()),
+        "vault.js": digest((WEB / "vault.js").read_bytes()),
+        "vault-index.json": digest(VAULT_INDEX.read_bytes()),
         "mapa.css": digest((WEB / "mapa.css").read_bytes()),
         "mapa.js": digest((WEB / "mapa.js").read_bytes()),
         "data.json": digest(data_str),
@@ -4998,6 +5045,8 @@ def build() -> tuple[str, str, dict]:
         raise SystemExit("web/obsidian.svg must be a local SVG (no external logo URLs under the CSP)")
     if "/congreso/feed\\\\.xml" not in vercel or "application/rss+xml; charset=utf-8" not in vercel:
         raise SystemExit("web/vercel.json must serve /congreso/feed.xml as application/rss+xml; charset=utf-8")
+    if "ontologia\\\\.md|lexicon\\\\.md" not in vercel or '"/md/(.*)"' not in vercel:
+        raise SystemExit("web/vercel.json must serve ontologia.md, lexicon.md and /md/(.*) as text/markdown; charset=utf-8")
     doc = stamp(doc, stamps)
     mapa_doc = stamp(mapa_doc, stamps)
     nf = stamp(NOT_FOUND.read_text(encoding="utf-8"), stamps)
@@ -5006,8 +5055,10 @@ def build() -> tuple[str, str, dict]:
     lint_doc = stamp(lint_doc, stamps)
     cl_doc = stamp(cl_doc, stamps)
     tc_doc = stamp(tc_doc, stamps)
-    pages = {"web/index.html": doc, "web/mapa.html": mapa_doc, "web/tc.html": tc_doc, "web/congreso.html": cg_doc,
-             "web/congreso/mapa.html": cgm_doc, "web/lint.html": lint_doc, "web/changelog.html": cl_doc}
+    vault_doc = stamp(vault_doc, stamps)
+    pages = {"web/index.html": doc, "web/mapa.html": mapa_doc, "web/vault.html": vault_doc, "web/tc.html": tc_doc,
+             "web/congreso.html": cg_doc, "web/congreso/mapa.html": cgm_doc, "web/lint.html": lint_doc,
+             "web/changelog.html": cl_doc}
     want_nav = [href for href, _label in NAV]
     for page, html_doc in pages.items():
         bars = re.findall(r'<header class="topbar">.*?</header>', html_doc, re.S)
@@ -5016,10 +5067,10 @@ def build() -> tuple[str, str, dict]:
             raise SystemExit(f"{page}: the topbar must be the shared one with {want_nav}")
         if bars[0] != render_topbar(**TOPBARS[page]):
             raise SystemExit(f"{page}: topbar drifted from render_topbar()")
-    if len(re.findall(r"<h1\b", cl_doc)) != 1 or len(re.findall(r"<h1\b", doc)) != 1 or len(re.findall(r"<h1\b", tc_doc)) != 1:
-        raise SystemExit("web/index.html, web/tc.html and web/changelog.html need exactly one <h1>")
+    if len(re.findall(r"<h1\b", cl_doc)) != 1 or len(re.findall(r"<h1\b", doc)) != 1 or len(re.findall(r"<h1\b", tc_doc)) != 1 or len(re.findall(r"<h1\b", vault_doc)) != 1:
+        raise SystemExit("web/index.html, web/vault.html, web/tc.html and web/changelog.html need exactly one <h1>")
     for page, html_doc in (("web/lint.html", lint_doc), ("web/congreso/mapa.html", cgm_doc),
-                           ("web/changelog.html", cl_doc), ("web/tc.html", tc_doc)):
+                           ("web/changelog.html", cl_doc), ("web/tc.html", tc_doc), ("web/vault.html", vault_doc)):
         loose = re.findall(r'(?:<link[^>]+href|<script[^>]+src|data-src)="(/[\w.-]+\.(?:css|js|json))"', html_doc)
         if loose:
             raise SystemExit(f"{page}: assets without a ?v= stamp: {loose}")
@@ -5032,7 +5083,7 @@ def build() -> tuple[str, str, dict]:
             "llms": llms_str, "llms_full": llms_full_str, "congreso_html": cg_doc, "congreso_json": cg_str,
             "findings_cg": len(CG["views"]), "congreso_mapa_html": cgm_doc, "census": census_str, "census_stats": CS,
             "lint_html": lint_doc, "lint_index": lint_index_str, "lint_info": lint_info, "feed": feed_str,
-            "changelog_html": cl_doc, "tc_json": tc_str, "tc_html": tc_doc, "tc_stats": TC["stats"]}
+            "changelog_html": cl_doc, "tc_json": tc_str, "tc_html": tc_doc, "vault_html": vault_doc, "tc_stats": TC["stats"]}
     return data_str, doc, info
 
 
@@ -5050,6 +5101,7 @@ def main() -> int:
     extra = (
         (TC_OUT, info["tc_json"]),
         (TC_HTML, info["tc_html"]),
+        (VAULT_HTML, info["vault_html"]),
         (MAPA_OUT, info["mapa"]),
         (MAPA_REFS, info["mapa_refs"]),
         (MAPA_HTML, info["mapa_html"]),
@@ -5068,13 +5120,13 @@ def main() -> int:
     for path, want in ((OUT, data_str), (INDEX, doc), (NOT_FOUND, info["not_found"])) + extra:
         if "\u2013" in want or "\u2014" in want:
             raise SystemExit(f"{path.relative_to(ROOT)}: generated output contains an en or em dash")
-    for name in ("congreso-mapa.css", "congreso-mapa.js", "lint.css", "lint.js", "styles.css", "app.js", "changelog.css", "tc.css", "tc.js"):
+    for name in ("congreso-mapa.css", "congreso-mapa.js", "lint.css", "lint.js", "styles.css", "app.js", "changelog.css", "tc.css", "tc.js", "vault.css", "vault.js"):
         src = (WEB / name).read_text(encoding="utf-8")
         if "\u2013" in src or "\u2014" in src:
             raise SystemExit(f"web/{name} contains an en or em dash")
     for path, page in ((CONGRESO_MAPA_HTML, info["congreso_mapa_html"]), (LINT_HTML, info["lint_html"]),
-                       (INDEX, doc), (MAPA_HTML, info["mapa_html"]), (TC_HTML, info["tc_html"]),
-                       (CONGRESO_HTML, info["congreso_html"]),
+                       (INDEX, doc), (MAPA_HTML, info["mapa_html"]), (VAULT_HTML, info["vault_html"]),
+                       (TC_HTML, info["tc_html"]), (CONGRESO_HTML, info["congreso_html"]),
                        (NOT_FOUND, info["not_found"]), (CHANGELOG_HTML, info["changelog_html"])):
         if re.search(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>|\son[a-z]+=|\sstyle=", page):
             raise SystemExit(f"{path.relative_to(ROOT)}: inline scripts, inline handlers or style attributes break the CSP")

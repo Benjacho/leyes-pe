@@ -90,6 +90,19 @@ leyes-pe congreso --ley CON-1993 --sev alta | jq '.findings[] | {id, title, law:
 - Answer "is art. X still in force?": `leyes-pe ref <law> <X>`; read `status` and `explanation`; quote `spij_url` as the source.
 - Brief someone on a bill in Congress: `leyes-pe congreso --pl <id>`, then `leyes-pe lint --preset <id>` when a preset exists.
 
+## Reading the Markdown vault over HTTP
+
+All 243 vault notes (85 SPIJ norms verbatim, 13 TC rulings, 17 Congress collisions, 93 findings, 15 branches, plus `ontologia.md` and `lexicon.md`) are served directly as `text/markdown; charset=utf-8` with lowercase ASCII slugs and standard Markdown links:
+
+```bash
+curl -fsSL https://leyes-pe.crafter.ing/ontologia.md          # Formal Lean 4 ontology (L0-L4, Kelsen tiers, TC quorum)
+curl -fsSL https://leyes-pe.crafter.ing/lexicon.md            # 24 Peruvian legal terms anchored to SPIJ articles
+curl -fsSL https://leyes-pe.crafter.ing/md/index.md           # Full index of 243 notes
+curl -fsSL https://leyes-pe.crafter.ing/md/normas/ley-32069.md
+```
+
+For single-article lookups on large codes (`DL-295`, `DL-957`), prefer `leyes-pe ref <LAW> <ART>` over fetching the full `.md` file. Interactive web viewer: `https://leyes-pe.crafter.ing/vault?nota=normas/ley-32069#articulo-89`.
+
 ## Limits
 
 - The index is a SPIJ snapshot (see `index.snapshot`). Articles added later read as `unregisteredArt`/`unverifiable`, never as missing.

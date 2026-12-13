@@ -69,7 +69,8 @@ EXPECTED = {
     "bills": 16,
     "ramas": 15,
     "tc_notes": 13,
-    "files": 245,
+    "guide_notes": 2,
+    "files": 247,
     "max_files": 300,
     "max_note_bytes": 4 * 1024 * 1024,
     "max_zip_bytes": 20 * 1024 * 1024,
@@ -673,6 +674,9 @@ def inicio_note(ctx: dict, choques: list[dict], bills: list[dict], tag: str) -> 
         "",
         "## Lectura primero",
         "- [[README|Cómo usar esta bóveda]]",
+        "- [[Ontologia|Ontología normativa (PeLaw.Kernel, Hierarchy, TC y SPLey)]]",
+        "- [[Lexicon|Lexicón jurídico y parlamentario peruano (24 términos verificados)]]",
+        "- [[TC/Precedentes|Catálogo de 57 precedentes vinculantes del TC]]",
         "",
         f"## Ramas ({EXPECTED['ramas']})",
     ]
@@ -902,6 +906,13 @@ def render(ctx: dict, tag: str = DEFAULT_TAG) -> tuple[dict[str, bytes], dict]:
     for rel, payload in tc_files.items():
         files[rel] = payload
 
+    import vault_web as _vw
+
+    axioms_doc = json.loads((DATA / "axioms.json").read_text(encoding="utf-8"))
+    tc_web_stats = json.loads((WEB / "tc.json").read_text(encoding="utf-8")).get("stats", {}) if (WEB / "tc.json").is_file() else {}
+    put("Ontologia.md", _vw.render_ontologia_md(ctx["locs"], ctx["summary"], axioms_doc, tc_web_stats, tag=tag, for_vault=True))
+    put("Lexicon.md", _vw.render_lexicon_md(tag=tag, for_vault=True))
+
     stats = {
         "norms": len(norms),
         "articles": sum(len(ctx["parsed"][lid]["articles"]) for lid in norms),
@@ -964,7 +975,7 @@ def validate(files: dict[str, bytes], stats: dict, ctx: dict, tag: str = DEFAULT
     ramas = {rel: text for rel, text in md.items() if rel.startswith("Ramas/")}
     tc_notes = {rel: text for rel, text in md.items() if rel.startswith("TC/")}
 
-    for required in ("README.md", "00 Inicio.md", "TC/Precedentes.md", MANIFEST_NAME, ".obsidian/app.json"):
+    for required in ("README.md", "00 Inicio.md", "Ontologia.md", "Lexicon.md", "TC/Precedentes.md", MANIFEST_NAME, ".obsidian/app.json"):
         if required not in files:
             problems.append(f"missing required file {required}")
     if ".obsidian/workspace.json" in files:
@@ -1182,11 +1193,44 @@ def check(out_zip: Path, tag: str = DEFAULT_TAG) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build the leyes-pe Obsidian vault.")
+    ap = argparse.ArgumentParser(description="Build the leyes-pe Obsidian vault and optional web/md projection.")
     ap.add_argument("--out", default=str(Path(tempfile.gettempdir()) / "leyes-pe-obsidian-vault.zip"), help="output zip path")
     ap.add_argument("--tag", default=DEFAULT_TAG, help="release tag used in Lean deep links")
     ap.add_argument("--check", action="store_true", help="verify the zip at --out against a fresh build")
+    ap.add_argument("--web-dir", default="", help="also project all vault .md files to this directory (e.g. web/md) + web/vault-index.json")
     args = ap.parse_args()
+
+    if args.web_dir:
+        import sys as _sys
+        if str(ROOT / "py") not in _sys.path:
+            _sys.path.insert(0, str(ROOT / "py"))
+        import vault_web as _vw
+
+        errs = _vw.validate_lexicon()
+        if errs:
+            raise VaultError("lexicon validation failed:\n  - " + "\n  - ".join(errs))
+        ctx = load_sources()
+        files, stats = render(ctx, args.tag)
+        files[MANIFEST_NAME] = _manifest_bytes(_manifest(files))
+        validate(files, stats, ctx, args.tag)
+        md_notes = {rel: data.decode("utf-8") for rel, data in files.items() if rel.endswith(".md")}
+        out_dir = Path(args.web_dir).expanduser().resolve()
+        index_obj, web_md = _vw.project_vault_to_web(md_notes, out_dir, tag=args.tag, snapshot=SNAPSHOT, write_files=True)
+        idx_path = WEB / "vault-index.json"
+        idx_str = json.dumps(index_obj, ensure_ascii=False, separators=(",", ":"))
+        idx_path.write_text(idx_str, encoding="utf-8")
+        axioms_doc = json.loads((DATA / "axioms.json").read_text(encoding="utf-8"))
+        tc_web_stats = json.loads((WEB / "tc.json").read_text(encoding="utf-8")).get("stats", {}) if (WEB / "tc.json").is_file() else {}
+        (WEB / "ontologia.md").write_text(
+            _vw.render_ontologia_md(ctx["locs"], ctx["summary"], axioms_doc, tc_web_stats, tag=args.tag, for_vault=False),
+            encoding="utf-8",
+        )
+        (WEB / "lexicon.md").write_text(_vw.render_lexicon_md(tag=args.tag, for_vault=False), encoding="utf-8")
+        print(
+            f"Projected {len(web_md)} notes -> {out_dir}; {idx_path.relative_to(ROOT)} ({len(idx_str)/1024:.1f} KB); "
+            "web/ontologia.md + web/lexicon.md"
+        )
+        return 0
 
     if args.check:
         return check(Path(args.out), args.tag)

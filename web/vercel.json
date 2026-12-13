@@ -25,7 +25,14 @@
       ]
     },
     {
-      "source": "/(llms\\.txt|llms-full\\.txt)",
+      "source": "/(llms\\.txt|llms-full\\.txt|ontologia\\.md|lexicon\\.md)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/md/(.*)",
       "headers": [
         { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
@@ -46,11 +53,11 @@
       ]
     },
     {
-      "source": "/(styles\\.css|app\\.js|theme\\.js|tc\\.css|tc\\.js|mapa\\.css|mapa\\.js|congreso\\.css|congreso\\.js|congreso-mapa\\.css|congreso-mapa\\.js|lint\\.css|lint\\.js|changelog\\.css)",
+      "source": "/(styles\\.css|app\\.js|theme\\.js|tc\\.css|tc\\.js|vault\\.css|vault\\.js|mapa\\.css|mapa\\.js|congreso\\.css|congreso\\.js|congreso-mapa\\.css|congreso-mapa\\.js|lint\\.css|lint\\.js|changelog\\.css)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/(data\\.json|tc\\.json|mapa\\.json|mapa-refs\\.json|congreso\\.json|congreso-census\\.json|lint-index\\.json)",
+      "source": "/(data\\.json|tc\\.json|vault-index\\.json|mapa\\.json|mapa-refs\\.json|congreso\\.json|congreso-census\\.json|lint-index\\.json)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }]
     },
     {

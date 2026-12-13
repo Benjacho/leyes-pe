@@ -132,6 +132,9 @@ jobs:
       - name: Tribunal Constitucional gate and catalog tests
         run: python3 py/test_tc.py && python3 -m py.tc.fetch --check && python3 -m py.tc.gate
 
+      - name: Markdown vault web and lexicon tests
+        run: python3 py/test_vault_web.py
+
       - name: Congreso issue invariants
         run: python3 py/congreso_issues.py check --against HEAD
 

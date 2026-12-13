@@ -45,7 +45,7 @@ def main() -> int:
     nos = sorted(i["no"] for i in issues)
     states = "; ".join(f"{STATE_LABELS[k]}: {n}" for k, n in Counter(i["state"] for i in issues).most_common())
     E = export_obsidian.EXPECTED
-    notes = E["norms"] + E["findings"] + E["collisions"] + E["bills"] + E["ramas"] + E.get("tc_notes", 0) + 2
+    notes = E["norms"] + E["findings"] + E["collisions"] + E["bills"] + E["ramas"] + E.get("tc_notes", 0) + E.get("guide_notes", 0) + 2
 
     refs_checked = refs["resolved_live_count"] + refs["failed_refs_count"]
     refs_skipped = refs["skipped_out_of_catalog"] + refs["skipped_declared_repealed"]
@@ -83,7 +83,7 @@ def main() -> int:
         f"[![verify]({REPO}/actions/workflows/verify.yml/badge.svg)]({REPO}/actions/workflows/verify.yml)",
         f"{REPO}/releases/tag/{RELEASE}",
     ]
-    expected_snippets += [f"({SITE}{route})" for route in ("/mapa", "/tc", "/congreso", "/congreso/mapa", "/lint", "/changelog", "/congreso/feed.xml")]
+    expected_snippets += [f"({SITE}{route})" for route in ("/mapa", "/vault", "/tc", "/congreso", "/congreso/mapa", "/lint", "/changelog", "/congreso/feed.xml")]
     if web_stats:
         expected_snippets.append(
             f"| Hallazgos publicados en la web | {web_stats['published_total']} ({web_stats['deep_total']} de lectura profunda + "

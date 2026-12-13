@@ -10,21 +10,22 @@
 - Autor: Railly Hugo (https://www.railly.dev)
 - Código fuente y pruebas Lean 4: https://github.com/crafter-research/leyes-pe (licencia MIT; textos normativos en dominio público conforme al art. 9 del D.L. N.° 822)
 - Snapshot SPIJ: 10 de diciembre de 2026 (52.6 MB, manifiesto SHA-256)
-- Corte SPLey del monitor del Congreso: 10 de diciembre de 2026, 19:45 (hora de Lima)
+- Corte SPLey del monitor del Congreso: 13 de diciembre de 2026, 04:15 (hora de Lima)
 
 ## Superficies principales
 
 - [Observatorio y casos críticos](https://leyes-pe.crafter.ing/): portada en cinco capítulos: 6 casos verificados con calculadora interactiva de multas del art. 89 de la Ley N.° 32069 y la jerarquía normativa en Lean 4, issue tracker del Congreso (#01 a #17), herramientas (linter, vault de Obsidian y CLI), explorador de 93 hallazgos confiables (43 señales de extracción retenidas detrás de toggle) y metodología con preguntas frecuentes.
 - [El plano de la legislación peruana](https://leyes-pe.crafter.ing/mapa): visualización interactiva de las 85 normas y 11,029 artículos en un solo plano, con arcos de remisiones vigentes y rotas, celdas fantasma y descarga PNG 1200x675.
+- [Tribunal Constitucional en Lean 4](https://leyes-pe.crafter.ing/tc): mapa interactivo de 12 fallos verificados con SHA-256 de tc.gob.pe frente al SPIJ, cronología de los 57 precedentes vinculantes (Informe 023-2025-MGS, 5 aristas y quiebre de 5 votos de julio 2021) y auditoría de 63 notas de inconstitucionalidad en 13 normas vigentes del SPIJ (38 teoremas en PeLaw.TC y PeLaw.TCCases).
 - [Monitor del Congreso 2026-2031](https://leyes-pe.crafter.ing/congreso): censo bicameral de 1,155 expedientes, 102 proyectos activos escaneados y 17 choques verificados palabra por palabra contra la Constitución y las leyes vigentes del SPIJ, con fichas citables, filtros por cámara, estado, bancada, categoría y severidad, y tarjetas PNG 1200x675.
 - [Mapa del Congreso 2026-2031](https://leyes-pe.crafter.ing/congreso/mapa): mapa interactivo a pantalla completa con dos escalas: los 102 proyectos activos con 17 arcos de choque hacia 8 normas vigentes del SPIJ, y el [censo completo de 1,155 expedientes](https://leyes-pe.crafter.ing/congreso/mapa?escala=censo) (un trazo por expediente, agrupados por cámara y etapa), con fichas citables, búsqueda en todo el censo y descarga PNG 1200x675.
 - [Linter legislativo](https://leyes-pe.crafter.ing/lint): audita en el navegador, sin enviar el texto a ningún servidor, cualquier proyecto de ley o norma contra las 85 normas del índice (11,029 artículos): remisiones a artículos inexistentes o derogados, normas derogadas citadas como vigentes, entidades extintas, duplicados y saltos de numeración, rangos de multa imposibles, tramos superpuestos y señales de iniciativa de gasto (art. 79) o de modificación de contratos vigentes (art. 62). Reporte en Markdown y JSON.
 - [Feed RSS del monitor del Congreso](https://leyes-pe.crafter.ing/congreso/feed.xml): los 17 choques verificados y los proyectos activos en agenda del Pleno o con dictamen (RSS 2.0).
-- [Changelog](https://leyes-pe.crafter.ing/changelog): registro de cambios por versión (v0.3.0, 12 dic 2026: Jerarquía normativa en Lean 4, vault de Obsidian e issue tracker legislativo; v0.2.0, 12 dic 2026: Linter en el navegador, CLI en PyPI, GitHub Actions y dataset abierto; v0.1.0, 10 dic 2026: Motor formal en Lean 4, plano interactivo y monitor bicameral), con cifras verificadas y enlaces a cada release, PyPI y GitHub.
+- [Changelog](https://leyes-pe.crafter.ing/changelog): registro de cambios por versión (v0.4.0, 12 dic 2026: Decisiones del Tribunal Constitucional en Lean 4, precedentes vinculantes y 7.ª verificación en /lint; v0.3.0, 12 dic 2026: Jerarquía normativa en Lean 4, vault de Obsidian e issue tracker legislativo; v0.2.0, 12 dic 2026: Linter en el navegador, CLI en PyPI, GitHub Actions y dataset abierto; v0.1.0, 10 dic 2026: Motor formal en Lean 4, plano interactivo y monitor bicameral), con cifras verificadas y enlaces a cada release, PyPI y GitHub.
 - [Referencia completa para agentes](https://leyes-pe.crafter.ing/llms-full.txt): todos los casos críticos, los 14 hallazgos de lectura jurídica de 3 familias de modelos, los 17 choques del Congreso con sus citas literales, pruebas Lean 4 y comandos CLI.
 - Datos abiertos (JSON): [hallazgos](https://leyes-pe.crafter.ing/data.json), [plano](https://leyes-pe.crafter.ing/mapa.json), [monitor del Congreso](https://leyes-pe.crafter.ing/congreso.json), [censo del Congreso 2026-2031](https://leyes-pe.crafter.ing/congreso-census.json) e [índice del linter](https://leyes-pe.crafter.ing/lint-index.json).
-- [Release v0.3.0 en GitHub](https://github.com/crafter-research/leyes-pe/releases/tag/v0.3.0): `leyes-pe-articulos.jsonl` (11,029 artículos del SPIJ para RAG y embeddings), `leyes-pe-congreso-2026.jsonl` (1,155 expedientes), `leyes-pe-hallazgos.jsonl`, `leyes-pe-obsidian-vault.zip` (bóveda de Obsidian: 228 notas y 2,817 remisiones verificadas como wikilinks) y `SHA256SUMS.txt`.
-- [Verificación continua en GitHub Actions](https://github.com/crafter-research/leyes-pe/actions/workflows/verify.yml): `lake build`, auditoría de axiomas (401/401 teoremas, 0 `sorry`, 0 `native_decide`), oráculo de mutación y control de deriva del sitio.
+- [Release v0.4.0 en GitHub](https://github.com/crafter-research/leyes-pe/releases/tag/v0.4.0): `leyes-pe-articulos.jsonl` (11,029 artículos del SPIJ para RAG y embeddings), `leyes-pe-congreso-2026.jsonl` (1,155 expedientes), `leyes-pe-hallazgos.jsonl`, `leyes-pe-obsidian-vault.zip` (bóveda de Obsidian: 241 notas y 2,817 remisiones verificadas como wikilinks) y `SHA256SUMS.txt`.
+- [Verificación continua en GitHub Actions](https://github.com/crafter-research/leyes-pe/actions/workflows/verify.yml): `lake build`, auditoría de axiomas (439/439 teoremas, 0 `sorry`, 0 `native_decide`), oráculo de mutación y control de deriva del sitio.
 
 ## Cifras verificadas (snapshot 10/12/2026)
 
@@ -32,27 +33,27 @@
 - Artículos leídos: 11,029 (10,388 vigentes y 641 derogados).
 - Remisiones confirmadas vigentes en Lean 4 (`decide +kernel`): 2,817.
 - Hallazgos publicados: 93 (14 de fondo y 79 estructurales; 43 señales de parser retenidas por transparencia).
-- Teoremas Lean 4.36.0 auditados: 401 / 401 (114 de remisiones, 244 de hallazgos, 8 de lógica, 30 de jerarquía normativa y 5 del núcleo; 0 `native_decide`, 0 `sorry`; axiomas: `Classical.choice, Quot.sound, propext`). Cada teorema citado en el sitio enlaza a su línea exacta en GitHub.
-- Oráculo de mutación: 9 defectos sintéticos probados + 6 testigos falsificados rechazados por el kernel.
+- Teoremas Lean 4.36.0 auditados: 439 / 439 (114 de remisiones, 244 de hallazgos, 8 de lógica, 30 de jerarquía normativa y 5 del núcleo; 0 `native_decide`, 0 `sorry`; axiomas: `Classical.choice, Quot.sound, propext`). Cada teorema citado en el sitio enlaza a su línea exacta en GitHub.
+- Oráculo de mutación: 9 defectos sintéticos probados + 14 testigos falsificados rechazados por el kernel.
 
-## Monitor del Congreso bicameral 2026-2031 (corte 10/12/2026)
+## Monitor del Congreso bicameral 2026-2031 (corte 13/12/2026)
 
 - Censo del SPLey v3.5.0: 1,155 expedientes (1,103 de la Cámara de Diputados, 45 del Senado y 7 del Congreso de la República).
-- Censo por etapa: 33 en agenda o debate, 29 con dictamen, 59 aprobados o remitidos al Senado, 850 en comisión, 50 presentados, 21 publicados en el Diario Oficial El Peruano y 113 archivados o retirados (https://leyes-pe.crafter.ing/congreso/mapa?escala=censo).
-- Proyectos activos escaneados: 102 (33 en agenda o debate del Pleno, 29 con dictamen, 14 aprobados y 26 en comisión en el Senado o el Congreso).
+- Censo por etapa: 32 en agenda o debate, 29 con dictamen, 60 aprobados o remitidos al Senado, 850 en comisión, 50 presentados, 21 publicados en el Diario Oficial El Peruano y 113 archivados o retirados (https://leyes-pe.crafter.ing/congreso/mapa?escala=censo).
+- Proyectos activos escaneados: 102 (32 en agenda o debate del Pleno, 29 con dictamen, 15 aprobados y 26 en comisión en el Senado o el Congreso).
 - Revisados a fondo por 3 familias de modelos: 16 expedientes; 7 con observaciones y 9 sin choques confirmados.
 - Choques verificados palabra por palabra contra el PDF oficial del SPLey y el texto del SPIJ: 17 (10 de severidad alta y 7 media; 1 con acuerdo 2/2 independiente; 1 colisión entre proyectos de dos bancadas).
-- Seguimiento tipo issue: cada choque conserva su número (#01 a #17) y su estado (Abierto: 17); el PDF auditado queda fijado por su ID de archivo del SPLey y solo una revisión humana puede marcarlo como corregido.
-- Caso destacado: 00040-2026-2031-S, Proyecto de Ley de la Pequeña Minería y Minería Artesanal (En agenda del Pleno del Senado): 6 hallazgos en el texto aprobado por la Cámara de Diputados (4 dic 2026).
+- Seguimiento tipo issue: cada choque conserva su número (#01 a #17) y su estado (Abierto: 11; Aprobado con la observación vigente: 5; Corregido · verificado: 1); el PDF auditado queda fijado por su ID de archivo del SPLey y solo una revisión humana puede marcarlo como corregido.
+- Caso destacado: 00040-2026-2031-S, Proyecto de Ley de la Pequeña Minería y Minería Artesanal (Autógrafa): 6 hallazgos en el texto aprobado por la Cámara de Diputados (4 dic 2026).
 
 ### Los 17 choques verificados
 
-- #01 PL_MAPE_4 (Abierto) · 00040-2026-2031-S (Senado; En agenda del Pleno del Senado, proponente: Cámara de Diputados) · Choque constitucional, severidad alta, acuerdo 1/1 verificado: Segundo párrafo del artículo 307-A tipifica la actividad minera sin exigir elemento de ilicitud [Constitución de 1993, Art. 2, inc. 24, lit. d)] (https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_4)
-- #02 PL_MAPE_2 (Abierto) · 00040-2026-2031-S (Senado; En agenda del Pleno del Senado, proponente: Cámara de Diputados) · Choque constitucional, severidad alta, acuerdo 1/1 verificado: Infracciones definidas por remisión al reglamento y tipificación íntegra por decreto supremo [Constitución de 1993, Art. 2, inc. 24, lit. d)] (https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_2)
-- #03 PL_00040_1 (Abierto) · 00040-2026-2031-S (Senado; En agenda del Pleno del Senado, proponente: Cámara de Diputados) · Colisión con ley vigente, severidad alta, acuerdo 1/1 verificado: Habilitación minera temporal sin exigir certificación ambiental previa [Ley N.° 27446, Art. 3] (https://leyes-pe.crafter.ing/congreso?id=PL_00040_1)
-- #04 PL_MAPE_1 (Abierto) · 00040-2026-2031-S (Senado; En agenda del Pleno del Senado, proponente: Cámara de Diputados) · Colisión con ley vigente, severidad media, acuerdo 1/1 verificado: Responsabilidad ambiental exclusiva del operador contractual frente a la solidaridad de la LGA [Ley N.° 28611, Art. 140] (https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_1)
-- #05 PL_00040_2 (Abierto) · 00040-2026-2031-S (Senado; En agenda del Pleno del Senado, proponente: Cámara de Diputados) · Colisión con ley vigente, severidad media, acuerdo 1/1 verificado: Suspensión sin límite del plazo para resolver la autorización minera [D.S. N.° 006-2026-JUS, Art. II del Título Preliminar, num. 2] (https://leyes-pe.crafter.ing/congreso?id=PL_00040_2)
-- #06 PL_MAPE_3 (Abierto) · 00040-2026-2031-S (Senado; En agenda del Pleno del Senado, proponente: Cámara de Diputados) · Técnica legislativa, severidad media, acuerdo 1/1 verificado: Asignación contradictoria de la entidad que facilita la negociación de contratos de explotación [D.S. N.° 006-2026-JUS, Art. 61, num. 61.1] (https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_3)
+- #01 PL_MAPE_4 (Corregido · verificado) · 00040-2026-2031-S (Senado; Autógrafa, proponente: Cámara de Diputados) · Choque constitucional, severidad alta, acuerdo 1/1 verificado: Segundo párrafo del artículo 307-A tipifica la actividad minera sin exigir elemento de ilicitud [Constitución de 1993, Art. 2, inc. 24, lit. d)] (https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_4)
+- #02 PL_MAPE_2 (Aprobado con la observación vigente) · 00040-2026-2031-S (Senado; Autógrafa, proponente: Cámara de Diputados) · Choque constitucional, severidad alta, acuerdo 1/1 verificado: Infracciones definidas por remisión al reglamento y tipificación íntegra por decreto supremo [Constitución de 1993, Art. 2, inc. 24, lit. d)] (https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_2)
+- #03 PL_00040_1 (Aprobado con la observación vigente) · 00040-2026-2031-S (Senado; Autógrafa, proponente: Cámara de Diputados) · Colisión con ley vigente, severidad alta, acuerdo 1/1 verificado: Habilitación minera temporal sin exigir certificación ambiental previa [Ley N.° 27446, Art. 3] (https://leyes-pe.crafter.ing/congreso?id=PL_00040_1)
+- #04 PL_MAPE_1 (Aprobado con la observación vigente) · 00040-2026-2031-S (Senado; Autógrafa, proponente: Cámara de Diputados) · Colisión con ley vigente, severidad media, acuerdo 1/1 verificado: Responsabilidad ambiental exclusiva del operador contractual frente a la solidaridad de la LGA [Ley N.° 28611, Art. 140] (https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_1)
+- #05 PL_00040_2 (Aprobado con la observación vigente) · 00040-2026-2031-S (Senado; Autógrafa, proponente: Cámara de Diputados) · Colisión con ley vigente, severidad media, acuerdo 1/1 verificado: Suspensión sin límite del plazo para resolver la autorización minera [D.S. N.° 006-2026-JUS, Art. II del Título Preliminar, num. 2] (https://leyes-pe.crafter.ing/congreso?id=PL_00040_2)
+- #06 PL_MAPE_3 (Aprobado con la observación vigente) · 00040-2026-2031-S (Senado; Autógrafa, proponente: Cámara de Diputados) · Técnica legislativa, severidad media, acuerdo 1/1 verificado: Asignación contradictoria de la entidad que facilita la negociación de contratos de explotación [D.S. N.° 006-2026-JUS, Art. 61, num. 61.1] (https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_3)
 - #07 PL_MED_1 (Abierto) · 00184-2026-2031-CD (Diputados; Con dictamen, bancada: Fuerza Popular) · Choque constitucional, severidad alta, acuerdo 2/2 independiente: Sustitución legal de la base pactada de copago y coaseguro en contratos de salud vigentes [Constitución de 1993, Art. 62] (https://leyes-pe.crafter.ing/congreso?id=PL_MED_1)
 - #08 PL_00184_1 (Abierto) · 00184-2026-2031-CD (Diputados; Con dictamen, bancada: Fuerza Popular) · Técnica legislativa, severidad media, acuerdo 1/1 verificado: Artículo 28-C.2 presupone una solidaridad en la restitución inexistente en el texto [D.L. N.° 295, Art. 1183] (https://leyes-pe.crafter.ing/congreso?id=PL_00184_1)
 - #09 PL_00721_1 (Abierto) · 00721-2026-2031-CD (Diputados; Con dictamen, bancada: Ahora Nación) · Choque constitucional, severidad alta, acuerdo 1/1 verificado: Iniciativa parlamentaria autoriza gasto remunerativo y exonera leyes presupuestales [Constitución de 1993, Art. 79] (https://leyes-pe.crafter.ing/congreso?id=PL_00721_1)
@@ -166,9 +167,9 @@
 ## Detalle de los 17 choques verificados del Congreso 2026-2031
 
 ### #01 (PL_MAPE_4): Segundo párrafo del artículo 307-A tipifica la actividad minera sin exigir elemento de ilicitud
-- Seguimiento: Abierto desde 11/12/2026 | en seguimiento desde 11/12/2026
+- Seguimiento: Corregido · verificado desde 13/12/2026 | en seguimiento desde 11/12/2026
 - Categoría: Choque constitucional | Severidad: alta | Acuerdo: 1/1 verificado | Revisión: Claude Opus 5.5
-- Expediente 00040-2026-2031-S (Senado de la República) | En agenda del Pleno del Senado | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
+- Expediente 00040-2026-2031-S (Senado de la República) | Autógrafa | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
 - SPLey: https://wb2server.congreso.gob.pe/spley-portal/#/senado/expediente/2026/40 | PDF auditado (archivo SPLey 417518): https://api.congreso.gob.pe/spley-portal-service/archivo/NDE3NTE4/pdf
 - Cita literal del proyecto (Segunda Disposición Complementaria Modificatoria (artículo 307-A del Código Penal, segundo párrafo)): "La misma pena será aplicada al que realice actividad de exploración, extracción, explotación, beneficio u otra actividad minera según la ley de la materia, de recursos minerales metálicos o no metálicos, que cause o pueda causar perjuicio…"
 - Cita literal de la norma vigente (Constitución Política del Perú de 1993, Art. 2, inc. 24, lit. d); SPIJ H682678, https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682678): "Nadie será procesado ni condenado por acto u omisión que al tiempo de cometerse no esté previamente calificado en la ley, de manera expresa e inequívoca, como infracción punible…"
@@ -178,9 +179,9 @@
 - Ficha: https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_4
 
 ### #02 (PL_MAPE_2): Infracciones definidas por remisión al reglamento y tipificación íntegra por decreto supremo
-- Seguimiento: Abierto desde 11/12/2026 | en seguimiento desde 11/12/2026
+- Seguimiento: Aprobado con la observación vigente desde 13/12/2026 | en seguimiento desde 11/12/2026
 - Categoría: Choque constitucional | Severidad: alta | Acuerdo: 1/1 verificado | Revisión: Claude Opus 5.5
-- Expediente 00040-2026-2031-S (Senado de la República) | En agenda del Pleno del Senado | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
+- Expediente 00040-2026-2031-S (Senado de la República) | Autógrafa | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
 - SPLey: https://wb2server.congreso.gob.pe/spley-portal/#/senado/expediente/2026/40 | PDF auditado (archivo SPLey 417518): https://api.congreso.gob.pe/spley-portal-service/archivo/NDE3NTE4/pdf
 - Cita literal del proyecto (Artículo 22): "…las acciones u omisiones que contravengan las obligaciones, prohibiciones, límites de producción o extensión, requisitos de trazabilidad, seguridad minera y disposiciones técnicas establecidas en la presente Ley y su Reglamento…"
 - Cita literal de la norma vigente (Constitución Política del Perú de 1993, Art. 2, inc. 24, lit. d); SPIJ H682678, https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682678): "Nadie será procesado ni condenado por acto u omisión que al tiempo de cometerse no esté previamente calificado en la ley, de manera expresa e inequívoca, como infracción punible…"
@@ -190,9 +191,9 @@
 - Ficha: https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_2
 
 ### #03 (PL_00040_1): Habilitación minera temporal sin exigir certificación ambiental previa
-- Seguimiento: Abierto desde 11/12/2026 | en seguimiento desde 11/12/2026
+- Seguimiento: Aprobado con la observación vigente desde 13/12/2026 | en seguimiento desde 11/12/2026
 - Categoría: Colisión con ley vigente | Severidad: alta | Acuerdo: 1/1 verificado | Revisión: GPT-6.2 Sol
-- Expediente 00040-2026-2031-S (Senado de la República) | En agenda del Pleno del Senado | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
+- Expediente 00040-2026-2031-S (Senado de la República) | Autógrafa | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
 - SPLey: https://wb2server.congreso.gob.pe/spley-portal/#/senado/expediente/2026/40 | PDF auditado (archivo SPLey 417518): https://api.congreso.gob.pe/spley-portal-service/archivo/NDE3NTE4/pdf
 - Cita literal del proyecto (Segunda Disposición Complementaria Transitoria): "Las personas incorporadas al plazo de adecuación quedan temporalmente habilitadas para continuar desarrollando actividades mineras en las coordenadas declaradas…"
 - Cita literal de la norma vigente (Ley del SEIA (Ley N.° 27446), Art. 3; SPIJ H806054, https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H806054): "…ninguna autoridad nacional, sectorial, regional o local podrá aprobarlas, autorizarlas, permitirlas, concederlas o habilitarlas si no cuentan previamente con la certificación ambiental…"
@@ -202,9 +203,9 @@
 - Ficha: https://leyes-pe.crafter.ing/congreso?id=PL_00040_1
 
 ### #04 (PL_MAPE_1): Responsabilidad ambiental exclusiva del operador contractual frente a la solidaridad de la LGA
-- Seguimiento: Abierto desde 11/12/2026 | en seguimiento desde 11/12/2026
+- Seguimiento: Aprobado con la observación vigente desde 13/12/2026 | en seguimiento desde 11/12/2026
 - Categoría: Colisión con ley vigente | Severidad: media | Acuerdo: 1/1 verificado | Revisión: Claude Opus 5.5
-- Expediente 00040-2026-2031-S (Senado de la República) | En agenda del Pleno del Senado | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
+- Expediente 00040-2026-2031-S (Senado de la República) | Autógrafa | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
 - SPLey: https://wb2server.congreso.gob.pe/spley-portal/#/senado/expediente/2026/40 | PDF auditado (archivo SPLey 417518): https://api.congreso.gob.pe/spley-portal-service/archivo/NDE3NTE4/pdf
 - Cita literal del proyecto (Artículo 11): "…en virtud de un contrato de explotación o de cesión son los únicos responsables por los incumplimientos a la normativa ambiental y de seguridad y salud ocupacional que se deriven de sus actividades."
 - Cita literal de la norma vigente (Ley General del Ambiente (Ley N.° 28611), Art. 140; SPIJ H901891, https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H901891): "…hay responsabilidad solidaria entre los titulares de las actividades causantes de la infracción y los profesionales o técnicos responsables de la mala elaboración o la inadecuada aplicación de instrumentos de gestión ambiental…"
@@ -214,9 +215,9 @@
 - Ficha: https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_1
 
 ### #05 (PL_00040_2): Suspensión sin límite del plazo para resolver la autorización minera
-- Seguimiento: Abierto desde 11/12/2026 | en seguimiento desde 11/12/2026
+- Seguimiento: Aprobado con la observación vigente desde 13/12/2026 | en seguimiento desde 11/12/2026
 - Categoría: Colisión con ley vigente | Severidad: media | Acuerdo: 1/1 verificado | Revisión: GPT-6.2 Sol
-- Expediente 00040-2026-2031-S (Senado de la República) | En agenda del Pleno del Senado | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
+- Expediente 00040-2026-2031-S (Senado de la República) | Autógrafa | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
 - SPLey: https://wb2server.congreso.gob.pe/spley-portal/#/senado/expediente/2026/40 | PDF auditado (archivo SPLey 417518): https://api.congreso.gob.pe/spley-portal-service/archivo/NDE3NTE4/pdf
 - Cita literal del proyecto (Artículo 12, numeral 12.3): "…el cómputo del plazo a cargo del MINEM se suspende desde el vencimiento del plazo legal de la entidad requerida hasta la recepción del pronunciamiento correspondiente."
 - Cita literal de la norma vigente (TUO de la Ley N.° 27444 - LPAG (D.S. N.° 006-2026-JUS), Art. II del Título Preliminar, num. 2; SPIJ H1437910, https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1437910): "Las leyes que crean y regulan los procedimientos especiales no podrán imponer condiciones menos favorables a los administrados que las previstas en la presente Ley."
@@ -226,9 +227,9 @@
 - Ficha: https://leyes-pe.crafter.ing/congreso?id=PL_00040_2
 
 ### #06 (PL_MAPE_3): Asignación contradictoria de la entidad que facilita la negociación de contratos de explotación
-- Seguimiento: Abierto desde 11/12/2026 | en seguimiento desde 11/12/2026
+- Seguimiento: Aprobado con la observación vigente desde 13/12/2026 | en seguimiento desde 11/12/2026
 - Categoría: Técnica legislativa | Severidad: media | Acuerdo: 1/1 verificado | Revisión: Claude Opus 5.5
-- Expediente 00040-2026-2031-S (Senado de la República) | En agenda del Pleno del Senado | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
+- Expediente 00040-2026-2031-S (Senado de la República) | Autógrafa | Proponente: Cámara de Diputados | Documento auditado: Texto aprobado en Diputados (dictamen Senado)
 - SPLey: https://wb2server.congreso.gob.pe/spley-portal/#/senado/expediente/2026/40 | PDF auditado (archivo SPLey 417518): https://api.congreso.gob.pe/spley-portal-service/archivo/NDE3NTE4/pdf
 - Cita literal del proyecto (Artículo 17, numeral 17.8 (frente a los numerales 13.6 y 13.8)): "El MINEM, con apoyo de los gobiernos regionales, facilita a solicitud de parte la negociación de contratos de explotación o cesión."
 - Cita literal de la norma vigente (TUO de la Ley N.° 27444 - LPAG (D.S. N.° 006-2026-JUS), Art. 61, num. 61.1; SPIJ H1437910, https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1437910): "La competencia de las entidades tiene su fuente en la Constitución y en la ley, y es reglamentada por las normas administrativas que de aquéllas se derivan."
@@ -484,12 +485,19 @@ c) Inhabilitación permanente."
 
 ## Changelog (https://leyes-pe.crafter.ing/changelog)
 
+### v0.4.0 (12 dic 2026): Decisiones del Tribunal Constitucional en Lean 4, precedentes vinculantes y 7.ª verificación en /lint
+- Control constitucional en Lean 4. PeLaw.TC y PeLaw.TCCases (38 teoremas nuevos, 439/439 auditados, 0 sorry, 0 native_decide): votos por extremo (5 de 7 en PI y en precedentes desde julio 2021), expulsión parcial que conserva el artículo vivo, efecto al día siguiente de El Peruano, no reviviscencia (Ley 31307 art. 82), versión textual y 8 mutaciones negativas nuevas (9+14).
+- Hallazgo vivo contra el SPIJ. STC 00026-2021-PI/TC (publicada 01/08/2024): probado en Lean 4 que el SPIJ vigente de la Ley N.° 27785 (arts. 11 y 46) sigue imprimiendo dos frases expulsadas por el TC.
+- Compuerta de 9 trampas y catálogo abierto. Paquete modular py/tc/ con compuerta humana atada a SHA-256 (data/tc_reviews.json), catálogo de 57 precedentes y 5 aristas de modificación/derogación, notas TC/ en Obsidian (241 notas Markdown, 245 archivos) y tc.json.
+- Portada, linter y CLI. Capítulo dedicado #tc en la portada con filtros, enlace directo en el encabezado, 7.ª verificación tc en /lint y comando uvx leyes-pe tc.
+- Enlaces: https://leyes-pe.crafter.ing/changelog#v0-4-0, https://github.com/crafter-research/leyes-pe/releases/tag/v0.4.0, https://leyes-pe.crafter.ing/#tc, https://leyes-pe.crafter.ing/tc.json, https://github.com/crafter-research/leyes-pe/blob/main/lean/PeLaw/TC.lean
+
 ### v0.3.0 (12 dic 2026): Jerarquía normativa en Lean 4, vault de Obsidian e issue tracker legislativo
 - Jerarquía normativa en Lean 4. PeLaw.Hierarchy y PeLaw.HierarchyCases: 401/401 teoremas y 616 definiciones auditadas, modelo de 4 rangos (Const. arts. 51, 118.8 y 200.4-5; LOPE art. 11), frontera de ámbito nacional y regional (STC 00020-2005-PI/TC) y 9+6 pruebas de mutación.
 - Vault de Obsidian. leyes-pe-obsidian-vault.zip: 228 notas Markdown, 11,029 artículos, 2,817 [[wikilinks]] verificados y .obsidian/graph.json listo para Graph View.
 - Issue tracker del Congreso. Seguimiento #01 a #17 en /congreso: línea base inmutable, compuerta contra cierres falsos (48/48 tests), botón «Copiar observación técnica» y transiciones en /congreso/feed.xml.
 - CLI y sitio. leyes-pe==0.3.0 publicado en PyPI con OIDC, portada editorial en cinco capítulos y este registro de cambios.
-- Enlaces: https://leyes-pe.crafter.ing/changelog#v0-3-0, https://github.com/crafter-research/leyes-pe/releases/tag/v0.3.0, https://pypi.org/project/leyes-pe/0.3.0/, https://leyes-pe.crafter.ing/congreso, https://github.com/crafter-research/leyes-pe/blob/main/lean/PeLaw/Hierarchy.lean
+- Enlaces: https://leyes-pe.crafter.ing/changelog#v0-3-0, https://pypi.org/project/leyes-pe/0.3.0/, https://leyes-pe.crafter.ing/congreso, https://github.com/crafter-research/leyes-pe/blob/main/lean/PeLaw/Hierarchy.lean
 
 ### v0.2.0 (12 dic 2026): Linter en el navegador, CLI en PyPI, GitHub Actions y dataset abierto
 - Linter legislativo. 100 % en el navegador (/lint): menos de 1 ms, 6 verificaciones deterministas y 0 bytes enviados.

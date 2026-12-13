@@ -45,6 +45,13 @@ from xml.sax.saxutils import escape as xml_escape
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import congreso_issues  # noqa: E402
 import export_obsidian  # noqa: E402
+from tc.web import (  # noqa: E402
+    build_lint_tc_index,
+    build_tc_payload,
+    render_method_tc,
+    render_tc_page_blocks,
+    render_tc_section,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -166,6 +173,14 @@ MUTATION_LABELS = {
     "neg_balanced_parens_claimed_unbalanced": "Presentar como desbalanceados unos paréntesis equilibrados",
     "neg_ds016_promoted_to_rango_ley": "Subir el reglamento D.S. N.° 016-2024-JUS al rango de ley",
     "neg_ley29733_quote_diez_to_veinte": "Cambiar “diez” por “veinte” en la cita de la Ley N.° 29733, art. 40",
+    "neg_pi_votes_quorum_minus_one": "Aceptar una expulsión del TC con 4 votos en lugar de 5 (LOTC art. 5)",
+    "neg_tc_fallo_quote_tamper": "Alterar el artículo citado en el fallo de la STC 00020-2015-PI/TC",
+    "neg_effective_same_day": "Aplicar una sentencia del TC el mismo día de su publicación (Const. art. 204)",
+    "neg_overrule_reversed": "Invertir el orden temporal al dejar sin efecto un precedente del TC",
+    "neg_post2021_prec_four_votes": "Aceptar un precedente posterior a julio 2021 con 4 votos en lugar de 5 (Ley 31307 art. VI TP)",
+    "neg_amparo_promoted_to_pi": "Presentar el amparo STC 01124-2001-AA/TC como proceso de inconstitucionalidad",
+    "neg_spij_mismatched_phrase": "Emparejar en TCEvidence una frase del SPIJ que no coincide con el fallo del TC",
+    "neg_overrule_downgraded_to_specifies": "Rebajar la derogación de 03741-2004-PA/TC a una simple precisión sin dejarla sin efecto",
 }
 ESTADOS = {
     "EN AGENDA DEL PLENO": "En agenda del Pleno",
@@ -320,7 +335,7 @@ CONGRESO_OUT = WEB / "congreso.json"
 CONGRESO_MAPA_HTML = WEB / "congreso" / "mapa.html"
 CENSUS_SRC = DATA / "congreso_census_2026.json"
 CENSUS_OUT = WEB / "congreso-census.json"
-OG_IMAGES = {"og.png": (1200, 630), "og-mapa.png": (1200, 630), "og-congreso.png": (1200, 630), "og-lint.png": (1200, 630)}
+OG_IMAGES = {"og.png": (1200, 630), "og-mapa.png": (1200, 630), "og-congreso.png": (1200, 630), "og-lint.png": (1200, 630), "og-tc.png": (1200, 630)}
 SITEMAP_OUT = WEB / "sitemap.xml"
 LLMS_OUT = WEB / "llms.txt"
 LLMS_FULL_OUT = WEB / "llms-full.txt"
@@ -329,22 +344,25 @@ LINT_HTML = WEB / "lint.html"
 LINT_INDEX_OUT = WEB / "lint-index.json"
 FEED_OUT = WEB / "congreso" / "feed.xml"
 THEOREM_LOCS = DATA / "theorem_locs.json"
+TC_OUT = WEB / "tc.json"
+TC_HTML = WEB / "tc.html"
 EXPORT_SCRIPT = ROOT / "py" / "export_dataset.py"
-RELEASE_TAG = "v0.3.0"
+RELEASE_TAG = "v0.4.0"
 RELEASE_URL = f"{REPO_URL}/releases/tag/{RELEASE_TAG}"
 RELEASE_ASSETS = ("leyes-pe-articulos.jsonl", "leyes-pe-congreso-2026.jsonl", "leyes-pe-hallazgos.jsonl", "SHA256SUMS.txt")
 RELEASE_VAULT = "leyes-pe-obsidian-vault.zip"
 CI_URL = f"{REPO_URL}/actions/workflows/verify.yml"
 PYPI_URL = "https://pypi.org/project/leyes-pe/"
 LINT_PY = ROOT / "py" / "lint.py"
-RELEASE_VAULT_BYTES = 2_697_188
+RELEASE_VAULT_BYTES = 2_720_000
 CLI_CMD = "uvx leyes-pe lint --preset ley-32069"
 CHANGELOG_HTML = WEB / "changelog.html"
 CHANGELOG_TITLE = "Changelog · leyes-pe"
-NAV = (("/mapa", "Mapa"), ("/congreso", "Congreso"), ("/lint", "Linter"), ("/changelog", "Changelog"))
+NAV = (("/mapa", "Mapa"), ("/tc", "TC"), ("/congreso", "Congreso"), ("/lint", "Linter"), ("/changelog", "Changelog"))
 TOPBARS = {
     "web/index.html": {"current": ""},
     "web/mapa.html": {"current": "/mapa", "png": ("m-png", "Descargar PNG de 1200 por 675 píxeles")},
+    "web/tc.html": {"current": "/tc"},
     "web/congreso.html": {"current": "/congreso", "rss": True},
     "web/congreso/mapa.html": {"current": "/congreso", "rss": True,
                                "png": ("cgx-png", "Descargar PNG de 1200 por 675 píxeles de la escala activa")},
@@ -3153,6 +3171,12 @@ def render_sitemap(snap_iso: str, congreso_iso: str) -> str:
         "    <priority>0.9</priority>\n"
         "  </url>\n"
         "  <url>\n"
+        f"    <loc>{SITE}/tc</loc>\n"
+        f"    <lastmod>{snap_iso}</lastmod>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>0.9</priority>\n"
+        "  </url>\n"
+        "  <url>\n"
         f"    <loc>{SITE}/congreso</loc>\n"
         f"    <lastmod>{congreso_iso}</lastmod>\n"
         "    <changefreq>daily</changefreq>\n"
@@ -3218,6 +3242,7 @@ def render_llms_txt(K: dict, cases: list[dict], CG: dict, full: bool = False) ->
 
 - [Observatorio y casos críticos]({SITE}/): portada en cinco capítulos: 6 casos verificados con calculadora interactiva de multas del art. 89 de la Ley N.° 32069 y la jerarquía normativa en Lean 4, issue tracker del Congreso ({K['cg_issue_range']}), herramientas (linter, vault de Obsidian y CLI), explorador de {K['published_total']} hallazgos confiables ({K['holds_total']} señales de extracción retenidas detrás de toggle) y metodología con preguntas frecuentes.
 - [El plano de la legislación peruana]({SITE}/mapa): visualización interactiva de las {K['laws_total']} normas y {K['articles_total']} artículos en un solo plano, con arcos de remisiones vigentes y rotas, celdas fantasma y descarga PNG 1200x675.
+- [Tribunal Constitucional en Lean 4]({SITE}/tc): mapa interactivo de 12 fallos verificados con SHA-256 de tc.gob.pe frente al SPIJ, cronología de los 57 precedentes vinculantes (Informe 023-2025-MGS, 5 aristas y quiebre de 5 votos de julio 2021) y auditoría de 63 notas de inconstitucionalidad en 13 normas vigentes del SPIJ ({K['theorems_tc']} teoremas en PeLaw.TC y PeLaw.TCCases).
 - [Monitor del Congreso 2026-2031]({SITE}/congreso): censo bicameral de {K['cg_census']} expedientes, {K['cg_scanned']} proyectos activos escaneados y {K['cg_findings']} choques verificados palabra por palabra contra la Constitución y las leyes vigentes del SPIJ, con fichas citables, filtros por cámara, estado, bancada, categoría y severidad, y tarjetas PNG 1200x675.
 - [Mapa del Congreso 2026-2031]({SITE}/congreso/mapa): mapa interactivo a pantalla completa con dos escalas: los {K['cg_scanned']} proyectos activos con {K['cg_findings']} arcos de choque hacia {K['cg_norms']} normas vigentes del SPIJ, y el [censo completo de {K['cg_census']} expedientes]({SITE}/congreso/mapa?escala=censo) (un trazo por expediente, agrupados por cámara y etapa), con fichas citables, búsqueda en todo el censo y descarga PNG 1200x675.
 - [Linter legislativo]({SITE}/lint): audita en el navegador, sin enviar el texto a ningún servidor, cualquier proyecto de ley o norma contra las {K['laws_total']} normas del índice ({K['articles_total']} artículos): remisiones a artículos inexistentes o derogados, normas derogadas citadas como vigentes, entidades extintas, duplicados y saltos de numeración, rangos de multa imposibles, tramos superpuestos y señales de iniciativa de gasto (art. 79) o de modificación de contratos vigentes (art. 62). Reporte en Markdown y JSON.
@@ -3632,7 +3657,7 @@ def lint_bill_preset(bill: dict, rows: list[dict], intro: str, logic_src: str) -
 
 
 def lint_index_build(laws: dict[str, Law], order: list[str], collisions: dict, congreso: dict, logic_src: str,
-                     locs: dict, summary: dict, snap: str, snap_iso: str) -> tuple[str, dict]:
+                     locs: dict, summary: dict, snap: str, snap_iso: str, tc_index: dict | None = None) -> tuple[str, dict]:
     from checks import STALE_AGENCIES
 
     out_laws = []
@@ -3756,6 +3781,21 @@ def lint_index_build(laws: dict[str, Law], order: list[str], collisions: dict, c
             "text": lint_law_preset(laws["DS-016-2024-JUS"], ["TP-II", "45", "90", "96", "111", "117"], snap),
         },
         {
+            "id": "ley-27785-tc",
+            "label": "Ley 27785 · STC 00026-2021-PI/TC",
+            "tag": "Control TC",
+            "source_url": SPIJ.format(laws["LEY-27785"].spij),
+            "note": "Remisión a los arts. 11 y 46 de la Ley N.° 27785 (frases expulsadas por el TC el 01/08/2024) y cita al precedente dejado sin efecto STC 03741-2004-PA/TC.",
+            "note_url": f"{SITE}/#tc-00026-2021-PI",
+            "text": (
+                "PROYECTO DE LEY DE CONTROL GUBERNAMENTAL (EJEMPLO TC)\n\n"
+                "Artículo 1.- Aplicación de sanciones\n"
+                "El procedimiento sancionador aplica el artículo 46 de la Ley N.° 27785 y el artículo 11 de la Ley N.° 27785.\n\n"
+                "Artículo 2.- Control difuso administrativo\n"
+                "Los tribunales administrativos ejercen control difuso conforme a la STC 03741-2004-PA/TC.\n"
+            ),
+        },
+        {
             "id": "limpio",
             "label": "Texto limpio (0 errores)",
             "tag": "Control",
@@ -3778,6 +3818,7 @@ def lint_index_build(laws: dict[str, Law], order: list[str], collisions: dict, c
         "repealed_laws": rep_laws,
         "stale_agencies": agencies,
         "presets": presets,
+        "tc": tc_index or {},
     }
     if sum(len(laws[lid].articles) for lid in order) != summary["articles_total"]:
         raise SystemExit("lint-index.json: parsed article rows disagree with data/summary.json articles_total")
@@ -4042,7 +4083,7 @@ def render_method_hierarchy(K: dict, H: dict) -> str:
         'citas contra el texto del SPIJ. Dentro de un mismo ámbito territorial se aplica, en este orden, el rango superior '
         '(lex superior), la regla especial registrada de forma explícita (lex specialis) y la publicación posterior '
         '(lex posterior). Entre ámbitos distintos (nacional y regional) solo la Constitución desplaza a otra norma, porque '
-        'la relación es de competencia y no de jerarquía (STC 00020-2005-PI/TC); un proyecto de ley no desplaza a ninguna '
+        'la relación es de competencia y no de jerarquía (STC 00020-2005-PI/TC y 00021-2005-PI/TC); un proyecto de ley no desplaza a ninguna '
         'norma. El kernel verifica que cada conclusión se sigue de ese modelo y de las citas literales '
         f'(<span data-k="theorems_hierarchy">{esc(K["theorems_hierarchy"])}</span> teoremas). Asignar el rango de cada '
         'norma, registrar qué regla es especial, decidir si una materia es de competencia nacional o regional y cómo '
@@ -4129,7 +4170,7 @@ def render_hierarchy(K: dict, hierarchy: dict, H: dict, locs: dict) -> str:
         f'<p class="hier-basis">Const. arts. 51, 118.8 y 200.4-5 · LOPE art. 11 {lean_anchor(H["basis_theorem"])}</p></div>'
         f'<div class="hier-b">{"".join(cards)}'
         '<p class="hier-scope"><b>Frontera de ámbito.</b> Entre lo nacional y lo regional manda la competencia, no el rango: '
-        'solo la Constitución desplaza entre ámbitos (STC 00020-2005-PI/TC).</p>'
+        'solo la Constitución desplaza entre ámbitos (STC 00020-2005-PI/TC y 00021-2005-PI/TC).</p>'
         f'<p class="hier-foot"><span class="hier-n">{K["theorems_hierarchy"]} teoremas</span> {K["theorems_hierarchy_model"]} del modelo y '
         f'{K["theorems_hierarchy_cases"]} casos atados al texto del SPIJ. Asignar rangos y competencias sigue siendo una '
         'decisión jurídica humana.</p></div></section>'
@@ -4195,6 +4236,7 @@ def render_footer(K: dict) -> str:
         '<a href="/congreso/feed.xml">RSS</a>',
         '<a href="/llms.txt">llms.txt</a>',
         '<a href="/data.json">data.json</a>',
+        '<a href="/tc.json">tc.json</a>',
     )
     return (
         '<footer class="footer">\n  <div class="wrap">\n'
@@ -4203,7 +4245,7 @@ def render_footer(K: dict) -> str:
         '    <div class="foot-grid">\n'
         f'      <p>Un proyecto de {ext("https://crafter.ing", "Crafter Research")}, Lima, hecho por '
         f'{ext("https://www.railly.dev", "Railly Hugo")}. Código bajo licencia MIT.</p>\n'
-        f'      <p>Datos: SPIJ (MINJUSDH) y Portal de Proyectos de Ley del Congreso (SPLey). Snapshot del {K["snapshot_short"]}.</p>\n'
+        f'      <p>Datos: SPIJ (MINJUSDH), Tribunal Constitucional (tc.gob.pe) y Congreso (SPLey). Snapshot del {K["snapshot_short"]}.</p>\n'
         '      <p>Información técnica. No constituye dictamen ni asesoría legal.</p>\n'
         '    </div>\n  </div>\n</footer>'
     )
@@ -4217,6 +4259,36 @@ def render_home_faq(faqs: list[tuple[str, str]]) -> str:
 
 
 CHANGELOG = (
+    {
+        "v": "0.4.0",
+        "date": "2026-12-12",
+        "label": "12 dic 2026",
+        "title": "Decisiones del Tribunal Constitucional en Lean 4, precedentes vinculantes y 7.ª verificación en /lint",
+        "stats": (("439/439", "teoremas"), ("12", "fallos TC verificados"), ("57", "precedentes catalogados")),
+        "items": (
+            ("Control constitucional en Lean 4.",
+             "<code>PeLaw.TC</code> y <code>PeLaw.TCCases</code> (38 teoremas nuevos, 439/439 auditados, 0 "
+             "<code>sorry</code>, 0 <code>native_decide</code>): votos por extremo (5 de 7 en PI y en precedentes desde "
+             "julio 2021), expulsión parcial que conserva el artículo vivo, efecto al día siguiente de El Peruano, "
+             "no reviviscencia (Ley 31307 art. 82), versión textual y 8 mutaciones negativas nuevas (9+14)."),
+            ("Hallazgo vivo contra el SPIJ.",
+             "<code>STC 00026-2021-PI/TC</code> (publicada 01/08/2024): probado en Lean 4 que el SPIJ vigente de la "
+             "Ley N.° 27785 (arts. 11 y 46) sigue imprimiendo dos frases expulsadas por el TC."),
+            ("Compuerta de 9 trampas y catálogo abierto.",
+             "Paquete modular <code>py/tc/</code> con compuerta humana atada a SHA-256 (<code>data/tc_reviews.json</code>), "
+             "catálogo de 57 precedentes y 5 aristas de modificación/derogación, notas <code>TC/</code> en Obsidian "
+             "(241 notas Markdown, 245 archivos) y <a href=\"/tc.json\">tc.json</a>."),
+            ("Portada, linter y CLI.",
+             "Capítulo dedicado <code>#tc</code> en la portada con filtros, enlace directo en el encabezado, "
+             "7.ª verificación <code>tc</code> en <a href=\"/lint\">/lint</a> y comando <code>uvx leyes-pe tc</code>."),
+        ),
+        "links": (
+            ("Release v0.4.0", f"{REPO_URL}/releases/tag/v0.4.0"),
+            ("Sección TC", "/#tc"),
+            ("tc.json", "/tc.json"),
+            ("PeLaw/TC.lean", f"{REPO_URL}/blob/main/lean/PeLaw/TC.lean"),
+        ),
+    },
     {
         "v": "0.3.0",
         "date": "2026-12-12",
@@ -4405,6 +4477,8 @@ THEOREM_PARTS = {
     "logic_theorems": "PeLaw.Logic",
     "hierarchy_theorems": "PeLaw.Hierarchy",
     "hierarchy_cases_theorems": "PeLaw.HierarchyCases",
+    "tc_theorems": "PeLaw.TC",
+    "tc_cases_theorems": "PeLaw.TCCases",
     "ref_theorems": "PeLaw.Refs",
     "fault_theorems": "PeLaw.Faults",
 }
@@ -4502,7 +4576,7 @@ def hierarchy_web(hierarchy: dict, axioms: dict, locs: dict, cases: list[dict], 
 def vault_notes(summary: dict) -> int:
     """Markdown notes in leyes-pe-obsidian-vault.zip, from the budget pinned in py/export_obsidian.py."""
     E = export_obsidian.EXPECTED
-    notes = E["norms"] + E["findings"] + E["collisions"] + E["bills"] + E["ramas"] + 2
+    notes = E["norms"] + E["findings"] + E["collisions"] + E["bills"] + E["ramas"] + E.get("tc_notes", 0) + 2
     if notes + 4 != E["files"] or E["ref_links"] != summary["refs_proved_live"] or E["norms"] != summary["laws_total"]:
         raise SystemExit("py/export_obsidian.py EXPECTED disagrees with data/summary.json or its own file budget")
     return notes
@@ -4645,6 +4719,9 @@ def build() -> tuple[str, str, dict]:
         "theorems_hierarchy": miles(tc["hierarchy_theorems"] + tc["hierarchy_cases_theorems"]),
         "theorems_hierarchy_model": miles(tc["hierarchy_theorems"]),
         "theorems_hierarchy_cases": miles(tc["hierarchy_cases_theorems"]),
+        "theorems_tc": miles(tc["tc_theorems"] + tc["tc_cases_theorems"]),
+        "theorems_tc_model": miles(tc["tc_theorems"]),
+        "theorems_tc_cases": miles(tc["tc_cases_theorems"]),
         "theorems_kernel": miles(tc["kernel_theorems"]),
         "deep_families": miles(len(families)),
         "native_decide": "0" if not axioms["native_decide_used"] else "sí",
@@ -4771,6 +4848,10 @@ def build() -> tuple[str, str, dict]:
     snap_iso = snap_dt.strftime("%Y-%m-%d")
     congreso_iso = max(scan_dt, audit_dt).strftime("%Y-%m-%d")
 
+    TC = build_tc_payload(locs, REPO_URL, axioms)
+    tc_str = json.dumps(TC, ensure_ascii=False, separators=(",", ":")) + "\n"
+    lint_tc_idx = build_lint_tc_index(TC)
+
     doc = INDEX.read_text(encoding="utf-8")
     order = [n["id"] for n in manifest["norms"]]
     for name, content in (
@@ -4780,12 +4861,14 @@ def build() -> tuple[str, str, dict]:
         ("case01", render_case01(cases[0], laws)),
         ("cases", render_cases(cases, laws)),
         ("hierarchy", render_hierarchy(K, hierarchy, H, locs)),
+        ("tc", render_tc_section(TC, locs, REPO_URL)),
         ("congreso-home", render_cg_home(CG)),
         ("tools", render_tools(K)),
         ("manifest", render_manifest(laws, order)),
         ("holds", render_holds(holds)),
         ("mutation", render_mutation(mutation)),
         ("method-hierarchy", render_method_hierarchy(K, H)),
+        ("method-tc", render_method_tc(TC)),
         ("faq-home", render_home_faq(home_faqs(K))),
         ("footer", render_footer(K)),
     ):
@@ -4842,7 +4925,7 @@ def build() -> tuple[str, str, dict]:
     if (f'RELEASE_VERSION = "{RELEASE_TAG}"' not in export_src
             or any(a not in export_src for a in (*RELEASE_ASSETS[:3], RELEASE_VAULT))):
         raise SystemExit("RELEASE_TAG / RELEASE_ASSETS disagree with py/export_dataset.py")
-    lint_index_str, lint_info = lint_index_build(laws, order, collisions, congreso, logic_src, locs, summary, snap, snap_iso)
+    lint_index_str, lint_info = lint_index_build(laws, order, collisions, congreso, logic_src, locs, summary, snap, snap_iso, lint_tc_idx)
     lint_faq = lint_faqs(K)
     lint_doc = LINT_HTML.read_text(encoding="utf-8")
     for name, content in (
@@ -4865,6 +4948,21 @@ def build() -> tuple[str, str, dict]:
     ):
         cl_doc = inject(cl_doc, name, content)
     cl_doc = fill_numbers(cl_doc, K)
+    tc_doc = TC_HTML.read_text(encoding="utf-8")
+    tc_blocks = render_tc_page_blocks(TC, K, SITE, REPO_URL, snap_iso)
+    for name, content in (
+        ("tc-meta", tc_blocks["tc-meta"]),
+        ("jsonld-tc", tc_blocks["jsonld-tc"]),
+        ("topbar", render_topbar(**TOPBARS["web/tc.html"])),
+        ("tc-rulings", tc_blocks["tc-rulings"]),
+        ("tc-precedents", tc_blocks["tc-precedents"]),
+        ("tc-audit", tc_blocks["tc-audit"]),
+        ("tc-method", tc_blocks["tc-method"]),
+        ("tc-faq", tc_blocks["tc-faq"]),
+        ("footer", render_footer(K)),
+    ):
+        tc_doc = inject(tc_doc, name, content)
+    tc_doc = fill_numbers(tc_doc, K)
     feed_str = render_feed(CG, K, max(scan_dt, audit_dt), audit_dt)
     sitemap_str = render_sitemap(snap_iso, congreso_iso)
     llms_str = render_llms_txt(K, cases, CG)
@@ -4873,6 +4971,9 @@ def build() -> tuple[str, str, dict]:
         "styles.css": digest((WEB / "styles.css").read_bytes()),
         "app.js": digest((WEB / "app.js").read_bytes()),
         "theme.js": digest((WEB / "theme.js").read_bytes()),
+        "tc.css": digest((WEB / "tc.css").read_bytes()),
+        "tc.js": digest((WEB / "tc.js").read_bytes()),
+        "tc.json": digest(tc_str),
         "mapa.css": digest((WEB / "mapa.css").read_bytes()),
         "mapa.js": digest((WEB / "mapa.js").read_bytes()),
         "data.json": digest(data_str),
@@ -4904,7 +5005,8 @@ def build() -> tuple[str, str, dict]:
     cgm_doc = stamp(cgm_doc, stamps)
     lint_doc = stamp(lint_doc, stamps)
     cl_doc = stamp(cl_doc, stamps)
-    pages = {"web/index.html": doc, "web/mapa.html": mapa_doc, "web/congreso.html": cg_doc,
+    tc_doc = stamp(tc_doc, stamps)
+    pages = {"web/index.html": doc, "web/mapa.html": mapa_doc, "web/tc.html": tc_doc, "web/congreso.html": cg_doc,
              "web/congreso/mapa.html": cgm_doc, "web/lint.html": lint_doc, "web/changelog.html": cl_doc}
     want_nav = [href for href, _label in NAV]
     for page, html_doc in pages.items():
@@ -4914,10 +5016,10 @@ def build() -> tuple[str, str, dict]:
             raise SystemExit(f"{page}: the topbar must be the shared one with {want_nav}")
         if bars[0] != render_topbar(**TOPBARS[page]):
             raise SystemExit(f"{page}: topbar drifted from render_topbar()")
-    if len(re.findall(r"<h1\b", cl_doc)) != 1 or len(re.findall(r"<h1\b", doc)) != 1:
-        raise SystemExit("web/index.html and web/changelog.html need exactly one <h1>")
+    if len(re.findall(r"<h1\b", cl_doc)) != 1 or len(re.findall(r"<h1\b", doc)) != 1 or len(re.findall(r"<h1\b", tc_doc)) != 1:
+        raise SystemExit("web/index.html, web/tc.html and web/changelog.html need exactly one <h1>")
     for page, html_doc in (("web/lint.html", lint_doc), ("web/congreso/mapa.html", cgm_doc),
-                           ("web/changelog.html", cl_doc)):
+                           ("web/changelog.html", cl_doc), ("web/tc.html", tc_doc)):
         loose = re.findall(r'(?:<link[^>]+href|<script[^>]+src|data-src)="(/[\w.-]+\.(?:css|js|json))"', html_doc)
         if loose:
             raise SystemExit(f"{page}: assets without a ?v= stamp: {loose}")
@@ -4930,7 +5032,7 @@ def build() -> tuple[str, str, dict]:
             "llms": llms_str, "llms_full": llms_full_str, "congreso_html": cg_doc, "congreso_json": cg_str,
             "findings_cg": len(CG["views"]), "congreso_mapa_html": cgm_doc, "census": census_str, "census_stats": CS,
             "lint_html": lint_doc, "lint_index": lint_index_str, "lint_info": lint_info, "feed": feed_str,
-            "changelog_html": cl_doc}
+            "changelog_html": cl_doc, "tc_json": tc_str, "tc_html": tc_doc, "tc_stats": TC["stats"]}
     return data_str, doc, info
 
 
@@ -4946,6 +5048,8 @@ def main() -> int:
     args = ap.parse_args()
     data_str, doc, info = build()
     extra = (
+        (TC_OUT, info["tc_json"]),
+        (TC_HTML, info["tc_html"]),
         (MAPA_OUT, info["mapa"]),
         (MAPA_REFS, info["mapa_refs"]),
         (MAPA_HTML, info["mapa_html"]),
@@ -4964,12 +5068,13 @@ def main() -> int:
     for path, want in ((OUT, data_str), (INDEX, doc), (NOT_FOUND, info["not_found"])) + extra:
         if "\u2013" in want or "\u2014" in want:
             raise SystemExit(f"{path.relative_to(ROOT)}: generated output contains an en or em dash")
-    for name in ("congreso-mapa.css", "congreso-mapa.js", "lint.css", "lint.js", "styles.css", "app.js", "changelog.css"):
+    for name in ("congreso-mapa.css", "congreso-mapa.js", "lint.css", "lint.js", "styles.css", "app.js", "changelog.css", "tc.css", "tc.js"):
         src = (WEB / name).read_text(encoding="utf-8")
         if "\u2013" in src or "\u2014" in src:
             raise SystemExit(f"web/{name} contains an en or em dash")
     for path, page in ((CONGRESO_MAPA_HTML, info["congreso_mapa_html"]), (LINT_HTML, info["lint_html"]),
-                       (INDEX, doc), (MAPA_HTML, info["mapa_html"]), (CONGRESO_HTML, info["congreso_html"]),
+                       (INDEX, doc), (MAPA_HTML, info["mapa_html"]), (TC_HTML, info["tc_html"]),
+                       (CONGRESO_HTML, info["congreso_html"]),
                        (NOT_FOUND, info["not_found"]), (CHANGELOG_HTML, info["changelog_html"])):
         if re.search(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>|\son[a-z]+=|\sstyle=", page):
             raise SystemExit(f"{path.relative_to(ROOT)}: inline scripts, inline handlers or style attributes break the CSP")

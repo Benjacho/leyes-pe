@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-11T00:45:42Z",
+  "updated_at": "2026-12-13T09:15:00Z",
   "state_labels": {
     "abierto": "Abierto",
     "cambio_texto_revisar": "Texto cambió · en revisión",
@@ -15,8 +15,8 @@
       "pls": [
         "00040-2026-2031-S"
       ],
-      "state": "abierto",
-      "since": "2026-12-11",
+      "state": "corregido_verificado",
+      "since": "2026-12-13",
       "pending_change": null,
       "pre_archive_state": null,
       "quotes": {
@@ -33,10 +33,35 @@
           "estado": "EN AGENDA DEL PLENO DEL SENADO"
         }
       },
+      "latest_observed": {
+        "00040-2026-2031-S": {
+          "archivo_id": "417929",
+          "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+          "stage": "Texto sustitutorio",
+          "stage_rank": 3,
+          "estado": "AUTÓGRAFA",
+          "quote": "indeterminate",
+          "date": "2026-12-13",
+          "reviewed": true
+        }
+      },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
-        "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "at": "2026-12-13T09:15:00Z",
+        "result": "transicion",
+        "detail": "00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita indeterminada (0.84).",
+        "observed": {
+          "00040-2026-2031-S": {
+            "estado": "AUTÓGRAFA",
+            "estado_class": "autografa",
+            "archivo_id": "417929",
+            "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+            "stage": "Texto sustitutorio",
+            "method": "pdftotext",
+            "quote": "indeterminate",
+            "ratio": 0.8378,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -44,6 +69,20 @@
           "from": null,
           "to": "abierto",
           "reason": "Revisión inicial de 3 familias"
+        },
+        {
+          "date": "2026-12-13",
+          "from": "abierto",
+          "to": "corregido_verificado",
+          "reason": "Revisión humana verificada: archivo 417929 contiene la cita corregida y ya no la cita observada",
+          "pl": "00040-2026-2031-S",
+          "review": {
+            "pl": "00040-2026-2031-S",
+            "archivo_id": "417929",
+            "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+            "reviewer": "railly",
+            "date": "2026-12-13"
+          }
         }
       ]
     },
@@ -53,8 +92,8 @@
       "pls": [
         "00040-2026-2031-S"
       ],
-      "state": "abierto",
-      "since": "2026-12-11",
+      "state": "aprobado_con_error",
+      "since": "2026-12-13",
       "pending_change": null,
       "pre_archive_state": null,
       "quotes": {
@@ -71,10 +110,35 @@
           "estado": "EN AGENDA DEL PLENO DEL SENADO"
         }
       },
+      "latest_observed": {
+        "00040-2026-2031-S": {
+          "archivo_id": "417929",
+          "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+          "stage": "Texto sustitutorio",
+          "stage_rank": 3,
+          "estado": "AUTÓGRAFA",
+          "quote": "present_exact",
+          "date": "2026-12-13",
+          "reviewed": false
+        }
+      },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
-        "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "at": "2026-12-13T09:15:00Z",
+        "result": "transicion",
+        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "observed": {
+          "00040-2026-2031-S": {
+            "estado": "AUTÓGRAFA",
+            "estado_class": "autografa",
+            "archivo_id": "417929",
+            "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+            "stage": "Texto sustitutorio",
+            "method": "pdftotext",
+            "quote": "present_exact",
+            "ratio": 1.0,
+            "evidence": true
+          }
+        }
       },
       "history": [
         {
@@ -82,6 +146,13 @@
           "from": null,
           "to": "abierto",
           "reason": "Revisión inicial de 3 familias"
+        },
+        {
+          "date": "2026-12-13",
+          "from": "abierto",
+          "to": "aprobado_con_error",
+          "reason": "SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente",
+          "pl": "00040-2026-2031-S"
         }
       ]
     },
@@ -91,8 +162,8 @@
       "pls": [
         "00040-2026-2031-S"
       ],
-      "state": "abierto",
-      "since": "2026-12-11",
+      "state": "aprobado_con_error",
+      "since": "2026-12-13",
       "pending_change": null,
       "pre_archive_state": null,
       "quotes": {
@@ -109,10 +180,35 @@
           "estado": "EN AGENDA DEL PLENO DEL SENADO"
         }
       },
+      "latest_observed": {
+        "00040-2026-2031-S": {
+          "archivo_id": "417929",
+          "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+          "stage": "Texto sustitutorio",
+          "stage_rank": 3,
+          "estado": "AUTÓGRAFA",
+          "quote": "present_exact",
+          "date": "2026-12-13",
+          "reviewed": false
+        }
+      },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
-        "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "at": "2026-12-13T09:15:00Z",
+        "result": "transicion",
+        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "observed": {
+          "00040-2026-2031-S": {
+            "estado": "AUTÓGRAFA",
+            "estado_class": "autografa",
+            "archivo_id": "417929",
+            "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+            "stage": "Texto sustitutorio",
+            "method": "pdftotext",
+            "quote": "present_exact",
+            "ratio": 1.0,
+            "evidence": true
+          }
+        }
       },
       "history": [
         {
@@ -120,6 +216,13 @@
           "from": null,
           "to": "abierto",
           "reason": "Revisión inicial de 3 familias"
+        },
+        {
+          "date": "2026-12-13",
+          "from": "abierto",
+          "to": "aprobado_con_error",
+          "reason": "SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente",
+          "pl": "00040-2026-2031-S"
         }
       ]
     },
@@ -129,8 +232,8 @@
       "pls": [
         "00040-2026-2031-S"
       ],
-      "state": "abierto",
-      "since": "2026-12-11",
+      "state": "aprobado_con_error",
+      "since": "2026-12-13",
       "pending_change": null,
       "pre_archive_state": null,
       "quotes": {
@@ -147,10 +250,35 @@
           "estado": "EN AGENDA DEL PLENO DEL SENADO"
         }
       },
+      "latest_observed": {
+        "00040-2026-2031-S": {
+          "archivo_id": "417929",
+          "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+          "stage": "Texto sustitutorio",
+          "stage_rank": 3,
+          "estado": "AUTÓGRAFA",
+          "quote": "present_exact",
+          "date": "2026-12-13",
+          "reviewed": false
+        }
+      },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
-        "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "at": "2026-12-13T09:15:00Z",
+        "result": "transicion",
+        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "observed": {
+          "00040-2026-2031-S": {
+            "estado": "AUTÓGRAFA",
+            "estado_class": "autografa",
+            "archivo_id": "417929",
+            "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+            "stage": "Texto sustitutorio",
+            "method": "pdftotext",
+            "quote": "present_exact",
+            "ratio": 1.0,
+            "evidence": true
+          }
+        }
       },
       "history": [
         {
@@ -158,6 +286,13 @@
           "from": null,
           "to": "abierto",
           "reason": "Revisión inicial de 3 familias"
+        },
+        {
+          "date": "2026-12-13",
+          "from": "abierto",
+          "to": "aprobado_con_error",
+          "reason": "SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente",
+          "pl": "00040-2026-2031-S"
         }
       ]
     },
@@ -167,8 +302,8 @@
       "pls": [
         "00040-2026-2031-S"
       ],
-      "state": "abierto",
-      "since": "2026-12-11",
+      "state": "aprobado_con_error",
+      "since": "2026-12-13",
       "pending_change": null,
       "pre_archive_state": null,
       "quotes": {
@@ -185,10 +320,35 @@
           "estado": "EN AGENDA DEL PLENO DEL SENADO"
         }
       },
+      "latest_observed": {
+        "00040-2026-2031-S": {
+          "archivo_id": "417929",
+          "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+          "stage": "Texto sustitutorio",
+          "stage_rank": 3,
+          "estado": "AUTÓGRAFA",
+          "quote": "present_exact",
+          "date": "2026-12-13",
+          "reviewed": false
+        }
+      },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
-        "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "at": "2026-12-13T09:15:00Z",
+        "result": "transicion",
+        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "observed": {
+          "00040-2026-2031-S": {
+            "estado": "AUTÓGRAFA",
+            "estado_class": "autografa",
+            "archivo_id": "417929",
+            "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+            "stage": "Texto sustitutorio",
+            "method": "pdftotext",
+            "quote": "present_exact",
+            "ratio": 1.0,
+            "evidence": true
+          }
+        }
       },
       "history": [
         {
@@ -196,6 +356,13 @@
           "from": null,
           "to": "abierto",
           "reason": "Revisión inicial de 3 familias"
+        },
+        {
+          "date": "2026-12-13",
+          "from": "abierto",
+          "to": "aprobado_con_error",
+          "reason": "SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente",
+          "pl": "00040-2026-2031-S"
         }
       ]
     },
@@ -205,8 +372,8 @@
       "pls": [
         "00040-2026-2031-S"
       ],
-      "state": "abierto",
-      "since": "2026-12-11",
+      "state": "aprobado_con_error",
+      "since": "2026-12-13",
       "pending_change": null,
       "pre_archive_state": null,
       "quotes": {
@@ -223,10 +390,35 @@
           "estado": "EN AGENDA DEL PLENO DEL SENADO"
         }
       },
+      "latest_observed": {
+        "00040-2026-2031-S": {
+          "archivo_id": "417929",
+          "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+          "stage": "Texto sustitutorio",
+          "stage_rank": 3,
+          "estado": "AUTÓGRAFA",
+          "quote": "present_exact",
+          "date": "2026-12-13",
+          "reviewed": false
+        }
+      },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
-        "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "at": "2026-12-13T09:15:00Z",
+        "result": "transicion",
+        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "observed": {
+          "00040-2026-2031-S": {
+            "estado": "AUTÓGRAFA",
+            "estado_class": "autografa",
+            "archivo_id": "417929",
+            "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+            "stage": "Texto sustitutorio",
+            "method": "pdftotext",
+            "quote": "present_exact",
+            "ratio": 1.0,
+            "evidence": true
+          }
+        }
       },
       "history": [
         {
@@ -234,6 +426,13 @@
           "from": null,
           "to": "abierto",
           "reason": "Revisión inicial de 3 familias"
+        },
+        {
+          "date": "2026-12-13",
+          "from": "abierto",
+          "to": "aprobado_con_error",
+          "reason": "SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente",
+          "pl": "00040-2026-2031-S"
         }
       ]
     },
@@ -263,9 +462,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00184-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 417635, Dictamen en mayoría), texto no nativo (vision_ocr_8p); una ausencia solo cuenta con pdftotext.",
+        "observed": {
+          "00184-2026-2031-CD": {
+            "estado": "CON DICTAMEN",
+            "estado_class": "activo",
+            "archivo_id": "417635",
+            "pdf_sha256": null,
+            "stage": "Dictamen en mayoría",
+            "method": "vision_ocr_8p",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -301,9 +513,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00184-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 417635, Dictamen en mayoría), texto no nativo (vision_ocr_8p); una ausencia solo cuenta con pdftotext.",
+        "observed": {
+          "00184-2026-2031-CD": {
+            "estado": "CON DICTAMEN",
+            "estado_class": "activo",
+            "archivo_id": "417635",
+            "pdf_sha256": null,
+            "stage": "Dictamen en mayoría",
+            "method": "vision_ocr_8p",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -339,9 +564,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00721-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 415713, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
+        "observed": {
+          "00721-2026-2031-CD": {
+            "estado": "CON DICTAMEN",
+            "estado_class": "activo",
+            "archivo_id": "415713",
+            "pdf_sha256": null,
+            "stage": "Proyecto de ley",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -377,9 +615,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00721-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 415713, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
+        "observed": {
+          "00721-2026-2031-CD": {
+            "estado": "CON DICTAMEN",
+            "estado_class": "activo",
+            "archivo_id": "415713",
+            "pdf_sha256": null,
+            "stage": "Proyecto de ley",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -415,9 +666,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00721-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 415713, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
+        "observed": {
+          "00721-2026-2031-CD": {
+            "estado": "CON DICTAMEN",
+            "estado_class": "activo",
+            "archivo_id": "415713",
+            "pdf_sha256": null,
+            "stage": "Proyecto de ley",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -453,9 +717,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00721-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 415713, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
+        "observed": {
+          "00721-2026-2031-CD": {
+            "estado": "CON DICTAMEN",
+            "estado_class": "activo",
+            "archivo_id": "415713",
+            "pdf_sha256": null,
+            "stage": "Proyecto de ley",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -491,9 +768,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00077-2026-2031-CD: APROBADO, aprobado en la Cámara de Diputados (primera cámara), mismo documento (archivo 416882, Dictamen en mayoría), texto incompleto (0 caracteres, mínimo 2000).",
+        "observed": {
+          "00077-2026-2031-CD": {
+            "estado": "APROBADO",
+            "estado_class": "aprobado_primera_camara",
+            "archivo_id": "416882",
+            "pdf_sha256": null,
+            "stage": "Dictamen en mayoría",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -529,9 +819,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00077-2026-2031-CD: APROBADO, aprobado en la Cámara de Diputados (primera cámara), mismo documento (archivo 416882, Dictamen en mayoría), texto incompleto (0 caracteres, mínimo 2000).",
+        "observed": {
+          "00077-2026-2031-CD": {
+            "estado": "APROBADO",
+            "estado_class": "aprobado_primera_camara",
+            "archivo_id": "416882",
+            "pdf_sha256": null,
+            "stage": "Dictamen en mayoría",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -567,9 +870,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00006-2026-2031-CR: EN COMISIÓN, mismo documento (archivo 414601, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
+        "observed": {
+          "00006-2026-2031-CR": {
+            "estado": "EN COMISIÓN",
+            "estado_class": "activo",
+            "archivo_id": "414601",
+            "pdf_sha256": null,
+            "stage": "Proyecto de ley",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -605,9 +921,22 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00006-2026-2031-CR: EN COMISIÓN, mismo documento (archivo 414601, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
+        "observed": {
+          "00006-2026-2031-CR": {
+            "estado": "EN COMISIÓN",
+            "estado_class": "activo",
+            "archivo_id": "414601",
+            "pdf_sha256": null,
+            "stage": "Proyecto de ley",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {
@@ -654,9 +983,33 @@
         }
       },
       "last_check": {
-        "at": "2026-12-11T00:45:42Z",
+        "at": "2026-12-13T09:15:00Z",
         "result": "sin_cambios",
-        "detail": "Línea base inicial verificada"
+        "detail": "00019-2026-2031-CD: EN DEBATE - PLENO, mismo documento (archivo 416745, Dictamen en mayoría), texto incompleto (0 caracteres, mínimo 2000). 00410-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 417671, Dictamen en mayoría), texto incompleto (0 caracteres, mínimo 2000).",
+        "observed": {
+          "00019-2026-2031-CD": {
+            "estado": "EN DEBATE - PLENO",
+            "estado_class": "activo",
+            "archivo_id": "416745",
+            "pdf_sha256": null,
+            "stage": "Dictamen en mayoría",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          },
+          "00410-2026-2031-CD": {
+            "estado": "CON DICTAMEN",
+            "estado_class": "activo",
+            "archivo_id": "417671",
+            "pdf_sha256": null,
+            "stage": "Dictamen en mayoría",
+            "method": "pdftotext",
+            "quote": null,
+            "ratio": null,
+            "evidence": false
+          }
+        }
       },
       "history": [
         {

@@ -569,7 +569,20 @@ def select_review(issue: dict, analyses: dict[str, dict], reviews: list[dict]) -
             if not quotes:
                 warnings.append(f"{tag}: rechazada, el issue no tiene cita original para {pl}")
                 continue
-            lingering = [(i, r) for i, r in ((i, match_quote(q, a["text"])[1]) for i, q in enumerate(quotes, 1)) if r >= FUZZY_ABSENT]
+            absent_q = (r.get("verified_absent_quote") or "").strip()
+            lingering = []
+            for i, q in enumerate(quotes, 1):
+                mv, mr = match_quote(q, a["text"])
+                if mv in PRESENT:
+                    lingering.append((i, mr))
+                elif mr >= FUZZY_ABSENT:
+                    if (
+                        absent_q
+                        and normalize_quote(absent_q) in normalize_quote(q)
+                        and match_quote(absent_q, a["text"])[0] == ABSENT
+                    ):
+                        continue
+                    lingering.append((i, mr))
             if lingering:
                 which = ", ".join(f"cita {i} de {len(quotes)} (ratio {r:.2f})" for i, r in lingering)
                 warnings.append(f"{tag}: rechazada, la cita original sigue en el documento: {which}")

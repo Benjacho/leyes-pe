@@ -2737,7 +2737,7 @@ h2 {
 .iss-head,
 .iss-row {
   display: grid;
-  grid-template-columns: 3.25rem 7.25rem minmax(0, 1fr) minmax(0, 16rem) 1.25rem;
+  grid-template-columns: 3.25rem 12.75rem minmax(0, 1fr) minmax(0, 15rem) 1.25rem;
   align-items: baseline;
   gap: 1.25rem;
 }

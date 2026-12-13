@@ -1,0 +1,772 @@
+{
+  "schema": 1,
+  "source": "Tribunal Constitucional del Perú, Informe N.° 023-2025-MGS (CEC-TC) + verificación directa en tc.gob.pe",
+  "snapshot": "2026-12-12",
+  "precedents_count": 57,
+  "edges_count": 5,
+  "precedents": [
+    {
+      "id": "04745-2022-PC",
+      "cita": "STC 04745-2022-PC/TC",
+      "sigla_original": "PC",
+      "pub_date": "2025-05-09",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null,
+      "quorum_verificado": false
+    },
+    {
+      "id": "01301-2023-PA",
+      "cita": "STC 01301-2023-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2024-06-25",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null,
+      "quorum_verificado": false
+    },
+    {
+      "id": "02903-2023-PA",
+      "cita": "STC 02903-2023-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2024-02-09",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null,
+      "quorum_verificado": false
+    },
+    {
+      "id": "05134-2022-PA",
+      "cita": "STC 05134-2022-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2023-07-04",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "LEY-31307"
+      ],
+      "summary": "Establece nuevas reglas sustanciales y procesales sobre enfermedades profesionales y deja sin efecto la STC 00799-2014-PA/TC.",
+      "votes": 5,
+      "fj": "35",
+      "quorum_verificado": true
+    },
+    {
+      "id": "00419-2022-PA",
+      "cita": "STC 00419-2022-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2023-07-04",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null,
+      "quorum_verificado": false
+    },
+    {
+      "id": "03525-2021-PA",
+      "cita": "STC 03525-2021-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2023-02-07",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "DS-133-2013-EF"
+      ],
+      "summary": "Prohíbe computar intereses moratorios tributarios una vez vencido el plazo legal de resolución en sede administrativa o judicial (caso Maxco S.A.).",
+      "votes": 5,
+      "fj": "69",
+      "quorum_verificado": true
+    },
+    {
+      "id": "03324-2021-PHC",
+      "cita": "STC 03324-2021-HC/TC",
+      "sigla_original": "HC",
+      "pub_date": "2022-12-06",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null,
+      "quorum_verificado": false
+    },
+    {
+      "id": "03432-2018-PA",
+      "cita": "STC 03432-2018-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2022-02-10",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null,
+      "quorum_verificado": false
+    },
+    {
+      "id": "02677-2016-PA",
+      "cita": "STC 02677-2016-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2018-12-14",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "00799-2014-PA",
+      "cita": "STC 00799-2014-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2018-12-14",
+      "status": "dejado_sin_efecto",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "LEY-31307"
+      ],
+      "summary": "Reglas sobre certificados médicos en rentas vitalicias, dejadas sin efecto por la STC 05134-2022-PA/TC.",
+      "votes": null,
+      "fj": "25"
+    },
+    {
+      "id": "06681-2013-PA",
+      "cita": "STC 06681-2013-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2016-07-23",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "DS-003-97-TR",
+        "LEY-30057"
+      ],
+      "summary": "Precisa el ámbito de aplicación del precedente Huatuco (STC 05057-2013-PA/TC), excluyendo a obreros municipales fuera de la carrera administrativa (caso Cruz Llamos).",
+      "votes": 4,
+      "fj": "11-15",
+      "node_kind": "precision_jurisprudencial",
+      "quorum_verificado": true
+    },
+    {
+      "id": "04968-2014-PHC",
+      "cita": "STC 04968-2014-HC/TC",
+      "sigla_original": "HC",
+      "pub_date": "2015-11-04",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "02383-2013-PA",
+      "cita": "STC 02383-2013-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2015-07-09",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "LEY-31307"
+      ],
+      "summary": "Fija criterios objetivo y subjetivo para evaluar la vía igualmente satisfactoria en el amparo (caso Elgo Ríos).",
+      "votes": null,
+      "fj": "15"
+    },
+    {
+      "id": "05057-2013-PA",
+      "cita": "STC 05057-2013-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2015-06-05",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "DS-003-97-TR",
+        "LEY-30057"
+      ],
+      "summary": "Exige concurso público de méritos para plaza presupuestada y vacante de duración indeterminada en reposición laboral estatal (caso Huatuco).",
+      "votes": 5,
+      "fj": "18, 20-23",
+      "pub_web": "2015-06-01",
+      "quorum_verificado": true
+    },
+    {
+      "id": "00987-2014-PA",
+      "cita": "STC 00987-2014-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2014-08-26",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "04293-2012-PA",
+      "cita": "STC 04293-2012-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2014-07-03",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "DS-006-2026-JUS",
+        "CON-1993"
+      ],
+      "summary": "Deja sin efecto el precedente vinculante de la STC 03741-2004-PA/TC sobre control difuso en tribunales administrativos (caso Consorcio Requena).",
+      "votes": 5,
+      "fj": "Resolutivo 4",
+      "node_kind": "resolucion_modificatoria",
+      "quorum_verificado": true
+    },
+    {
+      "id": "00142-2011-PA",
+      "cita": "STC 00142-2011-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2011-09-26",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "DL-1071"
+      ],
+      "summary": "Fija reglas de procedencia excepcional del amparo arbitral (caso María Julia).",
+      "votes": null,
+      "fj": "20-21"
+    },
+    {
+      "id": "03052-2009-PA",
+      "cita": "STC 03052-2009-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2010-08-23",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "04650-2007-PA",
+      "cita": "STC 04650-2007-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2010-06-30",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "05961-2009-PA",
+      "cita": "STC 05961-2009-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2010-06-18",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "06423-2007-PHC",
+      "cita": "STC 06423-2007-HC/TC",
+      "sigla_original": "HC",
+      "pub_date": "2010-01-08",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "03908-2007-PA",
+      "cita": "STC 03908-2007-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2009-05-05",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "LEY-31307"
+      ],
+      "summary": "Deja sin efecto el extremo del f.j. 40 de la STC 04853-2004-PA/TC sobre recurso de agravio constitucional contra sentencias estimatorias.",
+      "votes": null,
+      "fj": "9"
+    },
+    {
+      "id": "01412-2007-PA",
+      "cita": "STC 01412-2007-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2009-04-07",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "LEY-30916"
+      ],
+      "summary": "Deja sin efecto el precedente de la STC 03361-2004-PA/TC y exige motivación de resoluciones de no ratificación.",
+      "votes": null,
+      "fj": "21"
+    },
+    {
+      "id": "02513-2007-PA",
+      "cita": "STC 02513-2007-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2009-01-08",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "05430-2006-PA",
+      "cita": "STC 05430-2006-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2008-10-10",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "04762-2007-PA",
+      "cita": "STC 04762-2007-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2008-10-10",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "00061-2008-PA",
+      "cita": "STC 00061-2008-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2008-05-08",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "10087-2005-PA",
+      "cita": "STC 10087-2005-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2007-12-31",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "06612-2005-PA",
+      "cita": "STC 06612-2005-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2007-12-31",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "04853-2004-PA",
+      "cita": "STC 04853-2004-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2007-05-22",
+      "status": "parcialmente_dejado_sin_efecto",
+      "partial_overrule": true,
+      "corpus_norms": [
+        "LEY-31307"
+      ],
+      "summary": "Regla sobre recurso de agravio constitucional a favor de precedente (f.j. 40), dejada sin efecto por la STC 03908-2007-PA/TC.",
+      "votes": null,
+      "fj": "40"
+    },
+    {
+      "id": "07281-2006-PA",
+      "cita": "STC 07281-2006-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2007-05-04",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "09381-2005-PA",
+      "cita": "STC 09381-2005-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2007-04-24",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "01333-2006-PA",
+      "cita": "STC 01333-2006-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2007-02-27",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "03741-2004-PA",
+      "cita": "STC 03741-2004-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2006-11-06",
+      "status": "parcialmente_dejado_sin_efecto",
+      "partial_overrule": true,
+      "corpus_norms": [
+        "DS-006-2026-JUS",
+        "CON-1993"
+      ],
+      "summary": "Regla de control difuso administrativo (f.j. 50) dejada sin efecto por la STC 04293-2012-PA/TC; subsiste prohibición de cobrar tasas para impugnar sanciones administrativas (f.j. 41).",
+      "votes": null,
+      "fj": "41, 50",
+      "pub_web": "2006-10-11"
+    },
+    {
+      "id": "03362-2004-PA",
+      "cita": "STC 03362-2004-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2006-09-28",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "03075-2006-PA",
+      "cita": "STC 03075-2006-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2006-09-20",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "05189-2005-PA",
+      "cita": "STC 05189-2005-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2006-09-13",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "02877-2005-PHC",
+      "cita": "STC 02877-2005-HC/TC",
+      "sigla_original": "HC",
+      "pub_date": "2006-07-11",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "01257-2005-PHC",
+      "cita": "STC 01257-2005-HC/TC",
+      "sigla_original": "HC",
+      "pub_date": "2006-05-15",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "04635-2004-PA",
+      "cita": "STC 04635-2004-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2006-04-29",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "04227-2005-PA",
+      "cita": "STC 04227-2005-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2006-02-10",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "04677-2004-PA",
+      "cita": "STC 04677-2004-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-12-25",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "03361-2004-PA",
+      "cita": "STC 03361-2004-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-12-16",
+      "status": "dejado_sin_efecto",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "LEY-30916"
+      ],
+      "summary": "Regla sobre evaluación y ratificación de magistrados (CNM), dejada sin efecto por la STC 01412-2007-PA/TC.",
+      "votes": null,
+      "fj": "7-8"
+    },
+    {
+      "id": "00206-2005-PA",
+      "cita": "STC 00206-2005-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-12-14",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [
+        "DS-003-97-TR"
+      ],
+      "summary": "Delimita competencia de la vía del amparo laboral frente a la vía laboral ordinaria (caso Baylón Flores).",
+      "votes": null,
+      "fj": "7-25"
+    },
+    {
+      "id": "02802-2005-PA",
+      "cita": "STC 02802-2005-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-12-13",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "05854-2005-PA",
+      "cita": "STC 05854-2005-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-11-08",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "03482-2005-PHC",
+      "cita": "STC 03482-2005-HC/TC",
+      "sigla_original": "HC",
+      "pub_date": "2005-10-26",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "02616-2004-PC",
+      "cita": "STC 02616-2004-PC/TC",
+      "sigla_original": "PC",
+      "pub_date": "2005-10-10",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "00168-2005-PC",
+      "cita": "STC 00168-2005-PC/TC",
+      "sigla_original": "PC",
+      "pub_date": "2005-10-03",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "01966-2005-PHC",
+      "cita": "STC 01966-2005-HC/TC",
+      "sigla_original": "HC",
+      "pub_date": "2005-09-02",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "00349-2004-PA",
+      "cita": "STC 00349-2004-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-08-16",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "01417-2005-PA",
+      "cita": "STC 01417-2005-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-07-12",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "02302-2003-PA",
+      "cita": "STC 02302-2003-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-06-30",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "02496-2005-PHC",
+      "cita": "STC 02496-2005-HC/TC",
+      "sigla_original": "HC",
+      "pub_date": "2005-06-03",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "01150-2004-PA",
+      "cita": "STC 01150-2004-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-05-03",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "03760-2004-PA",
+      "cita": "STC 03760-2004-PA/TC",
+      "sigla_original": "PA",
+      "pub_date": "2005-02-18",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    },
+    {
+      "id": "03771-2004-PHC",
+      "cita": "STC 03771-2004-HC/TC",
+      "sigla_original": "HC",
+      "pub_date": "2005-02-02",
+      "status": "vigente",
+      "partial_overrule": false,
+      "corpus_norms": [],
+      "summary": "",
+      "votes": null,
+      "fj": null
+    }
+  ],
+  "edges": [
+    {
+      "kind": "overrules",
+      "newer": "04293-2012-PA",
+      "older": "03741-2004-PA",
+      "scope": "f.j. 50 (control difuso administrativo)"
+    },
+    {
+      "kind": "overrules",
+      "newer": "03908-2007-PA",
+      "older": "04853-2004-PA",
+      "scope": "f.j. 40 (recurso de agravio a favor de precedente)"
+    },
+    {
+      "kind": "overrules",
+      "newer": "01412-2007-PA",
+      "older": "03361-2004-PA",
+      "scope": "motivación en ratificación de magistrados"
+    },
+    {
+      "kind": "overrules",
+      "newer": "05134-2022-PA",
+      "older": "00799-2014-PA",
+      "scope": "f.j. 25 (reglas probatorias de enfermedades profesionales)"
+    },
+    {
+      "kind": "specifies",
+      "newer": "06681-2013-PA",
+      "older": "05057-2013-PA",
+      "scope": "delimita exclusión de obreros fuera de carrera administrativa"
+    }
+  ]
+}

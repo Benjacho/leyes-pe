@@ -24,8 +24,8 @@ PELAW_DIR = LEAN_DIR / "PeLaw"
 THEOREM_LOCS_PATH = ROOT / "data" / "theorem_locs.json"
 HIERARCHY_PATH = ROOT / "data" / "hierarchy.json"
 MANIFEST_PATH = ROOT / "data" / "manifest.json"
-HAND_WRITTEN_MODULES = ("Kernel.lean", "Logic.lean", "Hierarchy.lean")
-GENERATED_MODULES = ("HierarchyCases.lean",)
+HAND_WRITTEN_MODULES = ("Kernel.lean", "Logic.lean", "Hierarchy.lean", "TC.lean")
+GENERATED_MODULES = ("HierarchyCases.lean", "TCCases.lean")
 
 CASES_NS = "PeLaw.HierarchyCases"
 HIERARCHY_NS = "PeLaw.Hierarchy"
@@ -756,14 +756,16 @@ def main() -> int:
     ref_thms = generate_refs(refs_data, law_vars)
     fault_thms = generate_faults(findings, law_vars)
     case_thms, model_thms = generate_hierarchy_cases(law_vars)
+    from tc.lean_gen import generate_tc_cases
+    tc_case_thms = generate_tc_cases(law_vars)
 
     (LEAN_DIR / "PeLaw.lean").write_text(
         "import PeLaw.Kernel\nimport PeLaw.Data\nimport PeLaw.Refs\nimport PeLaw.Faults\nimport PeLaw.Logic\n"
-        "import PeLaw.Hierarchy\nimport PeLaw.HierarchyCases\n",
+        "import PeLaw.Hierarchy\nimport PeLaw.HierarchyCases\nimport PeLaw.TC\nimport PeLaw.TCCases\n",
         encoding="utf-8",
     )
 
-    locs = write_theorem_locs(ref_thms + fault_thms + case_thms + model_thms)
+    locs = write_theorem_locs(ref_thms + fault_thms + case_thms + model_thms + tc_case_thms)
 
     def in_file(name: str) -> list[str]:
         return [t for t, loc in locs.items() if loc["file"] == f"lean/PeLaw/{name}"]
@@ -772,8 +774,12 @@ def main() -> int:
     logic_thms = in_file("Logic.lean")
     hierarchy_thms = in_file("Hierarchy.lean")
     hierarchy_cases_thms = in_file("HierarchyCases.lean")
+    tc_thms = in_file("TC.lean")
+    tc_cases_thms = in_file("TCCases.lean")
     if hierarchy_cases_thms != case_thms:
         raise SystemExit("lean/PeLaw/HierarchyCases.lean theorems differ from data/hierarchy.json")
+    if tc_cases_thms != tc_case_thms:
+        raise SystemExit("lean/PeLaw/TCCases.lean theorems differ from py/tc/lean_gen.py")
     if not set(model_thms) <= set(hierarchy_thms):
         raise SystemExit("data/hierarchy.json model.theorems are not all declared in lean/PeLaw/Hierarchy.lean")
 
@@ -782,6 +788,8 @@ def main() -> int:
         "logic_theorems": len(logic_thms),
         "hierarchy_theorems": len(hierarchy_thms),
         "hierarchy_cases_theorems": len(hierarchy_cases_thms),
+        "tc_theorems": len(tc_thms),
+        "tc_cases_theorems": len(tc_cases_thms),
         "ref_theorems": len(ref_thms),
         "fault_theorems": len(fault_thms),
         "all_theorems_total": len(locs),
@@ -797,6 +805,8 @@ def main() -> int:
         "logic_theorems": logic_thms,
         "hierarchy_theorems": hierarchy_thms,
         "hierarchy_cases_theorems": hierarchy_cases_thms,
+        "tc_theorems": tc_thms,
+        "tc_cases_theorems": tc_cases_thms,
         "theorem_counts": counts,
         "all_theorems_total": len(locs),
     }
@@ -804,9 +814,10 @@ def main() -> int:
     print(
         f"Generated sharded Lean modules: {len(law_vars)} laws, "
         f"{len(ref_thms)} ref theorems, {len(fault_thms)} fault theorems, "
-        f"{len(hierarchy_cases_thms)} hierarchy case theorems; "
+        f"{len(hierarchy_cases_thms)} hierarchy case theorems, "
+        f"{len(tc_cases_thms)} TC case theorems; "
         f"data/theorem_locs.json: {len(locs)} theorems ({len(kernel_thms)} kernel, {len(logic_thms)} logic, "
-        f"{len(hierarchy_thms)} hierarchy)"
+        f"{len(hierarchy_thms)} hierarchy, {len(tc_thms)} tc)"
     )
     return 0
 

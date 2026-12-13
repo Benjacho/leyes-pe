@@ -703,6 +703,7 @@
     repealed: [],
     agencies: [],
     presets: [],
+    tc: {},
   };
 
   function applyIndex(raw, source) {
@@ -715,6 +716,7 @@
     if (rep.length || !STATE.repealed.length) STATE.repealed = rep;
     if (ag.length || !STATE.agencies.length) STATE.agencies = ag;
     if (pr.length || !STATE.presets.length) STATE.presets = pr;
+    STATE.tc = raw.tc && typeof raw.tc === "object" ? raw.tc : {};
     STATE.source = source;
     if (/^\d{4}-\d{2}-\d{2}$/.test(String(raw.generated_at ?? ""))) STATE.generatedAt = raw.generated_at;
     const st = raw.stats && typeof raw.stats === "object" ? raw.stats : {};
@@ -953,10 +955,10 @@
 
   /* findings */
 
-  const CHECKS = ["", "Remisiones", "Normas derogadas", "Entidades", "Integridad interna", "Aritmética y tramos", "Riesgo legislativo"];
+  const CHECKS = ["", "Remisiones", "Normas derogadas", "Entidades", "Integridad interna", "Aritmética y tramos", "Riesgo legislativo", "Tribunal Constitucional"];
   const catOf = (check, sev) => {
     if (sev === "ok") return "vivas";
-    if (check <= 2) return "citas";
+    if (check <= 2 || check === 7) return "citas";
     if (check === 3) return "entidades";
     return "estructura";
   };
@@ -1052,6 +1054,7 @@
   function reportLawRef(ctx, law, num, status, span, isNew) {
     const al = artLabel(num);
     const [start, end] = span;
+    ctx.citedTc.push({ lawId: law.id, art: num, start, end });
     if (status === "ok") {
       addLive(ctx, `${law.id}|${num}`, {
         check: 1,
@@ -1744,11 +1747,83 @@
     }
   }
 
+  const TC_PROC_MAP = { AI: "PI", PI: "PI", I: "PI", AA: "PA", PA: "PA", HC: "PHC", PHC: "PHC", HD: "PHD", PHD: "PHD", AC: "PC", PC: "PC", CC: "PCC", PCC: "PCC", Q: "Q" };
+  const TC_EXP_TEXT_RE = /\b(?:STC\s+|Exp(?:ediente)?\.?\s*(?:N\.?[°ºo]?\s*)?)?(\d{1,5})-(\d{4})-(PA|AA|PI|AI|PHC|HC|PC|AC|PHD|HD)(?:\/TC|-TC)?\b/giu;
+
+  function normTcExp(numS, yrS, codeS) {
+    const num = Number(numS);
+    const yr = Number(yrS);
+    const modern = TC_PROC_MAP[String(codeS || "").toUpperCase()];
+    if (!num || yr < 1996 || yr > 2100 || !modern) return null;
+    return `${String(num).padStart(5, "0")}-${String(yr).padStart(4, "0")}-${modern}`;
+  }
+
+  function checkTc(ctx) {
+    const tc = STATE.tc || {};
+    const byArt = tc.byArticle || {};
+    const seen = new Set();
+    for (const cite of ctx.citedTc) {
+      const key = `${cite.lawId}:${cite.art}`;
+      const hits = byArt[key];
+      if (!Array.isArray(hits)) continue;
+      for (const h of hits) {
+        const ef = h.efecto || "";
+        const isFull = ef === "expulsa_articulo" || ef === "expulsa_norma";
+        const sev = isFull ? "alta" : "media";
+        const kind = isFull ? "tcExpelledArt" : "tcPartialExpulsion";
+        const badge = isFull ? "Alta · Expulsado por el TC" : "Media · Expulsión parcial del TC";
+        const dedup = `${kind}:${h.id}:${cite.start}:${cite.end}`;
+        if (seen.has(dedup)) continue;
+        seen.add(dedup);
+        const fraseTxt = h.frase ? ` (frase expulsada: «${h.frase}»)` : "";
+        const links = h.url ? [{ label: `${h.cita} (documento TC)`, url: h.url }] : [];
+        add(ctx, {
+          check: 7,
+          sev,
+          kind,
+          start: cite.start,
+          end: cite.end,
+          badge,
+          title: `${h.cita} afecta ${cite.lawId} art. ${cite.art}`,
+          explain: `El artículo citado registra ${(h.efectoLabel || "").toLowerCase()} en ${h.cita}${fraseTxt}, publicada en El Peruano el ${h.elPeruano || "sin fecha"}.`,
+          fix: "Verifica la parte subsistente de la norma y evita remitir al extremo expulsado por el Tribunal Constitucional.",
+          links,
+        });
+      }
+    }
+    const overruled = new Map((tc.overruledPrecedents || []).map((o) => [o.id, o]));
+    if (overruled.size) {
+      for (const m of ctx.text.matchAll(TC_EXP_TEXT_RE)) {
+        const cid = normTcExp(m[1], m[2], m[3]);
+        if (!cid || !overruled.has(cid)) continue;
+        const o = overruled.get(cid);
+        const start = m.index;
+        const end = start + m[0].length;
+        const dedup = `tcOverruledPrecedent:${cid}:${start}:${end}`;
+        if (seen.has(dedup)) continue;
+        seen.add(dedup);
+        const part = o.partial ? "parcialmente " : "";
+        add(ctx, {
+          check: 7,
+          sev: "media",
+          kind: "tcOverruledPrecedent",
+          start,
+          end,
+          badge: "Media · Precedente dejado sin efecto",
+          title: `${o.cita} fue dejado sin efecto por ${o.byCita}`,
+          explain: `El precedente citado fue dejado ${part}sin efecto por ${o.byCita} (${o.byPub || "sin fecha"}): ${o.scope || ""}.`,
+          fix: `Actualiza el sustento jurisprudencial al criterio vigente de ${o.byCita}.`,
+          links: [{ label: `${o.byCita} en leyes-pe`, url: `https://leyes-pe.crafter.ing/#tc-${o.byId}` }],
+        });
+      }
+    }
+  }
+
   /* engine */
 
   function lint(text) {
     const t0 = performance.now();
-    const ctx = { text, findings: [], live: new Map(), internal: [], covered: [], unverifiable: [], outside: 0, citations: 0, seq: 0 };
+    const ctx = { text, findings: [], live: new Map(), internal: [], covered: [], unverifiable: [], citedTc: [], outside: 0, citations: 0, seq: 0 };
     const doc = parseStructure(text);
     if (text.trim()) {
       checkCitations(ctx, doc);
@@ -1757,6 +1832,7 @@
       checkStructure(ctx, doc);
       checkArithmetic(ctx, doc);
       checkRisk(ctx, doc);
+      checkTc(ctx);
     }
     ctx.findings.sort((a, b) => SEV_RANK[a.sev] - SEV_RANK[b.sev] || a.start - b.start);
     const counts = { alta: 0, media: 0, ok: 0 };
@@ -1812,7 +1888,8 @@
 
   const FILTERS = {
     all: () => true,
-    citas: (f) => f.cat === "citas",
+    citas: (f) => f.cat === "citas" && f.check !== 7,
+    tc: (f) => f.check === 7,
     entidades: (f) => f.cat === "entidades",
     estructura: (f) => f.cat === "estructura",
     vivas: (f) => f.cat === "vivas",
@@ -1824,6 +1901,7 @@
     ["dl-654", "D.L. 654"],
     ["ds-016-2024-jus", "D.S. 016"],
     ["pl-00040", "PL 00040-S"],
+    ["ley-27785-tc", "Ley 27785 · TC"],
     ["limpio", "Limpio"],
   ]);
   const PRESET_ORDER = [...PRESET_SHORT.keys()];
@@ -1981,7 +2059,7 @@
         stateBox(
           "lt-state--idle",
           "Pega un texto o elige un ejemplo",
-          "El diagnóstico aparece aquí mientras escribes: seis verificaciones deterministas contra el índice del SPIJ, sin enviar nada a ningún servidor.",
+          "El diagnóstico aparece aquí mientras escribes: siete verificaciones deterministas contra el índice del SPIJ y fallos del Tribunal Constitucional, sin enviar nada a ningún servidor.",
         ),
       );
     } else {
@@ -2508,6 +2586,10 @@
       updateStats();
       const now = presetById(activePreset);
       if (wasPreset && now) ui.input.value = now.text;
+      if (wanted && !activePreset && !ui.input.value.trim() && presetById(wanted)) {
+        loadPreset(wanted);
+        return;
+      }
       setActivePreset(now ? now.id : "");
       run();
     } catch {
@@ -2522,7 +2604,8 @@
   bind();
   setFilter("all");
   run();
-  const wanted = new URLSearchParams(location.search).get("p");
+  const qParams = new URLSearchParams(location.search);
+  const wanted = qParams.get("p") || qParams.get("preset");
   loadIndex();
   setTimeout(() => {
     warm();

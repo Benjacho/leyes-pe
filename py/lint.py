@@ -33,7 +33,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from functools import lru_cache
 from pathlib import Path
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 SCHEMA_VERSION = "1.0"
 PROG = "leyes-pe"
 
@@ -45,6 +45,7 @@ EXIT_DATA = 3
 DATA_ENV = "LEYES_PE_DATA_DIR"
 INDEX_FILE = "lint-index.json"
 CONGRESO_FILE = "congreso.json"
+TC_FILE = "tc.json"
 MAX_INPUT_BYTES = 2 * 1024 * 1024
 
 SITE = "https://leyes-pe.crafter.ing"
@@ -638,6 +639,7 @@ class Index:
         self.repealed = [x for x in map(norm_repealed, raw.get("repealed_laws") or []) if x]
         self.agencies = [x for x in map(norm_agency, raw.get("stale_agencies") or []) if x]
         self.presets = [x for x in map(norm_preset, raw.get("presets") or []) if x]
+        self.tc = raw.get("tc") if isinstance(raw.get("tc"), dict) else {}
         gen = str(raw.get("generated_at") or "")
         self.generated_at = gen if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", gen) else "1970-01-01"
         stats = raw.get("stats") if isinstance(raw.get("stats"), dict) else {}
@@ -906,8 +908,8 @@ def section_of(doc: dict, p: int) -> str:
 # Findings (web/lint.js: add, addLive and checks 1-6).
 # ---------------------------------------------------------------------------
 
-CHECKS = ["", "Remisiones", "Normas derogadas", "Entidades", "Integridad interna", "Aritmética y tramos", "Riesgo legislativo"]
-FAMILIES = ["", "citations", "repealed_norms", "stale_agencies", "structure", "arithmetic", "legislative_risk"]
+CHECKS = ["", "Remisiones", "Normas derogadas", "Entidades", "Integridad interna", "Aritmética y tramos", "Riesgo legislativo", "Tribunal Constitucional"]
+FAMILIES = ["", "citations", "repealed_norms", "stale_agencies", "structure", "arithmetic", "legislative_risk", "constitutional_court"]
 SEV_RANK = {"alta": 0, "media": 1, "ok": 2}
 LEVEL = {"alta": "critical", "media": "warning", "ok": "live"}
 
@@ -915,7 +917,7 @@ LEVEL = {"alta": "critical", "media": "warning", "ok": "live"}
 def cat_of(check: int, sev: str) -> str:
     if sev == "ok":
         return "vivas"
-    if check <= 2:
+    if check <= 2 or check == 7:
         return "citas"
     if check == 3:
         return "entidades"
@@ -954,6 +956,7 @@ class Ctx:
         self.internal: list[dict] = []
         self.covered: list[tuple[int, int]] = []
         self.unverifiable: list[dict] = []
+        self.cited_tc: list[dict] = []
         self.outside = 0
         self.citations = 0
         self.seq = 0
@@ -1034,6 +1037,7 @@ def report_law_ref(ctx: Ctx, law: dict, num: str, status: str, span: tuple[int, 
     al = art_label(num)
     start, end = span
     target = {"law_id": law["id"], "article": num}
+    ctx.cited_tc.append({"lawId": law["id"], "art": num, "start": start, "end": end})
     if status == "ok":
         ctx.add_live(f"{law['id']}|{num}", {
             "check": 1, "kind": "liveRef", "start": start, "end": end, **target,
@@ -1673,6 +1677,29 @@ def check_risk(ctx: Ctx, doc: dict) -> None:
         })
 
 
+def _tc_cli():
+    import importlib
+    import importlib.util
+    cached = sys.modules.get("leyes_pe._tc_cli")
+    if cached is not None:
+        return cached
+    try:
+        return importlib.import_module("leyes_pe._tc_cli")
+    except ImportError:
+        pass
+    src = Path(__file__).resolve().parent / "tc" / "cli_cmd.py"
+    spec = importlib.util.spec_from_file_location("leyes_pe._tc_cli", src)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def check_tc(ctx: Ctx) -> None:
+    for item in _tc_cli().check_tc_findings(ctx.text, ctx.index.tc, ctx.cited_tc):
+        ctx.add(item)
+
+
 def lint(text: str, index: Index) -> dict:
     t0 = time.perf_counter()
     ctx = Ctx(text, index)
@@ -1684,6 +1711,7 @@ def lint(text: str, index: Index) -> dict:
         check_structure(ctx, doc)
         check_arithmetic(ctx, doc)
         check_risk(ctx, doc)
+        check_tc(ctx)
     ctx.findings.sort(key=lambda f: (SEV_RANK[f["sev"]], f["start"]))
     counts = {"alta": 0, "media": 0, "ok": 0}
     for f in ctx.findings:
@@ -2029,6 +2057,11 @@ def ref_lookup(index: Index, law_q: str, art_q: str) -> tuple[dict, int]:
             steps.append(f"{PROG} congreso --ley {law['id']}")
     except CliError:
         pass
+    tc_hits: list[dict] = []
+    try:
+        tc_hits = _tc_cli().tc_refs_for_article(load_tc(), law["id"], num)
+    except CliError:
+        pass
     env = {
         "ok": code == EXIT_OK,
         "command": "ref",
@@ -2051,6 +2084,7 @@ def ref_lookup(index: Index, law_q: str, art_q: str) -> tuple[dict, int]:
         "index_complete": bool(law["complete"]),
         "tp_max": law["tp_max"] or None,
         "explanation": explain,
+        "tc": tc_hits,
         "index": index.meta(),
         "nextSteps": steps,
     }
@@ -2077,6 +2111,70 @@ def load_congreso() -> dict:
         raise CliError("DATA_CORRUPT", f"{path} has no findings list", exit_code=EXIT_DATA)
     raw["_origin"], raw["_path"] = origin, str(path)
     return raw
+
+
+@lru_cache(maxsize=1)
+def load_tc() -> dict:
+    raw, origin, path = load_json(TC_FILE)
+    if not isinstance(raw.get("rulings"), list):
+        raise CliError("DATA_CORRUPT", f"{path} has no rulings list", exit_code=EXIT_DATA)
+    raw["_origin"], raw["_path"] = origin, str(path)
+    return raw
+
+
+def tc_query(index: Index, exp: str | None, law_q: str | None, art_q: str | None) -> tuple[dict, int]:
+    tc_doc = load_tc()
+    law_id = None
+    if law_q:
+        law, _ = resolve_law(index, law_q, art_q or "1")
+        law_id = law["id"]
+    res = _tc_cli().tc_query_data(tc_doc, exp=exp, law_id=law_id, art=art_q)
+    if "error" in res:
+        code_s, msg = res["error"]
+        extra = {}
+        if res.get("canonical_id"):
+            extra["canonical_id"] = res["canonical_id"]
+        raise CliError(
+            code_s,
+            msg,
+            hint=res.get("notice") or "usa `leyes-pe tc` sin filtros para listar las sentencias verificadas",
+            next_steps=[f"{PROG} tc", f"{PROG} tc 00026-2021-PI"],
+            **extra,
+        )
+    env = {
+        "ok": True,
+        "command": "tc",
+        "schema_version": SCHEMA_VERSION,
+        "cli_version": __version__,
+        **res,
+        "source": {"origin": tc_doc["_origin"], "path": tc_doc["_path"]},
+    }
+    return env, EXIT_OK
+
+
+def render_tc(env: dict, st: Style) -> str:
+    lines = [st.bold("Tribunal Constitucional · leyes-pe")]
+    rulings = env.get("rulings") or []
+    precs = env.get("precedents") or []
+    if rulings:
+        lines.append(st.dim(f"{len(rulings)} sentencia(s) verificada(s)"))
+        for r in rulings:
+            cita = r.get("cita") or r.get("id")
+            caso = r.get("caso") or ""
+            ef = r.get("badge") or r.get("efectoLabel") or r.get("efecto") or ""
+            pub = r.get("elPeruano") or "sin fecha"
+            lines.append(f"  {st.bold(cita)}  [{ef}]  El Peruano: {pub}")
+            if caso:
+                lines.append(f"    {caso}")
+            if r.get("url"):
+                lines.append(f"    {st.dim(r['url'])}")
+    if precs:
+        lines.append(st.dim(f"{len(precs)} precedente(s) catalogado(s)"))
+        for p in precs[:10]:
+            lines.append(f"  {p['cita']}  ({p['pub_date']})  [{p['status']}]")
+    if env.get("notice"):
+        lines.append(st.dim(env["notice"]))
+    return "\n".join(lines)
 
 
 def pl_matcher(q: str):
@@ -2323,7 +2421,7 @@ def schema_doc() -> dict:
         },
         "data": {
             "lookup_order": [f"${DATA_ENV} (only that folder when set)", "web/ next to py/lint.py in a repo checkout", "leyes_pe/data/ inside the installed package"],
-            "files": [INDEX_FILE, CONGRESO_FILE],
+            "files": [INDEX_FILE, CONGRESO_FILE, TC_FILE],
         },
         "error_envelope": {
             "ok": "false",
@@ -2334,7 +2432,7 @@ def schema_doc() -> dict:
         "error_codes": ["USAGE", "MISSING_COMMAND", "MISSING_INPUT", "FILE_NOT_FOUND", "NOT_A_FILE", "FILE_UNREADABLE",
                         "STDIN_IS_TTY", "EMPTY_INPUT", "BINARY_INPUT", "NOT_UTF8", "INPUT_TOO_LARGE", "UNKNOWN_PRESET",
                         "SPIJ_LIVE_REMOVED", "UNKNOWN_LAW", "AMBIGUOUS_LAW", "INVALID_ARTICLE", "INVALID_PL",
-                        "INVALID_CATEGORY", "DATA_NOT_FOUND", "DATA_CORRUPT"],
+                        "INVALID_EXP", "TC_NOT_IN_CATALOG", "INVALID_CATEGORY", "DATA_NOT_FOUND", "DATA_CORRUPT"],
         "commands": {
             "lint": {
                 "usage": f"{PROG} lint <file|-> [--preset ID] [--strict] [--json|--human]",
@@ -2400,6 +2498,17 @@ def schema_doc() -> dict:
                     "findings": "[{id, n, issue: {no, state: abierto|cambio_texto_revisar|aprobado_con_error|archivado|corregido_verificado, label, since, history: [{date, from, to, reason}]}, pls, category, category_label, severity, severity_label, title, agreement, independent, models, sides: [{bill_id, camara, estado, stage, ref, quote, spley_url, pdf_url}], law: {id, name, short, article, article_label, spij_id, spij_url}, law_quote, explanation, impact, verification, theorems: [{name, file, line, url}], url}]",
                     "notes": "[string]", "nextSteps": "[string]",
                 },
+            },
+            "tc": {
+                "usage": f"{PROG} tc [EXP] [--ley LAW] [--art N] [--json|--human]",
+                "summary": "Query the curated offline catalog of verified Tribunal Constitucional rulings and binding precedents.",
+                "arguments": {"exp": "optional TC docket id (e.g. 00026-2021-PI, 20-2015-PI/TC, 03741-2004-AA)"},
+                "flags": {
+                    "--ley LAW": "filter verified TC rulings and precedents by law id or common name",
+                    "--art N": "optional article number when filtering by --ley",
+                    **MODE_FLAGS,
+                },
+                "exit_codes": {"0": "query answered", "1": "invalid expediente/law or TC_NOT_IN_CATALOG"},
             },
             "schema": {
                 "usage": f"{PROG} schema",
@@ -2717,7 +2826,7 @@ def render_congreso(env: dict, st: Style) -> str:
 # CLI
 # ---------------------------------------------------------------------------
 
-COMMANDS = ("lint", "ref", "cite", "congreso", "schema")
+COMMANDS = ("lint", "ref", "cite", "congreso", "tc", "schema")
 LEGACY_FLAGS = ("--file", "--stdin", "--spij-id")
 
 HELP = f"""\
@@ -2768,6 +2877,11 @@ def build_parser() -> Parser:
     cp.add_argument("--ley", metavar="LAW", help="law id or common name")
     cp.add_argument("--sev", choices=("alta", "media"), help="severity")
     cp.add_argument("--cat", metavar="CAT", help="choque_constitucional, colision_ley_vigente, tecnica_legislativa, colision_entre_proyectos")
+    tp = sub.add_parser("tc", help="query verified Tribunal Constitucional rulings and precedents",
+                        description="Query the curated offline catalog of verified TC rulings and binding precedents.")
+    tp.add_argument("exp", nargs="?", help="TC docket id: 00026-2021-PI, 20-2015-PI/TC, 03741-2004-AA...")
+    tp.add_argument("--ley", metavar="LAW", help="filter by law id or common name")
+    tp.add_argument("--art", metavar="ART", help="optional article number when filtering by --ley")
     sub.add_parser("schema", help="print the machine-readable contract (JSON)")
     return p
 
@@ -2947,6 +3061,13 @@ def run(args, mode: str) -> int:
             emit_json(env)
         else:
             sys.stdout.write(render_congreso(env, out_style) + "\n")
+        return code
+    if cmd == "tc":
+        env, code = tc_query(index, args.exp, args.ley, args.art)
+        if mode == "json":
+            emit_json(env)
+        else:
+            sys.stdout.write(render_tc(env, out_style) + "\n")
         return code
     raise CliError("USAGE", f"unknown command {cmd!r}")
 

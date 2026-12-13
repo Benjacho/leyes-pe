@@ -31,10 +31,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&amp;display=swap">
-<link rel="stylesheet" href="/styles.css?v=4dadc38245">
+<link rel="stylesheet" href="/styles.css?v=455f0b7ac0">
 <link rel="stylesheet" href="/lint.css?v=63fb43c51f">
 <script src="/theme.js?v=4eb2eefb9f"></script>
-<script src="/lint.js?v=6bb754d424" defer></script>
+<script src="/lint.js?v=605572cc04" defer></script>
 </head>
 <body class="lint-page">
 <a class="skip" href="#lt-input">Saltar al editor</a>
@@ -49,6 +49,7 @@
     </a>
     <nav class="nav" aria-label="Secciones">
       <a href="/mapa">Mapa</a>
+      <a href="/tc">TC</a>
       <a href="/congreso">Congreso</a>
       <a href="/lint" aria-current="page">Linter</a>
       <a href="/changelog">Changelog</a>
@@ -64,7 +65,7 @@
 </header>
 <!-- /build:topbar -->
 
-<main id="lt-app" class="lt" data-src="/lint-index.json?v=209ac50510">
+<main id="lt-app" class="lt" data-src="/lint-index.json?v=ea3d42a70c">
   <section class="lt-bench" id="linter" aria-labelledby="h1">
     <header class="lt-bar">
       <div class="wrap lt-bar-in">
@@ -80,6 +81,7 @@
             <button type="button" class="lt-preset" data-preset="dl-654" aria-pressed="false" title="D.L. 654 · Constitución de 1979 · Código de Ejecución Penal">D.L. 654</button>
             <button type="button" class="lt-preset" data-preset="ds-016-2024-jus" aria-pressed="false" title="D.S. 016-2024-JUS · Protección de Datos · Reglamento · SPIJ">D.S. 016</button>
             <button type="button" class="lt-preset" data-preset="pl-00040" aria-pressed="false" title="PL 00040-S · Ley MAPE · Senado · Agenda">PL 00040-S</button>
+            <button type="button" class="lt-preset" data-preset="ley-27785-tc" aria-pressed="false" title="Ley 27785 · Frases expulsadas por el TC y precedente dejado sin efecto · SPIJ + TC">Ley 27785 · TC</button>
             <button type="button" class="lt-preset lt-preset--clean" data-preset="limpio" aria-pressed="false" title="Texto limpio (0 errores) · Control">Limpio</button>
           </div>
         </div>
@@ -103,7 +105,7 @@
         </header>
         <div class="lt-editor" id="lt-editor">
           <label class="sr-only" for="lt-input">Texto del proyecto de ley, dictamen o norma</label>
-          <textarea class="lt-input" id="lt-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Pega aquí un proyecto de ley, un dictamen o una norma, o arrastra un archivo .txt o .md.&#10;&#10;Ejemplo: «…en concordancia con lo establecido en el artículo 252 del Texto Único Ordenado de la Ley 27444…»"></textarea>
+          <textarea class="lt-input" id="lt-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Pega aquí un proyecto de ley del Congreso, un dictamen, una norma o citas a sentencias del TC (o arrastra un archivo .txt o .md).&#10;&#10;Ejemplo: «…en concordancia con el artículo 46 de la Ley 27785 y el precedente STC 03741-2004-PA/TC…»"></textarea>
           <div class="lt-anno" id="lt-anno" role="region" aria-label="Vista anotada: cada subrayado lleva a su hallazgo" hidden></div>
         </div>
         <footer class="lt-pane-foot">
@@ -134,6 +136,7 @@
         <div class="lt-tabs" id="lt-tabs" role="tablist" aria-label="Filtrar hallazgos">
           <button type="button" class="lt-tab" role="tab" id="lt-tab-all" aria-selected="true" aria-controls="lt-list" data-filter="all">Todos <span class="lt-tab-n">0</span></button>
           <button type="button" class="lt-tab" role="tab" id="lt-tab-citas" aria-selected="false" aria-controls="lt-list" data-filter="citas" tabindex="-1" title="Remisiones rotas y normas derogadas">Citas rotas <span class="lt-tab-n">0</span></button>
+          <button type="button" class="lt-tab" role="tab" id="lt-tab-tc" aria-selected="false" aria-controls="lt-list" data-filter="tc" tabindex="-1" title="Artículos expulsados y precedentes dejados sin efecto por el Tribunal Constitucional">TC <span class="lt-tab-n">0</span></button>
           <button type="button" class="lt-tab" role="tab" id="lt-tab-entidades" aria-selected="false" aria-controls="lt-list" data-filter="entidades" tabindex="-1" title="Entidades extintas o renombradas">Entidades <span class="lt-tab-n">0</span></button>
           <button type="button" class="lt-tab" role="tab" id="lt-tab-estructura" aria-selected="false" aria-controls="lt-list" data-filter="estructura" tabindex="-1" title="Integridad interna, aritmética y riesgo legislativo">Estructura <span class="lt-tab-n">0</span></button>
           <button type="button" class="lt-tab" role="tab" id="lt-tab-vivas" aria-selected="false" aria-controls="lt-list" data-filter="vivas" tabindex="-1" title="Remisiones verificadas vigentes">Citas vivas <span class="lt-tab-n">0</span></button>

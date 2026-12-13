@@ -115,6 +115,90 @@
     "file": "lean/PeLaw/Hierarchy.lean",
     "line": 275
   },
+  "PeLaw.TC.TCEvidence.check_sound": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 336
+  },
+  "PeLaw.TC.monthLen_le_31": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 354
+  },
+  "PeLaw.TC.lt_nextDay": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 361
+  },
+  "PeLaw.TC.expel_requires_quorum": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 373
+  },
+  "PeLaw.TC.below_quorum_never_expels": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 388
+  },
+  "PeLaw.TC.no_retroactivity": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 400
+  },
+  "PeLaw.TC.no_revival_when_repealer_expelled": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 424
+  },
+  "PeLaw.TC.repeal_is_permanent": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 434
+  },
+  "PeLaw.TC.phrase_expulsion_keeps_unit_live": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 440
+  },
+  "PeLaw.TC.liveAt_mono_rulings": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 454
+  },
+  "PeLaw.TC.defeatsTC_conservative": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 462
+  },
+  "PeLaw.TC.expelled_never_defeats": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 471
+  },
+  "PeLaw.TC.defeatsTC_asymm": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 478
+  },
+  "PeLaw.TC.non_expelling_inert": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 495
+  },
+  "PeLaw.TC.ill_formed_never_expels": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 504
+  },
+  "PeLaw.TC.reach_pub_lt": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 509
+  },
+  "PeLaw.TC.precedent_acyclic": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 533
+  },
+  "PeLaw.TC.overruled_not_binding": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 541
+  },
+  "PeLaw.TC.later_reenactment_survives": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 562
+  },
+  "PeLaw.TC.pi_never_targets_bill": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 579
+  },
+  "PeLaw.TC.post_2021_precedent_requires_quorum": {
+    "file": "lean/PeLaw/TC.lean",
+    "line": 589
+  },
   "PeLaw.Refs.R00.refs_batch_0000_ok": {
     "file": "lean/PeLaw/Refs/R00.lean",
     "line": 74
@@ -1602,5 +1686,73 @@
   "PeLaw.HierarchyCases.pl00721_tramos_unresolved": {
     "file": "lean/PeLaw/HierarchyCases.lean",
     "line": 488
+  },
+  "PeLaw.TCCases.tc_legal_basis": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 43
+  },
+  "PeLaw.TCCases.stc00026_2021_wf_expels": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 88
+  },
+  "PeLaw.TCCases.stc00026_2021_spij_prints_expelled": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 98
+  },
+  "PeLaw.TCCases.stc00020_2015_wf_expels_art46": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 128
+  },
+  "PeLaw.TCCases.stc00020_2015_fallo_quote": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 137
+  },
+  "PeLaw.TCCases.stc00020_2015_later_reenactment_survives": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 142
+  },
+  "PeLaw.TCCases.stc00019_2021_wf_conexidad": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 168
+  },
+  "PeLaw.TCCases.stc00030_2021_interpretive_inert": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 188
+  },
+  "PeLaw.TCCases.stc00025_2013_wf_and_no_revival": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 216
+  },
+  "PeLaw.TCCases.stc00023_2014_upheld_inert": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 240
+  },
+  "PeLaw.TCCases.stc00013_2010_interpretive_inert": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 261
+  },
+  "PeLaw.TCCases.stc00020_2005_competence_basis": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 288
+  },
+  "PeLaw.TCCases.precedent_graph_wf": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 319
+  },
+  "PeLaw.TCCases.stc03741_2004_overruled_by_04293_2012": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 326
+  },
+  "PeLaw.TCCases.stc05057_2013_remains_binding_after_specifies": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 333
+  },
+  "PeLaw.TCCases.stc03525_2021_post2021_quorum_binding": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 339
+  },
+  "PeLaw.TCCases.stc01124_2001_amparo_never_expels": {
+    "file": "lean/PeLaw/TCCases.lean",
+    "line": 359
   }
 }

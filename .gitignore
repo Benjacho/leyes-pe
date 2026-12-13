@@ -1,6 +1,7 @@
 lean/.lake/
 data/raw/*.json
 data/parsed/*.json
+data/tc_raw/
 py/ocr_vision
 web/.vercel/
 __pycache__/

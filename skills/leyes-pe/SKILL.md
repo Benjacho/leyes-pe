@@ -44,6 +44,16 @@ The six checks, identical to `web/lint.js`:
 4. Internal structure: duplicate or skipped articles, broken `de la presente ley` references, unbalanced parentheses (list markers `a)`, `I)`, `1.1)` are ignored) and quotes.
 5. Arithmetic: impossible penalty ranges (UIT floor above a percentage cap) and overlapping brackets.
 6. Legislative risk: spending initiative signals (Art. 79) and changes to contracts in force (Art. 62).
+7. Tribunal Constitucional (`tc`): citations to articles with verified TC expulsions/partial expulsions (`tcExpelledArt`, `tcPartialExpulsion`) and citations to overruled binding precedents (`tcOverruledPrecedent`).
+
+### `leyes-pe tc [EXP] [--ley LAW] [--art N]`
+
+Queries the curated offline catalog of verified Tribunal Constitucional rulings and 57 binding precedents (`tc.json`). Accepts docket forms like `00026-2021-PI`, `20-2015-PI/TC` or `03741-2004-AA`, or filters by `--ley` and optional `--art`. Absence returns `TC_NOT_IN_CATALOG` with a partial-catalog notice.
+
+```bash
+leyes-pe tc 00026-2021-PI
+leyes-pe tc --ley LEY-27785 --art 46
+```
 
 Key fields: `summary.{critical, warnings, live_citations, unverifiable, articles_detected}`, `findings[]` (`level` critical|warning, `kind`, `title`, `quote`, `line`, `start`/`end` code-point offsets, `law_id`, `article`, `explanation`, `suggestion`, `links`), `live_citations[]`, `unverifiable[]`, `notes[]`.
 

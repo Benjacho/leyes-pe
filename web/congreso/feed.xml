@@ -7,15 +7,63 @@
     <description>Choques verificados (17) entre proyectos de ley del Congreso bicameral 2026-2031 y la Constitución o las leyes vigentes del SPIJ, y proyectos activos en agenda del Pleno o con dictamen.</description>
     <language>es-PE</language>
     <copyright>Código MIT; textos normativos oficiales de dominio público (D.L. N.° 822, art. 9).</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 19:45:42 -0500</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 04:15:00 -0500</lastBuildDate>
     <generator>leyes-pe py/build_web.py</generator>
+    <item>
+      <title>#01 · Corregido · verificado: Segundo párrafo del artículo 307-A tipifica la actividad minera sin exigir elemento de ilicitud</title>
+      <link>https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_4</link>
+      <guid isPermaLink="false">leyes-pe:congreso:PL_MAPE_4:corregido_verificado:2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 -0500</pubDate>
+      <category>Seguimiento</category>
+      <description>Seguimiento #01 (PL_MAPE_4): Abierto → Corregido · verificado el 13/12/2026. Motivo: Revisión humana verificada: archivo 417929 contiene la cita corregida y ya no la cita observada. Segundo párrafo del artículo 307-A tipifica la actividad minera sin exigir elemento de ilicitud</description>
+    </item>
+    <item>
+      <title>#02 · Aprobado con la observación vigente: Infracciones definidas por remisión al reglamento y tipificación íntegra por decreto supremo</title>
+      <link>https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_2</link>
+      <guid isPermaLink="false">leyes-pe:congreso:PL_MAPE_2:aprobado_con_error:2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 -0500</pubDate>
+      <category>Seguimiento</category>
+      <description>Seguimiento #02 (PL_MAPE_2): Abierto → Aprobado con la observación vigente el 13/12/2026. Motivo: SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente. Infracciones definidas por remisión al reglamento y tipificación íntegra por decreto supremo</description>
+    </item>
+    <item>
+      <title>#03 · Aprobado con la observación vigente: Habilitación minera temporal sin exigir certificación ambiental previa</title>
+      <link>https://leyes-pe.crafter.ing/congreso?id=PL_00040_1</link>
+      <guid isPermaLink="false">leyes-pe:congreso:PL_00040_1:aprobado_con_error:2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 -0500</pubDate>
+      <category>Seguimiento</category>
+      <description>Seguimiento #03 (PL_00040_1): Abierto → Aprobado con la observación vigente el 13/12/2026. Motivo: SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente. Habilitación minera temporal sin exigir certificación ambiental previa</description>
+    </item>
+    <item>
+      <title>#04 · Aprobado con la observación vigente: Responsabilidad ambiental exclusiva del operador contractual frente a la solidaridad de la LGA</title>
+      <link>https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_1</link>
+      <guid isPermaLink="false">leyes-pe:congreso:PL_MAPE_1:aprobado_con_error:2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 -0500</pubDate>
+      <category>Seguimiento</category>
+      <description>Seguimiento #04 (PL_MAPE_1): Abierto → Aprobado con la observación vigente el 13/12/2026. Motivo: SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente. Responsabilidad ambiental exclusiva del operador contractual frente a la solidaridad de la LGA</description>
+    </item>
+    <item>
+      <title>#05 · Aprobado con la observación vigente: Suspensión sin límite del plazo para resolver la autorización minera</title>
+      <link>https://leyes-pe.crafter.ing/congreso?id=PL_00040_2</link>
+      <guid isPermaLink="false">leyes-pe:congreso:PL_00040_2:aprobado_con_error:2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 -0500</pubDate>
+      <category>Seguimiento</category>
+      <description>Seguimiento #05 (PL_00040_2): Abierto → Aprobado con la observación vigente el 13/12/2026. Motivo: SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente. Suspensión sin límite del plazo para resolver la autorización minera</description>
+    </item>
+    <item>
+      <title>#06 · Aprobado con la observación vigente: Asignación contradictoria de la entidad que facilita la negociación de contratos de explotación</title>
+      <link>https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_3</link>
+      <guid isPermaLink="false">leyes-pe:congreso:PL_MAPE_3:aprobado_con_error:2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 -0500</pubDate>
+      <category>Seguimiento</category>
+      <description>Seguimiento #06 (PL_MAPE_3): Abierto → Aprobado con la observación vigente el 13/12/2026. Motivo: SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente. Asignación contradictoria de la entidad que facilita la negociación de contratos de explotación</description>
+    </item>
     <item>
       <title>Segundo párrafo del artículo 307-A tipifica la actividad minera sin exigir elemento de ilicitud</title>
       <link>https://leyes-pe.crafter.ing/congreso?id=PL_MAPE_4</link>
       <guid isPermaLink="false">leyes-pe:congreso:PL_MAPE_4</guid>
       <pubDate>Thu, 10 Dec 2026 19:45:00 -0500</pubDate>
       <category>Choque constitucional</category>
-      <description>Choque constitucional (severidad alta): 00040-2026-2031-S (En agenda del Pleno del Senado) frente a Constitución Política del Perú de 1993, Art. 2, inc. 24, lit. d). En el texto aprobado por la Cámara de Diputados (4 dic 2026) y remitido al Pleno del Senado, el primer párrafo del artículo 307-A exige realizar minería 'sin contar con la autorización de la entidad administrativa competente', pero el segundo párrafo impone la misma pena de cinco a ocho años de prisión a quien realice actividad minera 'según la ley de la materia' que cause o pueda causar perjuicio o alteración ambiental, sin ningún requisito de ilicitud. Al suprimirse la condición vigente ('que se encuentre fuera del proceso de formalización', D.L. N.° 1695) sin eliminar el párrafo, el tipo penal literal abarca incluso la minería formal autorizada y absorbe al primer párrafo, extendiéndose además a la modalidad culposa en el tercer párrafo.</description>
+      <description>Choque constitucional (severidad alta): 00040-2026-2031-S (Autógrafa) frente a Constitución Política del Perú de 1993, Art. 2, inc. 24, lit. d). En el texto aprobado por la Cámara de Diputados (4 dic 2026) y remitido al Pleno del Senado, el primer párrafo del artículo 307-A exige realizar minería 'sin contar con la autorización de la entidad administrativa competente', pero el segundo párrafo impone la misma pena de cinco a ocho años de prisión a quien realice actividad minera 'según la ley de la materia' que cause o pueda causar perjuicio o alteración ambiental, sin ningún requisito de ilicitud. Al suprimirse la condición vigente ('que se encuentre fuera del proceso de formalización', D.L. N.° 1695) sin eliminar el párrafo, el tipo penal literal abarca incluso la minería formal autorizada y absorbe al primer párrafo, extendiéndose además a la modalidad culposa en el tercer párrafo.</description>
     </item>
     <item>
       <title>Infracciones definidas por remisión al reglamento y tipificación íntegra por decreto supremo</title>
@@ -23,7 +71,7 @@
       <guid isPermaLink="false">leyes-pe:congreso:PL_MAPE_2</guid>
       <pubDate>Thu, 10 Dec 2026 19:45:00 -0500</pubDate>
       <category>Choque constitucional</category>
-      <description>Choque constitucional (severidad alta): 00040-2026-2031-S (En agenda del Pleno del Senado) frente a Constitución Política del Perú de 1993, Art. 2, inc. 24, lit. d). El artículo 22 define como infracción cualquier contravención de obligaciones contenidas en la ley o en su reglamento y defiere a un decreto supremo la tipificación específica, la clasificación en leves, graves y muy graves y la correlación con sanciones que llegan a 200 UIT, al cierre definitivo y a la exclusión definitiva. La ley solo fija los topes de las sanciones; no describe el núcleo de las conductas sancionables. Ese esquema de remisión es el que el Tribunal Constitucional consideró incompatible con el principio de legalidad y tipicidad en la STC 00020-2015-PI/TC.</description>
+      <description>Choque constitucional (severidad alta): 00040-2026-2031-S (Autógrafa) frente a Constitución Política del Perú de 1993, Art. 2, inc. 24, lit. d). El artículo 22 define como infracción cualquier contravención de obligaciones contenidas en la ley o en su reglamento y defiere a un decreto supremo la tipificación específica, la clasificación en leves, graves y muy graves y la correlación con sanciones que llegan a 200 UIT, al cierre definitivo y a la exclusión definitiva. La ley solo fija los topes de las sanciones; no describe el núcleo de las conductas sancionables. Ese esquema de remisión es el que el Tribunal Constitucional consideró incompatible con el principio de legalidad y tipicidad en la STC 00020-2015-PI/TC.</description>
     </item>
     <item>
       <title>Habilitación minera temporal sin exigir certificación ambiental previa</title>
@@ -31,7 +79,7 @@
       <guid isPermaLink="false">leyes-pe:congreso:PL_00040_1</guid>
       <pubDate>Thu, 10 Dec 2026 19:45:00 -0500</pubDate>
       <category>Colisión con ley vigente</category>
-      <description>Colisión con ley vigente (severidad alta): 00040-2026-2031-S (En agenda del Pleno del Senado) frente a Ley del SEIA (Ley N.° 27446), Art. 3. La disposición habilita la continuidad de las operaciones de quienes ingresen al plazo de adecuación desde el REINFO, sin exigir certificación ambiental previa para las actividades sujetas al SEIA. La Cuarta Transitoria distingue entre instrumentos aprobados y pendientes, pero no excluye a estos últimos de la habilitación. El artículo 3 de la Ley 27446 prohíbe habilitar actividades comprendidas en su ámbito sin certificación previa.</description>
+      <description>Colisión con ley vigente (severidad alta): 00040-2026-2031-S (Autógrafa) frente a Ley del SEIA (Ley N.° 27446), Art. 3. La disposición habilita la continuidad de las operaciones de quienes ingresen al plazo de adecuación desde el REINFO, sin exigir certificación ambiental previa para las actividades sujetas al SEIA. La Cuarta Transitoria distingue entre instrumentos aprobados y pendientes, pero no excluye a estos últimos de la habilitación. El artículo 3 de la Ley 27446 prohíbe habilitar actividades comprendidas en su ámbito sin certificación previa.</description>
     </item>
     <item>
       <title>Responsabilidad ambiental exclusiva del operador contractual frente a la solidaridad de la LGA</title>
@@ -39,7 +87,7 @@
       <guid isPermaLink="false">leyes-pe:congreso:PL_MAPE_1</guid>
       <pubDate>Thu, 10 Dec 2026 19:45:00 -0500</pubDate>
       <category>Colisión con ley vigente</category>
-      <description>Colisión con ley vigente (severidad media): 00040-2026-2031-S (En agenda del Pleno del Senado) frente a Ley General del Ambiente (Ley N.° 28611), Art. 140. El artículo 11 y la Primera Disposición Complementaria Modificatoria (que modifica el artículo 19 de la Ley 27651) declaran al operador contractual 'los únicos responsables' por los incumplimientos ambientales, sin salvedad respecto de la responsabilidad solidaria que el artículo 140 de la Ley General del Ambiente impone a los profesionales y técnicos responsables de la mala elaboración o inadecuada aplicación de instrumentos de gestión ambiental. El proyecto no modifica la Ley 28611.</description>
+      <description>Colisión con ley vigente (severidad media): 00040-2026-2031-S (Autógrafa) frente a Ley General del Ambiente (Ley N.° 28611), Art. 140. El artículo 11 y la Primera Disposición Complementaria Modificatoria (que modifica el artículo 19 de la Ley 27651) declaran al operador contractual 'los únicos responsables' por los incumplimientos ambientales, sin salvedad respecto de la responsabilidad solidaria que el artículo 140 de la Ley General del Ambiente impone a los profesionales y técnicos responsables de la mala elaboración o inadecuada aplicación de instrumentos de gestión ambiental. El proyecto no modifica la Ley 28611.</description>
     </item>
     <item>
       <title>Suspensión sin límite del plazo para resolver la autorización minera</title>
@@ -47,7 +95,7 @@
       <guid isPermaLink="false">leyes-pe:congreso:PL_00040_2</guid>
       <pubDate>Thu, 10 Dec 2026 19:45:00 -0500</pubDate>
       <category>Colisión con ley vigente</category>
-      <description>Colisión con ley vigente (severidad media): 00040-2026-2031-S (En agenda del Pleno del Senado) frente a TUO de la Ley N.° 27444 - LPAG (D.S. N.° 006-2026-JUS), Art. II del Título Preliminar, num. 2. La mora de otra entidad suspende el plazo del MINEM y la recepción del pronunciamiento es el único hecho previsto para reanudarlo. El artículo 35 del mismo TUO permite que una ley establezca procedimientos de mayor duración, pero el numeral 12.3 no fija una duración mayor determinada: deja el plazo abierto si la entidad requerida no responde. Esto desmejora la garantía temporal del procedimiento general.</description>
+      <description>Colisión con ley vigente (severidad media): 00040-2026-2031-S (Autógrafa) frente a TUO de la Ley N.° 27444 - LPAG (D.S. N.° 006-2026-JUS), Art. II del Título Preliminar, num. 2. La mora de otra entidad suspende el plazo del MINEM y la recepción del pronunciamiento es el único hecho previsto para reanudarlo. El artículo 35 del mismo TUO permite que una ley establezca procedimientos de mayor duración, pero el numeral 12.3 no fija una duración mayor determinada: deja el plazo abierto si la entidad requerida no responde. Esto desmejora la garantía temporal del procedimiento general.</description>
     </item>
     <item>
       <title>Asignación contradictoria de la entidad que facilita la negociación de contratos de explotación</title>
@@ -55,7 +103,7 @@
       <guid isPermaLink="false">leyes-pe:congreso:PL_MAPE_3</guid>
       <pubDate>Thu, 10 Dec 2026 19:45:00 -0500</pubDate>
       <category>Técnica legislativa</category>
-      <description>Técnica legislativa (severidad media): 00040-2026-2031-S (En agenda del Pleno del Senado) frente a TUO de la Ley N.° 27444 - LPAG (D.S. N.° 006-2026-JUS), Art. 61, num. 61.1. El numeral 13.6 encarga al gobierno regional competente, con asistencia del MINEM, facilitar a pedido del productor la negociación del contrato de explotación o cesión, con plazos de diez y quince días calendario, y el numeral 13.8 le atribuye la propuesta de acuerdo no vinculante. El numeral 17.8 regula el mismo procedimiento, también a solicitud de parte, pero invierte los papeles: el MINEM facilita y el gobierno regional apoya.</description>
+      <description>Técnica legislativa (severidad media): 00040-2026-2031-S (Autógrafa) frente a TUO de la Ley N.° 27444 - LPAG (D.S. N.° 006-2026-JUS), Art. 61, num. 61.1. El numeral 13.6 encarga al gobierno regional competente, con asistencia del MINEM, facilitar a pedido del productor la negociación del contrato de explotación o cesión, con plazos de diez y quince días calendario, y el numeral 13.8 le atribuye la propuesta de acuerdo no vinculante. El numeral 17.8 regula el mismo procedimiento, también a solicitud de parte, pero invierte los papeles: el MINEM facilita y el gobierno regional apoya.</description>
     </item>
     <item>
       <title>Sustitución legal de la base pactada de copago y coaseguro en contratos de salud vigentes</title>
@@ -160,14 +208,6 @@
       <pubDate>Thu, 10 Dec 2026 00:00:00 -0500</pubDate>
       <category>Agenda y debate</category>
       <description>Cámara de Diputados · En reconsideración · Bancada: Partido Cívico Obras. PROPOSICIÓN DE RESOLUCIÓN LEGISLATIVA DE LA CÁMARA DE DIPUTADOS CON LA QUE SE IMPONE AL DIPUTADO JULIAN LUIS PÉREZ MALLQUI LA SANCIÓN DE SUSPENSIÓN EN EL EJERCICIO DEL CARGO Y DESCUENTO DE SUS HABERES POR CIENTO VEINTE DÍAS DE LEGISLATURA…… Revisión de leyes-pe: escaneo automático.</description>
-    </item>
-    <item>
-      <title>00040-2026-2031-S · En agenda del Pleno del Senado</title>
-      <link>https://leyes-pe.crafter.ing/congreso/mapa?pl=00040-2026-2031-S</link>
-      <guid isPermaLink="false">leyes-pe:proyecto:00040-2026-2031-S</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 -0500</pubDate>
-      <category>Agenda y debate</category>
-      <description>Senado de la República · En agenda del Pleno del Senado · Proponente: Cámara de Diputados. PROPUESTA LEGISLATIVA REMITIDA POR LA CÁMARA DE DIPUTADOS - PROYECTO DE LEY DE LA PEQUEÑA MINERÍA Y MINERÍA ARTESANAL Revisión de leyes-pe: con choques verificados, 6 choques verificados.</description>
     </item>
     <item>
       <title>00007-2026-2031-CR · En agenda del Pleno del Congreso</title>

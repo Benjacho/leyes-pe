@@ -129,6 +129,9 @@ jobs:
       - name: Congreso issue lifecycle tests
         run: python3 py/test_congreso_issues.py
 
+      - name: Tribunal Constitucional gate and catalog tests
+        run: python3 py/test_tc.py && python3 -m py.tc.fetch --check && python3 -m py.tc.gate
+
       - name: Congreso issue invariants
         run: python3 py/congreso_issues.py check --against HEAD
 
@@ -182,6 +185,7 @@ jobs:
           status=0; leyes-pe ref DS-006-2026-JUS 252 > /dev/null || status=$?
           test "$status" -eq 2
           leyes-pe congreso --pl 00040-2026-2031-S | python3 -c "import json, sys; assert json.load(sys.stdin)['summary']['findings'] == 6"
+          leyes-pe tc 00026-2021-PI | python3 -c "import json, sys; assert json.load(sys.stdin)['rulings'][0]['id'] == '00026-2021-PI'"
 
       - name: Validate JSON artifacts
         run: |

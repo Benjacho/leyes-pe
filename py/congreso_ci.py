@@ -207,9 +207,13 @@ def pick_best_files(exp_data: dict) -> tuple[dict | None, str, dict | None]:
     ]
     orig_file = orig_candidates[-1] if orig_candidates else all_entries[-1][3]
 
-    # 1. Prefer Texto Sustitutorio (newest first)
+    # 1. Prefer Texto Sustitutorio (newest first, excluding explanatory SUSTENTO memos)
     for _, det, name, a in all_entries:
-        if not is_cover(name) and ("TEXTO SUSTITUTORIO" in det or "TS PL" in name or "SUSTITUTORIO" in name):
+        if (
+            not is_cover(name)
+            and "SUSTENTO" not in name
+            and ("TEXTO SUSTITUTORIO" in det or "TS PL" in name or "SUSTITUTORIO" in name)
+        ):
             return a, "Texto sustitutorio", orig_file
 
     # 2. Prefer Dictamen en mayoría / fórmula sustitutoria

@@ -1,0 +1,15 @@
+Peruvian Statutory and Judicial Texts Notice
+============================================
+
+Per Decreto Legislativo N.° 822 (Ley sobre el Derecho de Autor, Art. 9),
+official texts of legislative, administrative, and judicial acts of Peru are
+not subject to copyright protection.
+
+Official sources pinned by SHA-256 in this repository:
+- MINJUSDH SPIJ (https://spij.minjus.gob.pe): consolidated statutory norms
+- Congreso de la Republica SPLey v3.5.0: 2026-2031 bicameral legislative bills
+- Tribunal Constitucional del Peru (https://tc.gob.pe): official rulings and
+  Informe 023-2025-MGS binding precedent catalog
+
+All code, Lean 4 formalizations, datasets, and documentation in this repository
+are licensed under the MIT License (see LICENSE).

@@ -36,6 +36,8 @@ MODULE_FILES = {
     "lean/PeLaw/Logic.lean": "PeLaw.Logic",
     "lean/PeLaw/Hierarchy.lean": "PeLaw.Hierarchy",
     "lean/PeLaw/HierarchyCases.lean": "PeLaw.HierarchyCases",
+    "lean/PeLaw/TC.lean": "PeLaw.TC",
+    "lean/PeLaw/TCCases.lean": "PeLaw.TCCases",
 }
 SHARD_DIRS = {
     "lean/PeLaw/Refs/": "PeLaw.Refs",
@@ -46,6 +48,8 @@ INDEX_GROUPS = {
     "logic_theorems": "PeLaw.Logic",
     "hierarchy_theorems": "PeLaw.Hierarchy",
     "hierarchy_cases_theorems": "PeLaw.HierarchyCases",
+    "tc_theorems": "PeLaw.TC",
+    "tc_cases_theorems": "PeLaw.TCCases",
     "ref_theorems": "PeLaw.Refs",
     "fault_theorems": "PeLaw.Faults",
 }
@@ -54,7 +58,7 @@ ENV_SCAN = r'''
 open Lean in
 #eval show CoreM Unit from do
   let env ← getEnv
-  let auto := #["inj", "injEq", "sizeOf_spec", "ofNat_ctorIdx"]
+  let auto := #["inj", "injEq", "sizeOf_spec", "ofNat_ctorIdx", "brecOn"]
   for (n, ci) in env.constants.toList do
     if let .thmInfo _ := ci then
       if let some idx := env.getModuleIdxFor? n then

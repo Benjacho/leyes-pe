@@ -41,16 +41,20 @@ packages = ["leyes_pe"]
 # wheel at build time, so nothing is duplicated in git and nothing is downloaded at runtime.
 [tool.hatch.build.targets.wheel.force-include]
 "py/lint.py" = "leyes_pe/_lint.py"
+"py/tc/cli_cmd.py" = "leyes_pe/_tc_cli.py"
 "web/lint-index.json" = "leyes_pe/data/lint-index.json"
 "web/congreso.json" = "leyes_pe/data/congreso.json"
+"web/tc.json" = "leyes_pe/data/tc.json"
 
 [tool.hatch.build.targets.sdist]
 only-include = [
   "leyes_pe",
   "py/lint.py",
+  "py/tc/cli_cmd.py",
   "py/test_lint_cli.py",
   "web/lint-index.json",
   "web/congreso.json",
+  "web/tc.json",
   "skills/leyes-pe",
   "README.md",
   "LICENSE",

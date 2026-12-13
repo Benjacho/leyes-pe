@@ -1,0 +1,60 @@
+# Corrections and Audit Log
+
+Public ledger of modeling, citation, and data corrections applied across
+releases of `leyes-pe`. Every entry records what was wrong, how it was caught,
+and what regression test or kernel invariant prevents recurrence.
+
+## 2026-12-13 (`v0.4.0` pre-release audit)
+
+Independent 2-family read-only review (`GPT-6.2 Sol` and `Claude Opus 5.5`) of
+the `v0.4.0` Tribunal Constitucional layer before release caught and fixed six
+substantive issues:
+
+1. **False TC target on Constitution Art. 206 (`00019-2021-PI/TC`):** Draft
+   `data/tc_rulings.json` mapped `00019-2021-PI/TC` to `CON-1993` Art. 206 (the
+   constitutional control parameter) instead of the expelled norms
+   (`RL 021-2020-2021-CR` and Laws `31280`, `31304`, `31305`). Fixed to two
+   out-of-catalog dispositions (`norma_id: null`), with regression tests in
+   `py/test_tc.py` and `py/test_lint_cli.py` asserting zero TC alerts on
+   `CON-1993:206`.
+2. **Whole-article invalidation on phrase expulsion (`PeLaw.TC`):** Draft
+   `expelsUnit` treated `.expelled (.phrase _)` identically to `.expelled .whole`,
+   making `liveAt` return `false` for all of `LEY-27785` Arts. 11 and 46 under
+   `STC 00026-2021-PI/TC`. Split into `expelsUnitWhole` (used by `liveAt` and
+   `defeatsTC`) and `hasExpelledPhraseAt`, with theorem
+   `phrase_expulsion_keeps_unit_live` and `r.wf` guards inside evaluators.
+3. **Unchecked SPIJ vs. TC phrase link (`TCEvidence`):** Added `checkSplit`
+   witness fields proving inside Lean that the expelled phrase printed by SPIJ
+   is a literal substring of the TC ruling quote, plus negative mutant
+   `neg_spij_mismatched_phrase`.
+4. **Precedent granularity and quorum metadata (`03741-2004-PA`, `06681-2013-PA`,
+   post-2021 precedents):** Split `03741-2004-PA/TC` into f.j. 50 (overruled by
+   `04293-2012-PA/TC`) and f.j. 41 (still binding); reclassified
+   `06681-2013-PA/TC` as `NodeKind.clarifyingDecision`; corrected
+   `00020-2015-PI/TC` votes from `5/6` to `6/7`; marked 6 post-2021 catalog
+   precedents lacking verified vote counts with `quorum_verificado: false`;
+   eliminated hardcoded dates/votes in `py/tc/lean_gen.py`.
+5. **Gate binding and ASCII digit parity:** Bound human reviews in
+   `data/tc_reviews.json` to `fallo_sha256`, required exact next-day effect when
+   `diferido == "ninguno"`, required `tax74_cita` for Art. 74 retroactivity,
+   required a primary expulsion alongside `conexidad`, and aligned Python/JS
+   expediente regexes to ASCII `[0-9]`.
+6. **Accumulated citation fix from `v0.3.0` (`STC 00020-2005-PI/TC`):** Verified
+   against the official `tc.gob.pe` PDF that the regional-ordinance competence
+   ruling is accumulated **`STC 00020-2005-PI/TC y 00021-2005-PI/TC`**. Updated
+   citations in `README.md`, `py/build_web.py`, and backed it formally in
+   `PeLaw.TCCases`.
+
+## 2026-12-10 (`v0.1.0` to `v0.3.0`)
+
+1. **Incomplete official SPIJ Criminal Code (`DL-635`, `H682692`):** The
+   official SPIJ endpoint returned a partial document for `DL-635`, producing
+   `43` automatic Lean signals (`32` numbering + `11` missing-article
+   references). Rather than silently dropping them from Lean or publishing them
+   as legislative errors, all `43` are retained in `data/findings.json` and
+   marked `retenido` in `web/data.json` (`0` false positives published). Full
+   recovery of `DL-635` is scheduled for `v0.5.0`.
+2. **SPDX License and root `lean-toolchain` detection:** Moved the Peruvian
+   statutory public-domain note out of `LICENSE` into `NOTICE` so automated
+   scanners recognize standard `MIT` instead of `NOASSERTION`, and mirrored
+   `lean/lean-toolchain` at the repository root (`lean-toolchain`).

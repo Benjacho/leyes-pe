@@ -7,7 +7,12 @@
     "compiled": true,
     "exit_code": 0
   },
-  "negative_suite_cases": 6,
+  "tc_control": {
+    "case": "control_tc_cases_unmutated",
+    "compiled": true,
+    "exit_code": 0
+  },
+  "negative_suite_cases": 14,
   "negative_suite_all_rejected": true,
   "negative_cases": [
     {
@@ -55,6 +60,118 @@
       ],
       "error_lines": [
         360
+      ]
+    },
+    {
+      "case": "neg_pi_votes_quorum_minus_one",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "target_theorem": "PeLaw.TCCases.stc00020_2015_wf_expels_art46",
+      "target_lines": [
+        128,
+        134
+      ],
+      "error_lines": [
+        134,
+        144
+      ]
+    },
+    {
+      "case": "neg_tc_fallo_quote_tamper",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "target_theorem": "PeLaw.TCCases.stc00020_2015_fallo_quote",
+      "target_lines": [
+        137,
+        139
+      ],
+      "error_lines": [
+        139
+      ]
+    },
+    {
+      "case": "neg_effective_same_day",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "target_theorem": "PeLaw.TCCases.stc00020_2015_wf_expels_art46",
+      "target_lines": [
+        128,
+        134
+      ],
+      "error_lines": [
+        134,
+        144
+      ]
+    },
+    {
+      "case": "neg_overrule_reversed",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "target_theorem": "PeLaw.TCCases.precedent_graph_wf",
+      "target_lines": [
+        319,
+        323
+      ],
+      "error_lines": [
+        323,
+        330,
+        336,
+        341
+      ]
+    },
+    {
+      "case": "neg_post2021_prec_four_votes",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "target_theorem": "PeLaw.TCCases.precedent_graph_wf",
+      "target_lines": [
+        319,
+        323
+      ],
+      "error_lines": [
+        323,
+        330,
+        336,
+        341
+      ]
+    },
+    {
+      "case": "neg_amparo_promoted_to_pi",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "target_theorem": "PeLaw.TCCases.stc01124_2001_amparo_never_expels",
+      "target_lines": [
+        359,
+        364
+      ],
+      "error_lines": [
+        364
+      ]
+    },
+    {
+      "case": "neg_spij_mismatched_phrase",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "target_theorem": "PeLaw.TCCases.stc00026_2021_spij_prints_expelled",
+      "target_lines": [
+        98,
+        103
+      ],
+      "error_lines": [
+        103
+      ]
+    },
+    {
+      "case": "neg_overrule_downgraded_to_specifies",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "target_theorem": "PeLaw.TCCases.stc03741_2004_overruled_by_04293_2012",
+      "target_lines": [
+        326,
+        330
+      ],
+      "error_lines": [
+        330
       ]
     }
   ],

@@ -68,6 +68,14 @@ PRESETS = {
                      ("liveRef", "ok", 2131, 2164), ("liveRef", "ok", 2537, 2568), ("liveRef", "ok", 3005, 3036)],
         "unverifiable": [],
     },
+    "ley-27785-tc": {
+        "counts": (0, 3, 2, 0),
+        "articles": 2, "citations": 2,
+        "findings": [("tcPartialExpulsion", "media", 131, 162), ("tcPartialExpulsion", "media", 168, 199),
+                     ("tcOverruledPrecedent", "media", 313, 333),
+                     ("liveRef", "ok", 131, 162), ("liveRef", "ok", 168, 199)],
+        "unverifiable": [],
+    },
     "limpio": {
         "counts": (0, 0, 7, 0),
         "articles": 4, "citations": 7,
@@ -361,10 +369,11 @@ class Isolation(unittest.TestCase):
     def test_fresh_clone_without_data_or_catalog(self):
         with tempfile.TemporaryDirectory() as tmp:
             clone = Path(tmp) / "leyes-pe"
-            (clone / "py").mkdir(parents=True)
+            (clone / "py" / "tc").mkdir(parents=True)
             (clone / "web").mkdir()
             shutil.copy2(LINT, clone / "py" / "lint.py")
-            for name in ("lint-index.json", "congreso.json"):
+            shutil.copy2(ROOT / "py" / "tc" / "cli_cmd.py", clone / "py" / "tc" / "cli_cmd.py")
+            for name in ("lint-index.json", "congreso.json", "tc.json"):
                 shutil.copy2(WEB / name, clone / "web" / name)
             script = clone / "py" / "lint.py"
             for pid, want in PRESETS.items():
@@ -373,7 +382,7 @@ class Isolation(unittest.TestCase):
                 env = json.loads(out)
                 self.assertEqual(env["index"]["origin"], "repo")
                 self.assertTrue(env["index"]["path"].startswith(str(clone.resolve())) or env["index"]["path"].startswith(str(clone)))
-            for args, want_code in ((("ref", "DS-006-2026-JUS", "252"), 2), (("congreso", "--pl", "40"), 0), (("schema",), 0)):
+            for args, want_code in ((("ref", "DS-006-2026-JUS", "252"), 2), (("congreso", "--pl", "40"), 0), (("tc", "00026-2021-PI"), 0), (("schema",), 0)):
                 code, out, err = run_audited(script, *args, "--json", cwd=Path(tmp))
                 self.assertEqual(code, want_code, err)
                 json.loads(out)
@@ -392,7 +401,8 @@ class Isolation(unittest.TestCase):
             for name in ("__init__.py", "cli.py"):
                 shutil.copy2(ROOT / "leyes_pe" / name, pkg / name)
             shutil.copy2(LINT, pkg / "_lint.py")
-            for name in ("lint-index.json", "congreso.json"):
+            shutil.copy2(ROOT / "py" / "tc" / "cli_cmd.py", pkg / "_tc_cli.py")
+            for name in ("lint-index.json", "congreso.json", "tc.json"):
                 shutil.copy2(WEB / name, pkg / "data" / name)
             boot = ("import sys; sys.path.insert(0, sys.argv[1]); from leyes_pe.cli import main; "
                     "raise SystemExit(main(sys.argv[2:]))")
@@ -402,10 +412,14 @@ class Isolation(unittest.TestCase):
             env = json.loads(p.stdout)
             self.assertEqual(env["index"]["origin"], "package")
             self.assertEqual(env["summary"]["critical"], 6)
+            p_tc = subprocess.run([sys.executable, "-B", "-I", "-c", boot, str(pkg.parent), "tc", "00026-2021-PI", "--json"],
+                                  capture_output=True, cwd=tmp, env=clean_env(), timeout=60)
+            self.assertEqual(p_tc.returncode, 0, p_tc.stderr.decode())
+            self.assertEqual(json.loads(p_tc.stdout)["rulings"][0]["id"], "00026-2021-PI")
             p = subprocess.run([sys.executable, "-B", "-I", "-c",
                                 "import sys; sys.path.insert(0, sys.argv[1]); import leyes_pe; print(leyes_pe.__version__)", str(pkg.parent)],
                                capture_output=True, cwd=tmp, env=clean_env(), timeout=60)
-            self.assertEqual(p.stdout.decode().strip(), "0.3.0")
+            self.assertEqual(p.stdout.decode().strip(), "0.4.0")
 
     def test_data_dir_override_is_strict(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -528,12 +542,37 @@ class SchemaCommand(unittest.TestCase):
         code, env, err = run_json("schema")
         self.assertEqual(code, 0)
         self.assertEqual(err, "")
-        self.assertEqual((env["schema_version"], env["cli_version"], env["read_only"]), ("1.0", "0.3.0", True))
-        for cmd in ("lint", "ref", "congreso", "schema"):
+        self.assertEqual((env["schema_version"], env["cli_version"], env["read_only"]), ("1.0", "0.4.0", True))
+        for cmd in ("lint", "ref", "congreso", "tc", "schema"):
             self.assertIn(cmd, env["commands"])
         self.assertEqual(set(env["exit_codes"]), {"0", "1", "2", "3"})
         code, out, _ = run("schema", "--human")
         json.loads(out)
+
+
+class TcCommand(unittest.TestCase):
+    def test_tc_lookup_and_ref_enrichment(self):
+        code, env, err = run_json("tc", "26-2021-PI/TC")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(env["rulings"][0]["id"], "00026-2021-PI")
+        code, env, err = run_json("tc", "--ley", "LEY-27785", "--art", "46")
+        self.assertEqual(code, 0, err)
+        self.assertGreaterEqual(len(env["rulings"]), 2)
+        code, env, _ = run_json("tc", "99999-2025-PI")
+        self.assertEqual(code, 1)
+        self.assertEqual(env["error"]["code"], "TC_NOT_IN_CATALOG")
+        code, env, err = run_json("ref", "LEY-27785", "46")
+        self.assertEqual(code, 0, err)
+        self.assertGreaterEqual(len(env.get("tc") or []), 2)
+        # Regression (Sol P1): citing Const. art. 206 must produce ZERO TC expulsion findings!
+        code, env, err = run_json("lint", "-", stdin=b"Articulo 1.- Reforma\nConforme al articulo 206 de la Constitucion Politica del Peru.\n")
+        self.assertEqual(code, 0, err)
+        self.assertEqual([f for f in env["findings"] if f["check"] == 7], [])
+        # Regression (Sol P6): full-width Unicode digits do not diverge between CLI and web/lint.js
+        uni = "Articulo 1.- Cita\nConforme a la STC \uff10\uff13\uff17\uff14\uff11-\uff12\uff10\uff10\uff14-PA/TC.\n".encode("utf-8")
+        code, env, err = run_json("lint", "-", stdin=uni)
+        self.assertEqual(code, 0, err)
+        self.assertEqual([f for f in env["findings"] if f["check"] == 7], [])
 
 
 class Streams(unittest.TestCase):
@@ -659,9 +698,14 @@ class StaticContract(unittest.TestCase):
         self.assertEqual(cfg["project"]["requires-python"], ">=3.11")
         self.assertEqual(cfg["project"].get("dependencies", []), [])
         inc = cfg["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"]
-        self.assertEqual(inc, {"py/lint.py": "leyes_pe/_lint.py", "web/lint-index.json": "leyes_pe/data/lint-index.json",
-                               "web/congreso.json": "leyes_pe/data/congreso.json"})
-        self.assertIn('__version__ = "0.3.0"', LINT.read_text(encoding="utf-8"))
+        self.assertEqual(inc, {
+            "py/lint.py": "leyes_pe/_lint.py",
+            "py/tc/cli_cmd.py": "leyes_pe/_tc_cli.py",
+            "web/lint-index.json": "leyes_pe/data/lint-index.json",
+            "web/congreso.json": "leyes_pe/data/congreso.json",
+            "web/tc.json": "leyes_pe/data/tc.json",
+        })
+        self.assertIn('__version__ = "0.4.0"', LINT.read_text(encoding="utf-8"))
 
     def test_skill_frontmatter(self):
         text = (ROOT / "skills" / "leyes-pe" / "SKILL.md").read_text(encoding="utf-8")

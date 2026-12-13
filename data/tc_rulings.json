@@ -1,0 +1,669 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-12",
+  "rulings": [
+    {
+      "id": "00026-2021-PI",
+      "cita": "STC 00026-2021-PI/TC",
+      "caso": "Potestad sancionadora de la Contraloría II",
+      "sentencia_sha256": "a0c1d612110b90e05775df993012e0e8bb7672028c848bd42859d16371cc36fb",
+      "fallo_sha256": "52e125cb0a063b2dc77b3fc775998a771e182b1d3edf92885a0f915fbfdec5ec",
+      "state": "extraido",
+      "votos": {
+        "conformes": 5,
+        "magistrados": 7,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2024-08-01",
+        "efecto_desde": "2024-08-02",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "fundada_en_parte",
+          "efecto": "expulsa_frase",
+          "votos_conformes": 5,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "LEY-27785",
+            "norma_cita": "Ley N.° 27785 (mod. Ley N.° 31288)",
+            "articulo": "46",
+            "unidad": "infracciones 1-5, 7, 10-15, 17-18, 22-23, 28, 32 y segundo párrafo final",
+            "frase": "grave afectación al servicio público"
+          },
+          "version_objetivo": {
+            "texto_segun": "Ley N.° 31288",
+            "since": "2021-07-20",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "nota_con_texto",
+          "cita_fallo": "Declarar inconstitucional toda referencia al concepto “grave afectación al servicio público” contenida en las infracciones 1, 2, 3, 4, 5, 7, 10, 11, 12, 13, 14, 15, 17, 18, 22, 23, 28 y 32, así como en el segundo párrafo final del artículo 46 de la Ley 27785, modificado por el artículo 2 de la Ley 31288.",
+          "pagina": 62
+        },
+        {
+          "n": 2,
+          "sentido": "fundada_en_parte",
+          "efecto": "expulsa_frase",
+          "votos_conformes": 5,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "LEY-27785",
+            "norma_cita": "Ley N.° 27785 (mod. Ley N.° 31288)",
+            "articulo": "11",
+            "unidad": "primer párrafo",
+            "frase": "salvo en los casos justificados señalados en las normas reglamentarias"
+          },
+          "version_objetivo": {
+            "texto_segun": "Ley N.° 31288",
+            "since": "2021-07-20",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "nota_con_texto",
+          "cita_fallo": "Declarar inconstitucional la frase “salvo en los casos justificados señalados en las normas reglamentarias” contenida en el primer párrafo del artículo 11 de la LOCGR, modificado por el artículo 2 de la Ley 31288.",
+          "pagina": 63
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "00020-2015-PI",
+      "cita": "STC 00020-2015-PI/TC",
+      "caso": "Potestad sancionadora de la Contraloría I",
+      "sentencia_sha256": "b0fb4586ec56d7a2096ac3314c53ab80fed44551226b860178f2ff9b197fd29a",
+      "fallo_sha256": "b19c63c09deabede65b03b8e6dfb54168e0858368b09486185882d53fa903c6f",
+      "state": "extraido",
+      "votos": {
+        "conformes": 6,
+        "magistrados": 7,
+        "fuente": "fallo_y_firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2019-04-26",
+        "efecto_desde": "2019-04-27",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "fundada_en_parte",
+          "efecto": "expulsa_articulo",
+          "votos_conformes": 6,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "LEY-27785",
+            "norma_cita": "Ley N.° 27785 (inc. Ley N.° 29622)",
+            "articulo": "46",
+            "unidad": "artículo completo (versión Ley 29622)",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "Ley N.° 29622",
+            "since": "2010-12-07",
+            "modificado_despues": [
+              "LEY-31288 (2021-07-20)"
+            ]
+          },
+          "estado_objetivo": "superado_por_modificacion",
+          "concordancia_spij": "nota_y_texto_limpio",
+          "cita_fallo": "INCONSTITUCIONAL el artículo 46 de la Ley 27785, Orgánica del Sistema Nacional de Control y de la Contraloría General de la República, incorporada por el artículo 1 de la Ley 29622, en su totalidad",
+          "pagina": 24
+        },
+        {
+          "n": 2,
+          "sentido": "fundada_en_parte",
+          "efecto": "expulsa_frase",
+          "votos_conformes": 6,
+          "conexidad": true,
+          "objetivo": {
+            "norma_id": "LEY-27785",
+            "norma_cita": "Ley N.° 27785 (inc. Ley N.° 29622)",
+            "articulo": "47",
+            "unidad": "47.1 literal a, primer párrafo",
+            "frase": "que fueron referidas en el artículo 46"
+          },
+          "version_objetivo": {
+            "texto_segun": "Ley N.° 29622",
+            "since": "2010-12-07",
+            "modificado_despues": [
+              "LEY-31288 (2021-07-20)"
+            ]
+          },
+          "estado_objetivo": "superado_por_modificacion",
+          "concordancia_spij": "nota_y_texto_limpio",
+          "cita_fallo": "por conexidad, INCONSTITUCIONAL la frase \"que fueron referidas en el artículo 46\" del primer párrafo del artículo 47.1, literal a, de la Ley 27785",
+          "pagina": 24
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "00019-2021-PI",
+      "cita": "STC 00019-2021-PI/TC, 00021-2021-PI/TC y 00022-2021-PI/TC (acumulados)",
+      "caso": "Desdoblamiento de legislaturas ordinarias",
+      "sentencia_sha256": "7b9cb81c9a3f8b8427f7f4487e8b1213eb3e231cd949795d2ecf0d3d2612ce15",
+      "fallo_sha256": "cd55c8bd4876c103cac22c6a58d3d10e50cfe0021b59398fa74320fdb21c4673",
+      "state": "extraido",
+      "votos": {
+        "conformes": 6,
+        "magistrados": 6,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2021-11-26",
+        "efecto_desde": "2021-11-27",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "fundada",
+          "efecto": "expulsa_norma",
+          "votos_conformes": 6,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": null,
+            "norma_cita": "Resolución Legislativa N.° 021-2020-2021-CR",
+            "articulo": "único",
+            "unidad": "Tercera Disposición Transitoria del Reglamento del Congreso",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "R.L. 021-2020-2021-CR",
+            "since": "2021-05-06",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "no_en_corpus",
+          "concordancia_spij": "no_aplica",
+          "cita_fallo": "Declarar FUNDADA la demanda interpuesta por los Colegios de Abogados de Ayacucho, el Santa y Lambayeque y, en consecuencia, declarar inconstitucional la Resolución Legislativa 021-2020-2021-CR.",
+          "pagina": 20
+        },
+        {
+          "n": 2,
+          "sentido": "fundada",
+          "efecto": "expulsa_norma",
+          "votos_conformes": 6,
+          "conexidad": true,
+          "objetivo": {
+            "norma_id": null,
+            "norma_cita": "Leyes de reforma constitucional N.° 31280, 31304 y 31305 (parámetro: Const. art. 206)",
+            "articulo": "texto íntegro",
+            "unidad": "reformas aprobadas en cuarta legislatura",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "Leyes 31280, 31304 y 31305",
+            "since": "2021-07-16",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "no_en_corpus",
+          "concordancia_spij": "nota_y_texto_limpio",
+          "cita_fallo": "Declarar la inconstitucionalidad por consecuencia de las leyes de reforma constitucional 31280, 31304 y 31305, en los términos desarrollados supra, de acuerdo con el artículo 77 del Nuevo Código Procesal Constitucional.",
+          "pagina": 20
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "00030-2021-PI",
+      "cita": "STC 00030-2021-PI/TC",
+      "caso": "Nuevo Código Procesal Constitucional II",
+      "sentencia_sha256": "12e05dca253bce3914545195c288b9131d210d225f0ff4f42444a503f5b58720",
+      "fallo_sha256": "03158507bdd41a43edcd903e43e5432b86158b8396980d8246114f04b6ff1173",
+      "state": "extraido",
+      "votos": {
+        "conformes": 0,
+        "magistrados": 6,
+        "fuente": "fallo_y_firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2023-03-11",
+        "efecto_desde": "2023-03-12",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "infundada",
+          "efecto": "interpreta",
+          "votos_conformes": 0,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "LEY-31307",
+            "norma_cita": "Ley N.° 31307",
+            "articulo": "24",
+            "unidad": "segundo párrafo",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "Ley N.° 31307",
+            "since": "2021-07-24",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "nota_con_texto",
+          "cita_fallo": "INTERPRETAR que el segundo párrafo del artículo 24 del Código Procesal Constitucional es constitucional, siempre que se entienda que la convocatoria de vista de la causa en audiencia pública y el ejercicio de la defensa pueden hacerse de forma oral cuando corresponda expedir un pronunciamiento sobre el fondo del asunto",
+          "pagina": 55
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "00025-2013-PI",
+      "cita": "STC 00025-2013-PI/TC, 00003-2014-PI/TC, 00008-2014-PI/TC y 00017-2014-PI/TC (acumulados)",
+      "caso": "Ley del Servicio Civil (SERVIR)",
+      "sentencia_sha256": "0a3613290932d4f1c9aab959440e5e811d0a11356a6faa245065857c4fb52ad8",
+      "fallo_sha256": "313575694c4bde62538b3bbb353436bafe680a2254b14915fd6cb3e23203ef0d",
+      "state": "extraido",
+      "votos": {
+        "conformes": 6,
+        "magistrados": 7,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2016-05-04",
+        "efecto_desde": "2016-05-05",
+        "tax74": false,
+        "diferido": {
+          "hasta": "siguiente legislatura ordinaria",
+          "tipo": "condicion",
+          "cita": "vacatio sententiae en extremos de negociación colectiva"
+        }
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "fundada_en_parte",
+          "efecto": "expulsa_frase",
+          "votos_conformes": 6,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "LEY-30057",
+            "norma_cita": "Ley N.° 30057",
+            "articulo": "DCF-1",
+            "unidad": "primer párrafo de la Primera Disposición Complementaria Final",
+            "frase": "servidores civiles del Banco Central de Reserva del Perú, el Congreso de la República, la Superintendencia Nacional de Aduanas y de Administración Tributaria, la Superintendencia de Banca, Seguros y AFP, y la Contraloría General de la República"
+          },
+          "version_objetivo": {
+            "texto_segun": "Ley N.° 30057",
+            "since": "2013-07-05",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "nota_y_texto_limpio",
+          "cita_fallo": "INCONSTITUCIONAL el primer párrafo de la Primera Disposición Complementaria Final de la Ley 30057, en el extremo que dispone \"(...) así como los servidores civiles del Banco Central de Reserva del Perú, el Congreso de la República, la Superintendencia Nacional de Aduanas y de Administración Tributaria, la Superintendencia de Banca, Seguros y AFP, y la Contraloría General de la República (...)\"",
+          "pagina": 89
+        },
+        {
+          "n": 2,
+          "sentido": "fundada_en_parte",
+          "efecto": "expulsa_frase",
+          "votos_conformes": 6,
+          "conexidad": true,
+          "objetivo": {
+            "norma_id": "LEY-30057",
+            "norma_cita": "Ley N.° 30057",
+            "articulo": "DCF-1",
+            "unidad": "tercer párrafo de la Primera Disposición Complementaria Final",
+            "frase": "los obreros de los gobiernos regionales y gobiernos locales"
+          },
+          "version_objetivo": {
+            "texto_segun": "Ley N.° 30057",
+            "since": "2013-07-05",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "nota_y_texto_limpio",
+          "cita_fallo": "Asimismo INCONSTITUCIONAL por conexidad, el tercer párrafo de la referida Primera Disposición Complementaria Final, en el extremo que dispone \"los obreros de los gobiernos regionales y gobiernos locales\"",
+          "pagina": 89
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "00023-2014-PI",
+      "cita": "STC 00023-2014-PI/TC",
+      "caso": "Ley Universitaria II (SUNEDU)",
+      "sentencia_sha256": "33e278afcb8bcda3564c6251cba6022c612af946ac4b8df8edbc54e523984a8b",
+      "fallo_sha256": "0017722938b357245bc3b41e5a5e232fed293f65531860bab0c17866c16f2c82",
+      "state": "extraido",
+      "votos": {
+        "conformes": 0,
+        "magistrados": 7,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2019-03-01",
+        "efecto_desde": "2019-03-02",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "infundada",
+          "efecto": "ninguno",
+          "votos_conformes": 0,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "LEY-30220",
+            "norma_cita": "Ley N.° 30220",
+            "articulo": "13",
+            "unidad": "arts. 11, 13, 57.4, 59.11, 61.3, 66, 76, 96, 125, 126, 131",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "Ley N.° 30220",
+            "since": "2014-07-10",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "no_aplica",
+          "cita_fallo": "Declarar INFUNDADA la demanda de inconstitucionalidad interpuesta contra los artículos",
+          "pagina": 30
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "00013-2010-PI",
+      "cita": "STC 00013-2010-PI/TC",
+      "caso": "Sedes del Tribunal Constitucional (LOTC)",
+      "sentencia_sha256": "d119072533b1cb8f694e9e0b0ccfb83bf2e579f4dd6465b9712470f3acf00469",
+      "fallo_sha256": "eb50accf10d1ba3f4fabb19252f6db3f276380ce429718f984205e920312d6b7",
+      "state": "extraido",
+      "votos": {
+        "conformes": 0,
+        "magistrados": 7,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2011-01-24",
+        "efecto_desde": "2011-01-25",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "infundada",
+          "efecto": "interpreta",
+          "votos_conformes": 0,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "LEY-28301",
+            "norma_cita": "Ley N.° 28301 (LOTC)",
+            "articulo": "1",
+            "unidad": "artículo 1",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "Ley N.° 28301",
+            "since": "2004-12-01",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "nota_con_texto",
+          "cita_fallo": "Interpretar el artículo 1º de la Ley Orgánica del Tribunal Constitucional en el sentido que este Colegiado puede sesionar tanto en su sede de Arequipa, como en la sede de Lima",
+          "pagina": 1
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "00020-2005-PI",
+      "cita": "STC 00020-2005-PI/TC y 00021-2005-PI/TC (acumulados)",
+      "caso": "Ordenanzas regionales de la hoja de coca (frontera de competencia)",
+      "sentencia_sha256": "0ee3f8dc12ad34511c99e4bdada152c3db247caf1e33e7cc00baf01077136941",
+      "fallo_sha256": "13db0913cbb02b94b4f9bbf8d41b706acbea17dca2571a76f36cc969a625af6f",
+      "state": "extraido",
+      "votos": {
+        "conformes": 6,
+        "magistrados": 6,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2005-09-29",
+        "efecto_desde": "2005-09-30",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "fundada",
+          "efecto": "expulsa_articulo",
+          "votos_conformes": 6,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": null,
+            "norma_cita": "Ordenanza Regional N.° 031-2005-GRC/CRC (Cusco)",
+            "articulo": "1-3",
+            "unidad": "artículos 1, 2 y 3",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "O.R. 031-2005-GRC/CRC",
+            "since": "2005-06-01",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "no_en_corpus",
+          "concordancia_spij": "no_aplica",
+          "cita_fallo": "Declarar FUNDADAS las demandas de inconstitucionalidad de autos; y, en consecuencia, INCONSTITUCIONALES los artículos 1°, 2° Y 3° de la Ordenanza Regional N.O 031-2005-GRC/CRC",
+          "pagina": 65
+        },
+        {
+          "n": 2,
+          "sentido": "fundada",
+          "efecto": "expulsa_norma",
+          "votos_conformes": 6,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": null,
+            "norma_cita": "Ordenanzas Regionales N.os 015-2004-CR-GRH y 027-2005-E-CR-GRH (Huánuco)",
+            "articulo": "texto íntegro",
+            "unidad": "ordenanzas completas",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "O.R. Huánuco 2004-2005",
+            "since": "2004-06-01",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "no_en_corpus",
+          "concordancia_spij": "no_aplica",
+          "cita_fallo": "y las Ordenanzas Regionales N.os 015-2004-CR-GRH Y 027-2005-E-CR-GRH.",
+          "pagina": 65
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "03525-2021-PA",
+      "cita": "STC 03525-2021-PA/TC",
+      "caso": "Intereses moratorios tributarios SUNAT (Maxco S.A.)",
+      "sentencia_sha256": "70b0e5686a3c32b48071afe3091b056ec9ddfc8fb7f76414893056374034ae03",
+      "fallo_sha256": "4c6ccaf26cc9236ba169ced67af7614c4071af5a0833111dadcb127c30c0c0c6",
+      "state": "extraido",
+      "votos": {
+        "conformes": 5,
+        "magistrados": 6,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2023-02-07",
+        "efecto_desde": "2023-02-08",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "improcedente",
+          "efecto": "precedente",
+          "votos_conformes": 5,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "DS-133-2013-EF",
+            "norma_cita": "TUO del Código Tributario (D.S. N.° 133-2013-EF)",
+            "articulo": "33",
+            "unidad": "regla vinculante f.j. 69 (intereses moratorios)",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "D.S. N.° 133-2013-EF",
+            "since": "2013-06-22",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "no_aplica",
+          "cita_fallo": "En aplicación del artículo VI del Título Preliminar del Nuevo Código Procesal Constitucional, ESTABLECER como precedente constitucional vinculante las reglas contenidas en el fundamento 69 supra.",
+          "pagina": 26
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "04293-2012-PA",
+      "cita": "STC 04293-2012-PA/TC",
+      "caso": "Consorcio Requena (deja sin efecto control difuso administrativo)",
+      "sentencia_sha256": "8a37b91f82e3d14ab5b61f6bb9a99d3789f285f71d59db799618b1d829855cfe",
+      "fallo_sha256": "75f379d814eda8484f2491a9ae5ac534572d1d951a97dc13c568a17c3f167b85",
+      "state": "extraido",
+      "votos": {
+        "conformes": 5,
+        "magistrados": 6,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2014-07-03",
+        "efecto_desde": "2014-07-04",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "fundada_en_parte",
+          "efecto": "deja_sin_efecto_precedente",
+          "votos_conformes": 5,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": null,
+            "norma_cita": "STC 03741-2004-PA/TC (precedente vinculante f.j. 50 sobre control difuso administrativo)",
+            "articulo": "f.j. 50",
+            "unidad": "regla de control difuso administrativo",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "STC 03741-2004-AA/TC",
+            "since": "2006-11-06",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "no_en_corpus",
+          "concordancia_spij": "no_aplica",
+          "cita_fallo": "DEJAR SIN EFECTO el precedente vinculante contenido en la STC 03741-2004-PA/TC, conforme al cual se autorizaba a todo tribunal u órgano colegiado de la Administración Pública a inaplicar una disposición infraconstitucional",
+          "pagina": 1
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "05057-2013-PA",
+      "cita": "STC 05057-2013-PA/TC",
+      "caso": "Caso Huatuco (concurso público en empleo público)",
+      "sentencia_sha256": "9009852c8dfb525b7f17e0abc8587a53f6645d1c78a8b5b6d008237e9941cc4a",
+      "fallo_sha256": "9be6d6a76805a577359bbcf013cf67f97edcb68429e5977c3986d9b0289dec66",
+      "state": "extraido",
+      "votos": {
+        "conformes": 5,
+        "magistrados": 7,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2015-06-05",
+        "efecto_desde": "2015-06-06",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "infundada",
+          "efecto": "precedente",
+          "votos_conformes": 5,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "DS-003-97-TR",
+            "norma_cita": "TUO D.L. 728 (D.S. N.° 003-97-TR) y Ley N.° 30057",
+            "articulo": "4",
+            "unidad": "reglas vinculantes ff.jj. 18, 20, 21, 22 y 23",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "D.S. N.° 003-97-TR",
+            "since": "1997-03-27",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "no_aplica",
+          "cita_fallo": "Establecer como PRECEDENTE VINCULANTE, conforme al artículo VII del Título Preliminar del Código Procesal Constitucional, las reglas contenidas en los fundamentos 18, 20, 21, 22 y 23 de la presente sentencia.",
+          "pagina": 11
+        }
+      ],
+      "posteriores": []
+    },
+    {
+      "id": "01124-2001-PA",
+      "cita": "STC 01124-2001-PA/TC",
+      "caso": "Sindicato de Telefónica (control difuso inter partes sobre art. 34 LPCL)",
+      "sentencia_sha256": "9194f63c60d9aa2ef7eaeb85b618dd9e4153dc912a10ecb14c66efd25e33b97d",
+      "fallo_sha256": "56952d892c600356bb6b082b7d670bbb0e3d462d9c2141d826856b6144d13efa",
+      "state": "extraido",
+      "votos": {
+        "conformes": 6,
+        "magistrados": 6,
+        "fuente": "firmas"
+      },
+      "publicacion": {
+        "el_peruano": "2002-09-11",
+        "efecto_desde": "2002-09-12",
+        "tax74": false,
+        "diferido": "ninguno"
+      },
+      "disposiciones": [
+        {
+          "n": 1,
+          "sentido": "fundada",
+          "efecto": "control_difuso_inter_partes",
+          "votos_conformes": 6,
+          "conexidad": false,
+          "objetivo": {
+            "norma_id": "DS-003-97-TR",
+            "norma_cita": "TUO D.L. 728 (D.S. N.° 003-97-TR)",
+            "articulo": "34",
+            "unidad": "segundo párrafo (solo inaplicación entre partes)",
+            "frase": null
+          },
+          "version_objetivo": {
+            "texto_segun": "D.S. N.° 003-97-TR",
+            "since": "1997-03-27",
+            "modificado_despues": []
+          },
+          "estado_objetivo": "vigente_en_spij",
+          "concordancia_spij": "no_aplica",
+          "cita_fallo": "declara FUNDADA la acción de amparo e inaplicable el artículo 34º, segundo párrafo, del Texto Único Ordenado del Decreto Legislativo N.° 728, Ley de Productividad y Competitividad Laboral, Decreto Supremo N.° 003-97-TR",
+          "pagina": 1
+        }
+      ],
+      "posteriores": []
+    }
+  ]
+}

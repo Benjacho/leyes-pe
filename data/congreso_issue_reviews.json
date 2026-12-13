@@ -1,4 +1,17 @@
 {
   "schema": 1,
-  "reviews": []
+  "reviews": [
+    {
+      "issue_id": "PL_MAPE_4",
+      "pl": "00040-2026-2031-S",
+      "verdict": "corregido_verificado",
+      "archivo_id": "417929",
+      "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+      "date": "2026-12-13",
+      "reviewer": "railly",
+      "verified_absent_quote": "La misma pena será aplicada al que realice actividad de exploración",
+      "fixed_quote": "Con la misma pena prevista en el primer párrafo es reprimido el titular de una concesión minera que, directa o indirectamente, perciba regalías, contraprestaciones económicas o cualquier otro beneficio patrimonial",
+      "note": "El Texto Sustitutorio aprobado por el Senado (32 votos, 12/12/2026, archivo 417929) y la Autógrafa (archivo 417936, SHA-256 add9572e7691adab...) eliminaron el párrafo 2 del Art. 307-A del Código Penal que omitía el requisito de ilicitud. En su lugar agregaron un párrafo 3 sobre regalías a sabiendas de minería ilegal (y un nuevo Art. 13.9 que da por cumplido el contrato de explotación por 1 a 3 años vía resolución del MINEM)."
+    }
+  ]
 }

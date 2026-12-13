@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-12",
+  "entries": [
+    {
+      "id": "00026-2021-PI",
+      "acumulados": [],
+      "cita": "STC 00026-2021-PI/TC",
+      "caso": "Potestad sancionadora de la Contraloría II",
+      "sigla_original": "PI",
+      "organo": "pleno",
+      "fecha_sentencia": "2024-04-23",
+      "seeds": [
+        "spij_note",
+        "sedetc"
+      ],
+      "corpus_norms": [
+        "LEY-27785"
+      ],
+      "tier": "A",
+      "fallo_sha256": "52e125cb0a063b2dc77b3fc775998a771e182b1d3edf92885a0f915fbfdec5ec",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://tc.gob.pe/jurisprudencia/2024/00026-2021-AI.pdf",
+          "sha256": "a0c1d612110b90e05775df993012e0e8bb7672028c848bd42859d16371cc36fb",
+          "bytes": 974206,
+          "text_method": "pdftotext",
+          "text_chars": 204319,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "00020-2015-PI",
+      "acumulados": [],
+      "cita": "STC 00020-2015-PI/TC",
+      "caso": "Potestad sancionadora de la Contraloría I",
+      "sigla_original": "PI",
+      "organo": "pleno",
+      "fecha_sentencia": "2018-04-25",
+      "seeds": [
+        "spij_note",
+        "sedetc"
+      ],
+      "corpus_norms": [
+        "LEY-27785"
+      ],
+      "tier": "A",
+      "fallo_sha256": "b19c63c09deabede65b03b8e6dfb54168e0858368b09486185882d53fa903c6f",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://tc.gob.pe/jurisprudencia/2019/00020-2015-AI.pdf",
+          "sha256": "b0fb4586ec56d7a2096ac3314c53ab80fed44551226b860178f2ff9b197fd29a",
+          "bytes": 30261759,
+          "text_method": "pdftotext",
+          "text_chars": 283409,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "00019-2021-PI",
+      "acumulados": [
+        "00021-2021-PI",
+        "00022-2021-PI"
+      ],
+      "cita": "STC 00019-2021-PI/TC, 00021-2021-PI/TC y 00022-2021-PI/TC (acumulados)",
+      "caso": "Desdoblamiento de legislaturas ordinarias",
+      "sigla_original": "PI",
+      "organo": "pleno",
+      "fecha_sentencia": "2021-11-04",
+      "seeds": [
+        "spij_note",
+        "sedetc"
+      ],
+      "corpus_norms": [],
+      "tier": "A",
+      "fallo_sha256": "cd55c8bd4876c103cac22c6a58d3d10e50cfe0021b59398fa74320fdb21c4673",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://tc.gob.pe/jurisprudencia/2021/00019-2021-AI.pdf",
+          "sha256": "7b9cb81c9a3f8b8427f7f4487e8b1213eb3e231cd949795d2ecf0d3d2612ce15",
+          "bytes": 1512611,
+          "text_method": "pdftotext",
+          "text_chars": 86773,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "00030-2021-PI",
+      "acumulados": [],
+      "cita": "STC 00030-2021-PI/TC",
+      "caso": "Nuevo Código Procesal Constitucional II",
+      "sigla_original": "PI",
+      "organo": "pleno",
+      "fecha_sentencia": "2023-01-31",
+      "seeds": [
+        "spij_note",
+        "sedetc"
+      ],
+      "corpus_norms": [
+        "LEY-31307"
+      ],
+      "tier": "A",
+      "fallo_sha256": "03158507bdd41a43edcd903e43e5432b86158b8396980d8246114f04b6ff1173",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://tc.gob.pe/jurisprudencia/2023/00030-2021-AI.pdf",
+          "sha256": "12e05dca253bce3914545195c288b9131d210d225f0ff4f42444a503f5b58720",
+          "bytes": 1103160,
+          "text_method": "pdftotext",
+          "text_chars": 226756,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "00025-2013-PI",
+      "acumulados": [
+        "00003-2014-PI",
+        "00008-2014-PI",
+        "00017-2014-PI"
+      ],
+      "cita": "STC 00025-2013-PI/TC, 00003-2014-PI/TC, 00008-2014-PI/TC y 00017-2014-PI/TC (acumulados)",
+      "caso": "Ley del Servicio Civil (SERVIR)",
+      "sigla_original": "PI",
+      "organo": "pleno",
+      "fecha_sentencia": "2016-04-26",
+      "seeds": [
+        "spij_note",
+        "sedetc"
+      ],
+      "corpus_norms": [
+        "LEY-30057"
+      ],
+      "tier": "A",
+      "fallo_sha256": "313575694c4bde62538b3bbb353436bafe680a2254b14915fd6cb3e23203ef0d",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://tc.gob.pe/jurisprudencia/2016/00025-2013-AI%2000003-2014-AI%2000008-2014-AI%2000017-2014-AI.pdf",
+          "sha256": "0a3613290932d4f1c9aab959440e5e811d0a11356a6faa245065857c4fb52ad8",
+          "bytes": 4917228,
+          "text_method": "pdftotext",
+          "text_chars": 357186,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "00023-2014-PI",
+      "acumulados": [],
+      "cita": "STC 00023-2014-PI/TC",
+      "caso": "Ley Universitaria II (SUNEDU)",
+      "sigla_original": "PI",
+      "organo": "pleno",
+      "fecha_sentencia": "2018-12-06",
+      "seeds": [
+        "sedetc"
+      ],
+      "corpus_norms": [
+        "LEY-30220"
+      ],
+      "tier": "A",
+      "fallo_sha256": "0017722938b357245bc3b41e5a5e232fed293f65531860bab0c17866c16f2c82",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://tc.gob.pe/jurisprudencia/2019/00023-2014-AI.pdf",
+          "sha256": "33e278afcb8bcda3564c6251cba6022c612af946ac4b8df8edbc54e523984a8b",
+          "bytes": 653762,
+          "text_method": "pdftotext",
+          "text_chars": 111130,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "00013-2010-PI",
+      "acumulados": [],
+      "cita": "STC 00013-2010-PI/TC",
+      "caso": "Sedes del Tribunal Constitucional (LOTC)",
+      "sigla_original": "PI",
+      "organo": "pleno",
+      "fecha_sentencia": "2010-12-07",
+      "seeds": [
+        "spij_note",
+        "sedetc"
+      ],
+      "corpus_norms": [
+        "LEY-28301"
+      ],
+      "tier": "A",
+      "fallo_sha256": "eb50accf10d1ba3f4fabb19252f6db3f276380ce429718f984205e920312d6b7",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://www.tc.gob.pe/jurisprudencia/2011/00013-2010-AI.html",
+          "sha256": "d119072533b1cb8f694e9e0b0ccfb83bf2e579f4dd6465b9712470f3acf00469",
+          "bytes": 235373,
+          "text_method": "html",
+          "text_chars": 78787,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "00020-2005-PI",
+      "acumulados": [
+        "00021-2005-PI"
+      ],
+      "cita": "STC 00020-2005-PI/TC y 00021-2005-PI/TC (acumulados)",
+      "caso": "Ordenanzas regionales de la hoja de coca (frontera de competencia)",
+      "sigla_original": "PI",
+      "organo": "pleno",
+      "fecha_sentencia": "2005-09-27",
+      "seeds": [
+        "sedetc"
+      ],
+      "corpus_norms": [
+        "CON-1993",
+        "LEY-27867"
+      ],
+      "tier": "A",
+      "fallo_sha256": "13db0913cbb02b94b4f9bbf8d41b706acbea17dca2571a76f36cc969a625af6f",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://tc.gob.pe/jurisprudencia/2005/00020-2005-AI%2000021-2005-AI.pdf",
+          "sha256": "0ee3f8dc12ad34511c99e4bdada152c3db247caf1e33e7cc00baf01077136941",
+          "bytes": 42435979,
+          "text_method": "pdftotext",
+          "text_chars": 201875,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "03525-2021-PA",
+      "acumulados": [],
+      "cita": "STC 03525-2021-PA/TC",
+      "caso": "Intereses moratorios tributarios SUNAT (Maxco S.A.)",
+      "sigla_original": "PA",
+      "organo": "pleno",
+      "fecha_sentencia": "2022-11-22",
+      "seeds": [
+        "precedent_list"
+      ],
+      "corpus_norms": [
+        "DS-133-2013-EF"
+      ],
+      "tier": "B",
+      "fallo_sha256": "4c6ccaf26cc9236ba169ced67af7614c4071af5a0833111dadcb127c30c0c0c6",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://tc.gob.pe/jurisprudencia/2023/03525-2021-AA.pdf",
+          "sha256": "70b0e5686a3c32b48071afe3091b056ec9ddfc8fb7f76414893056374034ae03",
+          "bytes": 845928,
+          "text_method": "pdftotext",
+          "text_chars": 78510,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "04293-2012-PA",
+      "acumulados": [],
+      "cita": "STC 04293-2012-PA/TC",
+      "caso": "Consorcio Requena (deja sin efecto control difuso administrativo)",
+      "sigla_original": "PA",
+      "organo": "pleno",
+      "fecha_sentencia": "2014-03-18",
+      "seeds": [
+        "precedent_list"
+      ],
+      "corpus_norms": [
+        "DS-006-2026-JUS",
+        "CON-1993"
+      ],
+      "tier": "B",
+      "fallo_sha256": "75f379d814eda8484f2491a9ae5ac534572d1d951a97dc13c568a17c3f167b85",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://www.tc.gob.pe/jurisprudencia/2014/04293-2012-AA.html",
+          "sha256": "8a37b91f82e3d14ab5b61f6bb9a99d3789f285f71d59db799618b1d829855cfe",
+          "bytes": 239495,
+          "text_method": "html",
+          "text_chars": 87038,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "05057-2013-PA",
+      "acumulados": [],
+      "cita": "STC 05057-2013-PA/TC",
+      "caso": "Caso Huatuco (concurso público en empleo público)",
+      "sigla_original": "PA",
+      "organo": "pleno",
+      "fecha_sentencia": "2015-04-16",
+      "seeds": [
+        "precedent_list"
+      ],
+      "corpus_norms": [
+        "DS-003-97-TR",
+        "LEY-30057"
+      ],
+      "tier": "B",
+      "fallo_sha256": "9be6d6a76805a577359bbcf013cf67f97edcb68429e5977c3986d9b0289dec66",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://tc.gob.pe/jurisprudencia/2015/05057-2013-AA.pdf",
+          "sha256": "9009852c8dfb525b7f17e0abc8587a53f6645d1c78a8b5b6d008237e9941cc4a",
+          "bytes": 868857,
+          "text_method": "pdftotext",
+          "text_chars": 160525,
+          "fetched": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "01124-2001-PA",
+      "acumulados": [],
+      "cita": "STC 01124-2001-PA/TC",
+      "caso": "Sindicato de Telefónica (control difuso inter partes sobre art. 34 LPCL)",
+      "sigla_original": "AA",
+      "organo": "pleno",
+      "fecha_sentencia": "2002-07-11",
+      "seeds": [
+        "sedetc"
+      ],
+      "corpus_norms": [
+        "DS-003-97-TR"
+      ],
+      "tier": "A",
+      "fallo_sha256": "56952d892c600356bb6b082b7d670bbb0e3d462d9c2141d826856b6144d13efa",
+      "docs": [
+        {
+          "kind": "sentencia",
+          "url": "https://www.tc.gob.pe/jurisprudencia/2002/01124-2001-AA.html",
+          "sha256": "9194f63c60d9aa2ef7eaeb85b618dd9e4153dc912a10ecb14c66efd25e33b97d",
+          "bytes": 30899,
+          "text_method": "html",
+          "text_chars": 25895,
+          "fetched": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}

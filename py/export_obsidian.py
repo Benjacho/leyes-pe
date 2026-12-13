@@ -57,7 +57,7 @@ SITE = "https://leyes-pe.crafter.ing"
 SPIJ_URL = "https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/{spij}"
 ZIP_DATE_TIME = (2026, 12, 10, 0, 0, 0)
 FILE_MODE = 0o644
-DEFAULT_TAG = "v0.3.0"
+DEFAULT_TAG = "v0.4.0"
 
 EXPECTED = {
     "norms": 85,
@@ -68,7 +68,8 @@ EXPECTED = {
     "collisions": 17,
     "bills": 16,
     "ramas": 15,
-    "files": 232,
+    "tc_notes": 13,
+    "files": 245,
     "max_files": 300,
     "max_note_bytes": 4 * 1024 * 1024,
     "max_zip_bytes": 20 * 1024 * 1024,
@@ -883,6 +884,24 @@ def render(ctx: dict, tag: str = DEFAULT_TAG) -> tuple[dict[str, bytes], dict]:
 
     put("00 Inicio.md", inicio_note(ctx, choques, [bills[pl] for pl in bill_ids], tag))
 
+    # Modular TC vault notes (`TC/<ID>.md` + `TC/Precedentes.md`), kept inside `max_files: 300`.
+    import sys as _sys
+    if str(ROOT / "py") not in _sys.path:
+        _sys.path.insert(0, str(ROOT / "py"))
+    from tc.obsidian import load_tc_for_vault, render_tc_notes
+
+    known_norm_headings: dict[str, set[str]] = {}
+    for lid in norms:
+        md_norm = files[f"Normas/{lid}.md"].decode("utf-8")
+        known_norm_headings[lid] = {
+            m.group(1)
+            for m in re.finditer(r"^## (Artículo [^\n]+)$", md_norm, re.M)
+        }
+    tc_ctx = load_tc_for_vault()
+    tc_files, _tc_callouts, tc_links = render_tc_notes(tc_ctx, known_norm_headings, tag)
+    for rel, payload in tc_files.items():
+        files[rel] = payload
+
     stats = {
         "norms": len(norms),
         "articles": sum(len(ctx["parsed"][lid]["articles"]) for lid in norms),
@@ -892,6 +911,8 @@ def render(ctx: dict, tag: str = DEFAULT_TAG) -> tuple[dict[str, bytes], dict]:
         "collisions": len(choques),
         "bills": len(bill_ids),
         "ramas": len(ctx["rama_short"]),
+        "tc_notes": len(tc_files),
+        "tc_links": tc_links,
         "files": len(files) + 5,
         "tag": tag,
     }
@@ -941,8 +962,9 @@ def validate(files: dict[str, bytes], stats: dict, ctx: dict, tag: str = DEFAULT
     choques = {rel: text for rel, text in md.items() if rel.startswith("Congreso/Choques/")}
     bills = {rel: text for rel, text in md.items() if rel.startswith("Congreso/Proyectos/")}
     ramas = {rel: text for rel, text in md.items() if rel.startswith("Ramas/")}
+    tc_notes = {rel: text for rel, text in md.items() if rel.startswith("TC/")}
 
-    for required in ("README.md", "00 Inicio.md", MANIFEST_NAME, ".obsidian/app.json"):
+    for required in ("README.md", "00 Inicio.md", "TC/Precedentes.md", MANIFEST_NAME, ".obsidian/app.json"):
         if required not in files:
             problems.append(f"missing required file {required}")
     if ".obsidian/workspace.json" in files:
@@ -954,6 +976,7 @@ def validate(files: dict[str, bytes], stats: dict, ctx: dict, tag: str = DEFAULT
         ("collision notes", len(choques), EXPECTED["collisions"]),
         ("bill notes", len(bills), EXPECTED["bills"]),
         ("rama MOCs", len(ramas), EXPECTED["ramas"]),
+        ("tc notes", len(tc_notes), EXPECTED["tc_notes"]),
         ("files", len(files), EXPECTED["files"]),
     ):
         if observed != expected:

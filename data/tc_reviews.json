@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-12",
+  "reviews": [
+    {
+      "ruling_id": "00026-2021-PI",
+      "sentencia_sha256": "a0c1d612110b90e05775df993012e0e8bb7672028c848bd42859d16371cc36fb",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "Resolutivo 3 exhorta al Congreso, pero las expulsiones parciales de los Resolutivos 1.1, 1.2 y 1.4 surten efecto desde el 02/08/2024 dejando subsistente el resto de los arts. 11 y 46. Resolutivo 5 dispone además que la sentencia no tiene efecto retroactivo sobre procedimientos concluidos o ya iniciados.",
+      "fallo_sha256": "52e125cb0a063b2dc77b3fc775998a771e182b1d3edf92885a0f915fbfdec5ec"
+    },
+    {
+      "ruling_id": "00020-2015-PI",
+      "sentencia_sha256": "b0fb4586ec56d7a2096ac3314c53ab80fed44551226b860178f2ff9b197fd29a",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "Expulsó el art. 46 en su versión de la Ley 29622 y por conexidad la frase del art. 47.1.a; el art. 46 vigente hoy en SPIJ proviene de la Ley 31288 (20/07/2021).",
+      "fallo_sha256": "b19c63c09deabede65b03b8e6dfb54168e0858368b09486185882d53fa903c6f"
+    },
+    {
+      "ruling_id": "00019-2021-PI",
+      "sentencia_sha256": "7b9cb81c9a3f8b8427f7f4487e8b1213eb3e231cd949795d2ecf0d3d2612ce15",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "6 votos unánimes del Pleno; aplica art. 77 de la Ley 31307 para declarar inconstitucionalidad por consecuencia de las Leyes 31280, 31304 y 31305.",
+      "fallo_sha256": "cd55c8bd4876c103cac22c6a58d3d10e50cfe0021b59398fa74320fdb21c4673"
+    },
+    {
+      "ruling_id": "00030-2021-PI",
+      "sentencia_sha256": "12e05dca253bce3914545195c288b9131d210d225f0ff4f42444a503f5b58720",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "Sentencia desestimatoria con 3 interpretaciones conformes sobre los arts. 5, 24 y 29 de la Ley 31307; no expulsa ninguna unidad.",
+      "fallo_sha256": "03158507bdd41a43edcd903e43e5432b86158b8396980d8246114f04b6ff1173"
+    },
+    {
+      "ruling_id": "00025-2013-PI",
+      "sentencia_sha256": "0a3613290932d4f1c9aab959440e5e811d0a11356a6faa245065857c4fb52ad8",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "6 magistrados firmantes; expulsa exclusiones en la 1ra DCF y fija vacatio sententiae en extremos de negociación colectiva. Los arts. 40 a 45 fueron luego derogados legislativamente y no reviven (art. 82 Ley 31307).",
+      "fallo_sha256": "313575694c4bde62538b3bbb353436bafe680a2254b14915fd6cb3e23203ef0d"
+    },
+    {
+      "ruling_id": "00023-2014-PI",
+      "sentencia_sha256": "33e278afcb8bcda3564c6251cba6022c612af946ac4b8df8edbc54e523984a8b",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "Demanda declarada infundada e improcedente por 5 votos en mayoría (sin expulsión de artículos de la Ley 30220).",
+      "fallo_sha256": "0017722938b357245bc3b41e5a5e232fed293f65531860bab0c17866c16f2c82"
+    },
+    {
+      "ruling_id": "00013-2010-PI",
+      "sentencia_sha256": "d119072533b1cb8f694e9e0b0ccfb83bf2e579f4dd6465b9712470f3acf00469",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "Infundada con interpretación conforme sobre el art. 1 de la Ley 28301 (LOTC); recogida en nota editorial del SPIJ.",
+      "fallo_sha256": "eb50accf10d1ba3f4fabb19252f6db3f276380ce429718f984205e920312d6b7"
+    },
+    {
+      "ruling_id": "00020-2005-PI",
+      "sentencia_sha256": "0ee3f8dc12ad34511c99e4bdada152c3db247caf1e33e7cc00baf01077136941",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "6 votos unánimes; fija la frontera de competencia entre ordenanzas regionales y normas nacionales citada en PeLaw.Hierarchy. Resolutivos 3-5 contienen exhortaciones sin diferir la expulsión del Resolutivo 2.",
+      "fallo_sha256": "13db0913cbb02b94b4f9bbf8d41b706acbea17dca2571a76f36cc969a625af6f"
+    },
+    {
+      "ruling_id": "03525-2021-PA",
+      "sentencia_sha256": "70b0e5686a3c32b48071afe3091b056ec9ddfc8fb7f76414893056374034ae03",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "Precedente vinculante post-Ley 31307 (art. VI TP) adoptado por el Pleno con 5 votos conformes exactos; f.j. 69 limita intereses moratorios tributarios vencido el plazo legal.",
+      "fallo_sha256": "4c6ccaf26cc9236ba169ced67af7614c4071af5a0833111dadcb127c30c0c0c6"
+    },
+    {
+      "ruling_id": "04293-2012-PA",
+      "sentencia_sha256": "8a37b91f82e3d14ab5b61f6bb9a99d3789f285f71d59db799618b1d829855cfe",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "5 votos conformes del Pleno; Resolutivo 4 deja sin efecto el precedente del f.j. 50 de la STC 03741-2004-AA/TC (control difuso por tribunales administrativos).",
+      "fallo_sha256": "75f379d814eda8484f2491a9ae5ac534572d1d951a97dc13c568a17c3f167b85"
+    },
+    {
+      "ruling_id": "05057-2013-PA",
+      "sentencia_sha256": "9009852c8dfb525b7f17e0abc8587a53f6645d1c78a8b5b6d008237e9941cc4a",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "Precedente vinculante ff.jj. 18, 20-23 (publicado 01/06/2015 web TC, 05/06/2015 El Peruano); precisado luego por la STC 06681-2013-PA/TC sin dejarlo sin efecto.",
+      "fallo_sha256": "9be6d6a76805a577359bbcf013cf67f97edcb68429e5977c3986d9b0289dec66"
+    },
+    {
+      "ruling_id": "01124-2001-PA",
+      "sentencia_sha256": "9194f63c60d9aa2ef7eaeb85b618dd9e4153dc912a10ecb14c66efd25e33b97d",
+      "reviewer": "railly",
+      "reviewer_role": "editor",
+      "reviewed": "2026-12-12",
+      "verdict": "confirmado",
+      "checks": {
+        "votos": true,
+        "publicacion": true,
+        "diferido": true,
+        "alcance": true,
+        "version_objetivo": true,
+        "posteriores": true
+      },
+      "posteriores_revisados": [],
+      "transcripcion_manual": false,
+      "nota": "Caso testigo negativo: sentencia de amparo (control difuso art. 138 Const.) que inaplica el art. 34 de la LPCL solo entre las partes y no expulsa la norma del ordenamiento.",
+      "fallo_sha256": "56952d892c600356bb6b082b7d670bbb0e3d462d9c2141d826856b6144d13efa"
+    }
+  ]
+}

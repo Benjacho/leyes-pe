@@ -413,14 +413,58 @@
     "PeLaw.HierarchyCases.ley32069_art89_3_mype_unresolved",
     "PeLaw.HierarchyCases.pl00721_tramos_unresolved"
   ],
+  "tc_theorems": [
+    "PeLaw.TC.TCEvidence.check_sound",
+    "PeLaw.TC.monthLen_le_31",
+    "PeLaw.TC.lt_nextDay",
+    "PeLaw.TC.expel_requires_quorum",
+    "PeLaw.TC.below_quorum_never_expels",
+    "PeLaw.TC.no_retroactivity",
+    "PeLaw.TC.no_revival_when_repealer_expelled",
+    "PeLaw.TC.repeal_is_permanent",
+    "PeLaw.TC.phrase_expulsion_keeps_unit_live",
+    "PeLaw.TC.liveAt_mono_rulings",
+    "PeLaw.TC.defeatsTC_conservative",
+    "PeLaw.TC.expelled_never_defeats",
+    "PeLaw.TC.defeatsTC_asymm",
+    "PeLaw.TC.non_expelling_inert",
+    "PeLaw.TC.ill_formed_never_expels",
+    "PeLaw.TC.reach_pub_lt",
+    "PeLaw.TC.precedent_acyclic",
+    "PeLaw.TC.overruled_not_binding",
+    "PeLaw.TC.later_reenactment_survives",
+    "PeLaw.TC.pi_never_targets_bill",
+    "PeLaw.TC.post_2021_precedent_requires_quorum"
+  ],
+  "tc_cases_theorems": [
+    "PeLaw.TCCases.tc_legal_basis",
+    "PeLaw.TCCases.stc00026_2021_wf_expels",
+    "PeLaw.TCCases.stc00026_2021_spij_prints_expelled",
+    "PeLaw.TCCases.stc00020_2015_wf_expels_art46",
+    "PeLaw.TCCases.stc00020_2015_fallo_quote",
+    "PeLaw.TCCases.stc00020_2015_later_reenactment_survives",
+    "PeLaw.TCCases.stc00019_2021_wf_conexidad",
+    "PeLaw.TCCases.stc00030_2021_interpretive_inert",
+    "PeLaw.TCCases.stc00025_2013_wf_and_no_revival",
+    "PeLaw.TCCases.stc00023_2014_upheld_inert",
+    "PeLaw.TCCases.stc00013_2010_interpretive_inert",
+    "PeLaw.TCCases.stc00020_2005_competence_basis",
+    "PeLaw.TCCases.precedent_graph_wf",
+    "PeLaw.TCCases.stc03741_2004_overruled_by_04293_2012",
+    "PeLaw.TCCases.stc05057_2013_remains_binding_after_specifies",
+    "PeLaw.TCCases.stc03525_2021_post2021_quorum_binding",
+    "PeLaw.TCCases.stc01124_2001_amparo_never_expels"
+  ],
   "theorem_counts": {
     "kernel_theorems": 5,
     "logic_theorems": 8,
     "hierarchy_theorems": 16,
     "hierarchy_cases_theorems": 14,
+    "tc_theorems": 21,
+    "tc_cases_theorems": 17,
     "ref_theorems": 114,
     "fault_theorems": 244,
-    "all_theorems_total": 401
+    "all_theorems_total": 439
   },
-  "all_theorems_total": 401
+  "all_theorems_total": 439
 }

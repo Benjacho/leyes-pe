@@ -48,7 +48,7 @@ WEB_DATA_PATH = ROOT / "web" / "data.json"
 BUILD_WEB_PATH = ROOT / "py" / "build_web.py"
 
 RELEASE_NAME = "leyes-pe"
-RELEASE_VERSION = "v0.3.0"
+RELEASE_VERSION = "v0.4.0"
 SITE = "https://leyes-pe.crafter.ing"
 LICENSE_CODE = "MIT"
 LICENSE_DATA = (

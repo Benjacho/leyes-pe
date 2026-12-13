@@ -1,5 +1,5 @@
 {
-  "scanned_at_utc": "2026-12-11T00:45:42.592484+00:00",
+  "scanned_at_utc": "2026-12-13T09:15:00+00:00",
   "spley_api": "https://api.congreso.gob.pe/spley-portal-service",
   "periodo": "2026-2031",
   "census_2026_2031": {
@@ -7,7 +7,7 @@
     "diputados": 1103,
     "senado": 45,
     "congreso": 7,
-    "en_agenda_o_debate": 33,
+    "en_agenda_o_debate": 32,
     "con_dictamen": 29,
     "publicados": 21,
     "top_estados": {
@@ -99,7 +99,7 @@
       "camara": "Senado",
       "camara_full": "Senado de la República",
       "fecha_presentacion": "2026-12-07",
-      "estado": "EN AGENDA DEL PLENO DEL SENADO",
+      "estado": "AUTÓGRAFA",
       "bancada": "",
       "proponente": "Cámara de Diputados",
       "autor_principal": "",
@@ -109,17 +109,20 @@
       "titulo": "PROPUESTA LEGISLATIVA REMITIDA POR LA CÁMARA DE DIPUTADOS - PROYECTO DE LEY DE LA PEQUEÑA MINERÍA Y MINERÍA ARTESANAL",
       "sumilla": "PROPONE ESTABLECER UN MARCO JURÍDICO ÚNICO QUE REGULE LAS ACTIVIDADES DE LA PEQUEÑA MINERÍA Y LA MINERÍA ARTESANAL, ASÍ COMO LOS MECANISMOS PARA SU AUTORIZACIÓN, PROMOCIÓN, SUPERVISIÓN, FISCALIZACIÓN Y TRAZABILIDAD, MEDIANTE LA SIMPLIFICACIÓN DE LOS PROCEDIMIENTOS ADMINISTRATIVOS, EL ESTABLECIMIENTO DE PLAZOS MÁXIMOS DE ATENCIÓN Y LA INTEGRACIÓN DE LOS SISTEMAS DE INFORMACIÓN EXISTENTES",
       "portal_url": "https://wb2server.congreso.gob.pe/spley-portal/#/senado/expediente/2026/40",
-      "pdf_url": "https://api.congreso.gob.pe/spley-portal-service/archivo/NDE3NTE4/pdf",
-      "pdf_name": "PL 00040-2026-2031-S.pdf",
-      "document_stage": "Texto aprobado en Diputados (dictamen Senado)",
-      "extraction_method": "vision_ocr_8p",
-      "pdf_bytes": 15031684,
-      "text_chars": 16053,
+      "pdf_url": "https://api.congreso.gob.pe/spley-portal-service/archivo/NDE3OTI5/pdf",
+      "pdf_name": "TS PL 40-2026-2031-S.pdf",
+      "document_stage": "Texto sustitutorio",
+      "extraction_method": "pdftotext",
+      "pdf_bytes": 12184630,
+      "text_chars": 70347,
       "formula_chars": 9400,
       "articles_scanned": 1,
       "issues_count": 0,
       "formula_issues_count": 0,
-      "issues": []
+      "issues": [],
+      "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+      "fetch_ok": true,
+      "pdf_ok": true
     },
     {
       "proyecto_ley": "00007-2026-2031-CR",

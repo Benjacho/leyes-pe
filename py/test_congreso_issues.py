@@ -591,12 +591,13 @@ class CommittedData(unittest.TestCase):
         self.assertEqual([i["id"] for i in new["issues"]][:17], FROZEN_ORDER)
         self.assertEqual((new["issues"][-1]["no"], new["issues"][-1]["id"]), (18, "PL_NEW_1"))
         self.assertEqual(rep["events"], [])
-        self.assertEqual(ci.check_invariants(self.ledger, new, {"reviews": []}, [], None, None), [])
+        self.assertEqual(ci.check_invariants(self.ledger, new, self.reviews, [], None, None), [])
 
     def test_update_ledger_is_idempotent_on_unchanged_evidence(self):
-        o = {PL: obs(archivo="417518", text="", method="pdftotext_empty", sha="abc")}
-        first, _ = ci.update_ledger(self.ledger, o, [], "2026-12-12", "2026-12-12T13:00:00Z")
-        second, rep = ci.update_ledger(first, o, [], "2026-12-13", "2026-12-12T13:00:00Z")
+        ref = ci._reference(self.ledger["issues"][0], PL)
+        o = {PL: obs(archivo=ref["archivo_id"], stage=ref["stage"], estado=ref["estado"], text="", method="pdftotext_empty", sha=ref.get("pdf_sha256") or "abc")}
+        first, _ = ci.update_ledger(self.ledger, o, self.reviews, "2026-12-12", "2026-12-12T13:00:00Z")
+        second, rep = ci.update_ledger(first, o, self.reviews, "2026-12-13", "2026-12-12T13:00:00Z")
         self.assertEqual([i["state"] for i in second["issues"]], [i["state"] for i in first["issues"]])
         self.assertEqual(rep["events"], [])
         self.assertEqual([i["baseline"] for i in second["issues"]], [i["baseline"] for i in first["issues"]])
@@ -642,6 +643,60 @@ class CiIntegration(unittest.TestCase):
     def test_cover_names(self):
         self.assertTrue(self.cc.is_cover_name("OFICIO 123-2026.pdf"))
         self.assertFalse(self.cc.is_cover_name("PL-410 (MAY).pdf"))
+
+    def test_pick_best_files_skips_sustento_for_real_texto_sustitutorio(self):
+        exp_data = {
+            "seguimientos": [
+                {
+                    "fecha": "2026-12-12",
+                    "detalle": "TEXTO SUSTITUTORIO - LEY MAPE",
+                    "archivos": [
+                        {"proyectoArchivoId": 417928, "nombreArchivo": "SUSTENTO TS PL 040-2026-2031-S.pdf"},
+                        {"proyectoArchivoId": 417929, "nombreArchivo": "TS PL 40-2026-2031-S.pdf"},
+                    ],
+                },
+                {
+                    "fecha": "2026-12-07",
+                    "detalle": "PRESENTADO",
+                    "archivos": [{"proyectoArchivoId": 417518, "nombreArchivo": "PL 00040-2026-2031-S.pdf"}],
+                },
+            ]
+        }
+        prim, stage, _ = self.cc.pick_best_files(exp_data)
+        self.assertEqual(prim["proyectoArchivoId"], 417929)
+        self.assertEqual(stage, "Texto sustitutorio")
+
+    def test_verified_absent_quote_allows_human_review_on_sibling_overlap(self):
+        orig = (
+            "La misma pena sera aplicada al que realice actividad de exploracion extraccion "
+            "explotacion beneficio u otra actividad minera que cause perjuicio ambiental"
+        )
+        sibling = (
+            "El que realice actividad de exploracion extraccion explotacion beneficio u otra "
+            "actividad minera sin contar con autorizacion que cause perjuicio ambiental. "
+            "Con la misma pena se reprime al titular que perciba regalias a sabiendas."
+        )
+        body = "FÓRMULA LEGAL\nArtículo 1.- Reforma\n" + sibling + (" texto de relleno legal." * 120)
+        iss = make_issue(fid="PL_MAPE_4", quotes={PL: [orig]})
+        rev = review(
+            issue_id="PL_MAPE_4",
+            archivo_id="417929",
+            pdf_sha256="sha-417929",
+            fixed_quote="Con la misma pena se reprime al titular que perciba regalias a sabiendas.",
+            verified_absent_quote="La misma pena sera aplicada al que realice actividad",
+        )
+        upd, rep = run(iss, {PL: obs(archivo="417929", stage="Texto sustitutorio", text=body, sha="sha-417929")}, reviews=[rev])
+        self.assertEqual(upd["state"], ci.CORREGIDO_VERIFICADO, rep)
+        bad = review(
+            issue_id="PL_MAPE_4",
+            archivo_id="417929",
+            pdf_sha256="sha-417929",
+            fixed_quote="Con la misma pena se reprime al titular que perciba regalias a sabiendas.",
+            verified_absent_quote="actividad de exploracion extraccion explotacion",
+        )
+        upd2, rep2 = run(iss, {PL: obs(archivo="417929", stage="Texto sustitutorio", text=body, sha="sha-417929")}, reviews=[bad])
+        self.assertNotEqual(upd2["state"], ci.CORREGIDO_VERIFICADO)
+        self.assertTrue(rep2["warnings"])
 
 
 QUOTE_2 = (

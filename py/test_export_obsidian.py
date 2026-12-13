@@ -82,12 +82,12 @@ def note_paths(prefix: str) -> list[str]:
 
 class TestZipShape(unittest.TestCase):
     def test_expected_file_count(self):
-        self.assertEqual(len(vault_files()), 232)
+        self.assertEqual(len(vault_files()), eo.EXPECTED["files"])
         self.assertLessEqual(len(vault_files()), eo.EXPECTED["max_files"])
 
     def test_required_top_level_files(self):
         files = vault_files()
-        for rel in ("README.md", "00 Inicio.md", "vault-manifest.json"):
+        for rel in ("README.md", "00 Inicio.md", "TC/Precedentes.md", "vault-manifest.json"):
             self.assertIn(rel, files)
         for rel in (".obsidian/app.json", ".obsidian/core-plugins.json", ".obsidian/graph.json"):
             self.assertIn(rel, files)
@@ -99,6 +99,7 @@ class TestZipShape(unittest.TestCase):
         self.assertEqual(len(note_paths("Ramas/")), 15)
         self.assertEqual(len(note_paths("Congreso/Choques/")), 17)
         self.assertEqual(len(note_paths("Congreso/Proyectos/")), 16)
+        self.assertEqual(len(note_paths("TC/")), eo.EXPECTED["tc_notes"])
 
     def test_zip_entries_are_sorted_and_normalized(self):
         with zipfile.ZipFile(_build_once()["zip"]) as zf:

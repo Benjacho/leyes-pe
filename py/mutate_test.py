@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LEAN_DIR = ROOT / "lean"
 OUT_PATH = ROOT / "data" / "mutation.json"
 HIERARCHY_CASES = LEAN_DIR / "PeLaw" / "HierarchyCases.lean"
+TC_CASES = LEAN_DIR / "PeLaw" / "TCCases.lean"
 
 # 1. Positive tests: every Evidence constructor must verify via `decide +kernel` on synthetic Peruvian fixtures
 POSITIVE_LEAN = r'''
@@ -122,7 +123,7 @@ theorem bad : (Evidence.unbalancedDelims "Artículo 1.- a) Válido (ok). I) Otro
     ),
 ]
 
-# 3. Hierarchy mutants of lean/PeLaw/HierarchyCases.lean: (case, target theorem, regex anchor, replacement)
+# 3. Hierarchy and TC mutants of real generated Lean files: (case, target theorem, regex anchor, replacement)
 HIERARCHY_MUTATIONS = [
     (
         "neg_ds016_promoted_to_rango_ley",
@@ -138,13 +139,64 @@ HIERARCHY_MUTATIONS = [
     ),
 ]
 
+TC_MUTATIONS = [
+    (
+        "neg_pi_votes_quorum_minus_one",
+        "stc00020_2015_wf_expels_art46",
+        r"(⟨ley27785_art46_v2010, )6(, \.expelled \.whole, false⟩)",
+        r"\g<1>4\g<2>",
+    ),
+    (
+        "neg_tc_fallo_quote_tamper",
+        "stc00020_2015_fallo_quote",
+        r'(def q_stc00020_2015_art46 : VerbatimQuote :=\n  ⟨[^\n]*"INCONSTITUCIONAL el artículo )46',
+        r"\g<1>47",
+    ),
+    (
+        "neg_effective_same_day",
+        "stc00020_2015_wf_expels_art46",
+        r"(def stc00020_2015 : PIRuling := \{\n(?:[^\n]*\n){3}  effectiveFrom := )20190427",
+        r"\g<1>20190426",
+    ),
+    (
+        "neg_overrule_reversed",
+        "precedent_graph_wf",
+        r"⟨\.overrules, 2, 0⟩",
+        r"⟨.overrules, 0, 2⟩",
+    ),
+    (
+        "neg_post2021_prec_four_votes",
+        "precedent_graph_wf",
+        r'(⟨⟨3525, 2021, \.pa⟩, "f\.j\. 69", 20230207, \.bindingPrecedent, some )5',
+        r"\g<1>4",
+    ),
+    (
+        "neg_amparo_promoted_to_pi",
+        "stc01124_2001_amparo_never_expels",
+        r"(def stc01124_2001_attempted_pi : PIRuling := \{\n  exp := ⟨1124, 2001, )\.pa⟩",
+        r"\g<1>.pi⟩",
+    ),
+    (
+        "neg_spij_mismatched_phrase",
+        "stc00026_2021_spij_prints_expelled",
+        r"(TCEvidence\.spijPrintsExpelled q_stc00026_fallo_art46 )q_spij_ley27785_art46_expelled",
+        r"\1q_spij_ley27785_art11_expelled",
+    ),
+    (
+        "neg_overrule_downgraded_to_specifies",
+        "stc03741_2004_overruled_by_04293_2012",
+        r"⟨\.overrules, 2, 0⟩",
+        r"⟨.specifies, 2, 0⟩",
+    ),
+]
 
-def theorem_span(src: str, name: str) -> tuple[int, int]:
+
+def theorem_span(src: str, name: str, path: Path = HIERARCHY_CASES) -> tuple[int, int]:
     """1-based inclusive line range of `theorem name` up to the next blank line."""
     lines = src.split("\n")
     starts = [i for i, line in enumerate(lines, start=1) if re.match(rf"theorem {re.escape(name)}(?=[\s:]|$)", line)]
     if len(starts) != 1:
-        raise SystemExit(f"{HIERARCHY_CASES.relative_to(ROOT)}: theorem {name} found {len(starts)} times")
+        raise SystemExit(f"{path.relative_to(ROOT)}: theorem {name} found {len(starts)} times")
     end = starts[0]
     while end < len(lines) and lines[end].strip():
         end += 1
@@ -155,18 +207,18 @@ def error_lines(out: str) -> list[int]:
     return [int(n) for n in re.findall(r"^[^\n]*?:(\d+):\d+: error", out, re.M)]
 
 
-def run_hierarchy_mutations() -> tuple[dict, list[dict]]:
-    src = HIERARCHY_CASES.read_text(encoding="utf-8")
+def run_file_mutations(path: Path, ns: str, control_name: str, mutations: list[tuple[str, str, str, str]]) -> tuple[dict, list[dict]]:
+    src = path.read_text(encoding="utf-8")
     ctrl_rc, ctrl_out = run_lean(src)
-    control = {"case": "control_hierarchy_cases_unmutated", "compiled": ctrl_rc == 0, "exit_code": ctrl_rc}
+    control = {"case": control_name, "compiled": ctrl_rc == 0, "exit_code": ctrl_rc}
     if ctrl_rc != 0:
         control["error"] = ctrl_out[:400]
     results = []
-    for name, target, anchor, repl in HIERARCHY_MUTATIONS:
+    for name, target, anchor, repl in mutations:
         mutant, hits = re.subn(anchor, repl, src)
-        span = theorem_span(src, target)
+        span = theorem_span(src, target, path)
         if hits != 1:
-            results.append({"case": name, "rejected_by_kernel": False, "exit_code": None, "target_theorem": target,
+            results.append({"case": name, "rejected_by_kernel": False, "exit_code": None, "target_theorem": f"{ns}.{target}",
                             "error": f"mutation anchor matched {hits} times (need 1)"})
             continue
         rc, out = run_lean(mutant)
@@ -176,7 +228,7 @@ def run_hierarchy_mutations() -> tuple[dict, list[dict]]:
             "case": name,
             "rejected_by_kernel": ctrl_rc == 0 and rc != 0 and bool(at_target),
             "exit_code": rc,
-            "target_theorem": f"PeLaw.HierarchyCases.{target}",
+            "target_theorem": f"{ns}.{target}",
             "target_lines": list(span),
             "error_lines": errs,
         })
@@ -208,8 +260,13 @@ def main() -> int:
         rejected = rc != 0
         neg_results.append({"case": name, "rejected_by_kernel": rejected, "exit_code": rc})
 
-    control, hierarchy_results = run_hierarchy_mutations()
-    neg_results += hierarchy_results
+    control, hierarchy_results = run_file_mutations(
+        HIERARCHY_CASES, "PeLaw.HierarchyCases", "control_hierarchy_cases_unmutated", HIERARCHY_MUTATIONS
+    )
+    tc_control, tc_results = run_file_mutations(
+        TC_CASES, "PeLaw.TCCases", "control_tc_cases_unmutated", TC_MUTATIONS
+    )
+    neg_results += hierarchy_results + tc_results
 
     all_neg_rejected = all(r["rejected_by_kernel"] for r in neg_results)
     report = {
@@ -217,10 +274,11 @@ def main() -> int:
         "positive_suite_passed": pos_pass,
         "positive_error": "" if pos_pass else pos_out[:400],
         "hierarchy_control": control,
+        "tc_control": tc_control,
         "negative_suite_cases": len(neg_results),
         "negative_suite_all_rejected": all_neg_rejected,
         "negative_cases": neg_results,
-        "passed": pos_pass and control["compiled"] and all_neg_rejected,
+        "passed": pos_pass and control["compiled"] and tc_control["compiled"] and all_neg_rejected,
     }
     OUT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))

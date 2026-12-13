@@ -1,13 +1,15 @@
 {
-  "theorems_audited": 401,
-  "theorems_verified": 401,
+  "theorems_audited": 439,
+  "theorems_verified": 439,
   "theorems_by_module": {
     "PeLaw.Faults": 244,
     "PeLaw.Hierarchy": 16,
     "PeLaw.HierarchyCases": 14,
     "PeLaw.Kernel": 5,
     "PeLaw.Logic": 8,
-    "PeLaw.Refs": 114
+    "PeLaw.Refs": 114,
+    "PeLaw.TC": 21,
+    "PeLaw.TCCases": 17
   },
   "logic_theorems": [
     "PeLaw.Logic.ley32069_art89_2_unsat_range",
@@ -64,8 +66,8 @@
   "native_decide_used": false,
   "sorry_used": false,
   "environment_scan": {
-    "theorem_constants": 778,
-    "user_theorems": 401,
+    "theorem_constants": 984,
+    "user_theorems": 439,
     "unlocated_user_theorems": [],
     "module_mismatches": [],
     "forbidden_hits": [],
@@ -77,7 +79,7 @@
     "native_decide_used": false,
     "sorry_used": false,
     "declarations": {
-      "defn": 616
+      "defn": 1020
     },
     "declaration_forbidden_hits": [],
     "declaration_axioms_used": [

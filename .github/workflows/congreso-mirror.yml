@@ -24,18 +24,29 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      CONGRESO_MIRROR_TOKEN: ${{ secrets.CONGRESO_MIRROR_TOKEN }}
     steps:
-      - name: Check mirror credentials
+      - name: Check GitHub App credentials
         id: auth
+        env:
+          APP_ID: ${{ secrets.CONGRESO_APP_ID }}
+          APP_KEY: ${{ secrets.CONGRESO_APP_PRIVATE_KEY }}
         run: |
-          if [ -z "$CONGRESO_MIRROR_TOKEN" ]; then
-            echo "::notice title=mirror token not configured::Set CONGRESO_MIRROR_TOKEN (GitHub App or scoped token for crafter-research/congreso-pe) to enable automated mirror pushes."
+          if [ -z "$APP_ID" ] || [ -z "$APP_KEY" ]; then
+            echo "::notice title=mirror app not configured::Set CONGRESO_APP_ID and CONGRESO_APP_PRIVATE_KEY to enable automated mirror pushes."
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Mint 1-hour installation token for congreso-pe-bot
+        if: steps.auth.outputs.ready == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.CONGRESO_APP_ID }}
+          private-key: ${{ secrets.CONGRESO_APP_PRIVATE_KEY }}
+          owner: crafter-research
+          repositories: congreso-pe
 
       - name: Checkout leyes-pe main
         if: steps.auth.outputs.ready == 'true'
@@ -67,9 +78,11 @@ jobs:
 
       - name: Clone congreso-pe mirror
         if: steps.auth.outputs.ready == 'true'
+        env:
+          MIRROR_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
-          git clone "https://x-access-token:${CONGRESO_MIRROR_TOKEN}@github.com/crafter-research/congreso-pe.git" /tmp/congreso-pe
+          git clone "https://x-access-token:${MIRROR_TOKEN}@github.com/crafter-research/congreso-pe.git" /tmp/congreso-pe
 
       - name: Incremental git backfill and push
         if: steps.auth.outputs.ready == 'true'
@@ -81,5 +94,7 @@ jobs:
 
       - name: Sync hybrid Parent + Native Sub-issues
         if: steps.auth.outputs.ready == 'true'
+        env:
+          CONGRESO_MIRROR_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           python3 py/sync_congreso_repo.py sync-issues --repo crafter-research/congreso-pe --lock-issues

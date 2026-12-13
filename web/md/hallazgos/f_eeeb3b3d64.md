@@ -31,8 +31,8 @@ El art. 28 del Decreto Legislativo N.° 1440 (Sistema Nacional de Presupuesto P�
 > …o Nacional de Identificación y Estado Civil, Consejo Nacional de la Magistratura, Defensoría del Pueblo, Contraloría General…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F02.fault_F_eeeb3b3d64_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F02.lean#L50)
-- [PeLaw.Faults.F02.fault_F_eeeb3b3d64_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F02.lean#L51)
+- [PeLaw.Faults.F02.fault_F_eeeb3b3d64_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L50)
+- [PeLaw.Faults.F02.fault_F_eeeb3b3d64_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L51)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1216408

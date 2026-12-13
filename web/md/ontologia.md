@@ -2,7 +2,7 @@
 type: "ontologia"
 id: "ontologia"
 title: "Ontología normativa de leyes-pe"
-release: "v0.4.0"
+release: "v0.5.0"
 snapshot: "2026-12-10"
 theorems_verified: 439
 license: "MIT"
@@ -43,10 +43,10 @@ Especificación legible por agentes y humanos del modelo formal de legislación 
 | Relación | Dominio -> Rango | Regla probada | Teorema Lean 4 |
 | --- | --- | --- | --- |
 | `remiteA` | `Art -> Art` | Solo citas verificadas vivas se enlazan (`2,817` enlaces) | `PeLaw.Kernel.refs_all_sound` |
-| `desplaza(c)` | `Prov -> Prov` | Relación asimétrica e irreflexiva por rango, especialidad o fecha | [`defeats_asymm`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Hierarchy.lean#L275), [`defeats_irrefl`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Hierarchy.lean#L266) |
-| `deroga` | `UnitV -> UnitV` | La derogación legislativa es permanente; expulsar al derogador no revive lo derogado | [`no_revival_when_repealer_expelled`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/TC.lean#L424) |
-| `expulsa(whole/phrase)` | `PIRuling -> UnitV` | Exige `>= 5` votos conformes de `7`; expulsar frase conserva vivo el resto del artículo | [`expel_requires_quorum`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/TC.lean#L373), [`phrase_expulsion_keeps_unit_live`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/TC.lean#L440) |
-| `overrules` / `specifies` | `PrecRule -> PrecRule` | Grafo estrictamente acíclico por fecha; un precedente derogado deja de ser vinculante | [`precedent_acyclic`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/TC.lean#L533), [`overruled_not_binding`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/TC.lean#L541) |
+| `desplaza(c)` | `Prov -> Prov` | Relación asimétrica e irreflexiva por rango, especialidad o fecha | [`defeats_asymm`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Hierarchy.lean#L275), [`defeats_irrefl`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Hierarchy.lean#L266) |
+| `deroga` | `UnitV -> UnitV` | La derogación legislativa es permanente; expulsar al derogador no revive lo derogado | [`no_revival_when_repealer_expelled`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/TC.lean#L424) |
+| `expulsa(whole/phrase)` | `PIRuling -> UnitV` | Exige `>= 5` votos conformes de `7`; expulsar frase conserva vivo el resto del artículo | [`expel_requires_quorum`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/TC.lean#L373), [`phrase_expulsion_keeps_unit_live`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/TC.lean#L440) |
+| `overrules` / `specifies` | `PrecRule -> PrecRule` | Grafo estrictamente acíclico por fecha; un precedente derogado deja de ser vinculante | [`precedent_acyclic`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/TC.lean#L533), [`overruled_not_binding`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/TC.lean#L541) |
 
 ## 3. Jerarquía normativa y frontera de competencia
 
@@ -57,16 +57,16 @@ Basada en [Const. art. 51](/md/normas/con-1993.md#articulo-51), [art. 118 inc. 8
 3. **Nivel 2 (`decretoSupremo`):** decretos supremos y TUO aprobados por el Poder Ejecutivo.
 4. **Nivel 1 (`resolucionMinisterial`):** resoluciones ministeriales sectoriales.
 
-**Frontera territorial (competencia, no jerarquía):** conforme a la STC 00020-2005-PI/TC y 00021-2005-PI/TC (acumulados), entre el ámbito nacional y el regional solo la Constitución desplaza ([`no_cross_scope_below_constitutional`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Hierarchy.lean#L214), [`regional_ordinance_vs_national_ds`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Hierarchy.lean#L234)). Un proyecto de ley (`tier = none`) nunca desplaza ni es desplazado ([`bill_never_defeats`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Hierarchy.lean#L255)).
+**Frontera territorial (competencia, no jerarquía):** conforme a la STC 00020-2005-PI/TC y 00021-2005-PI/TC (acumulados), entre el ámbito nacional y el regional solo la Constitución desplaza ([`no_cross_scope_below_constitutional`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Hierarchy.lean#L214), [`regional_ordinance_vs_national_ds`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Hierarchy.lean#L234)). Un proyecto de ley (`tier = none`) nunca desplaza ni es desplazado ([`bill_never_defeats`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Hierarchy.lean#L255)).
 
 ## 4. Vigencia en el tiempo y Tribunal Constitucional
 
 - **Derogación ([Const. art. 103](/md/normas/con-1993.md#articulo-103)):** acto legislativo; nunca se mezcla con la expulsión judicial.
-- **Quórum de inconstitucionalidad ([LOTC art. 5](/md/normas/ley-28301.md#articulo-5)):** se exigen 5 votos conformes de 7 por extremo; con 4 votos la demanda se declara infundada y no expulsa ([`below_quorum_never_expels`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/TC.lean#L388)).
+- **Quórum de inconstitucionalidad ([LOTC art. 5](/md/normas/ley-28301.md#articulo-5)):** se exigen 5 votos conformes de 7 por extremo; con 4 votos la demanda se declara infundada y no expulsa ([`below_quorum_never_expels`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/TC.lean#L388)).
 - **Entrada en vigor ([Const. art. 204](/md/normas/con-1993.md#articulo-204)):** corre al día siguiente de la publicación en El Peruano (`nextDay`), sin retroactividad salvo modulación tributaria expresa del art. 74 ([Ley 31307 art. 80](/md/normas/ley-31307.md#articulo-80)).
-- **Expulsión parcial y reedición:** expulsar una frase deja vigente el resto del artículo ([`phrase_expulsion_keeps_unit_live`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/TC.lean#L440)); una versión posterior (`UnitV.since > pub`) sobrevive a una sentencia anterior ([`later_reenactment_survives`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/TC.lean#L562)).
+- **Expulsión parcial y reedición:** expulsar una frase deja vigente el resto del artículo ([`phrase_expulsion_keeps_unit_live`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/TC.lean#L440)); una versión posterior (`UnitV.since > pub`) sobrevive a una sentencia anterior ([`later_reenactment_survives`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/TC.lean#L562)).
 - **Conexidad ([Ley 31307 art. 77](/md/normas/ley-31307.md#articulo-77)):** solo válida cuando existe una expulsión principal en el mismo fallo.
-- **No reviviscencia ([Ley 31307 art. 82](/md/normas/ley-31307.md#articulo-82) y [CC art. I TP](/md/normas/dl-295.md#articulo-tp-i)):** expulsar una norma derogatoria no devuelve vigencia a la norma derogada antes ([`no_revival_when_repealer_expelled`](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/TC.lean#L424)).
+- **No reviviscencia ([Ley 31307 art. 82](/md/normas/ley-31307.md#articulo-82) y [CC art. I TP](/md/normas/dl-295.md#articulo-tp-i)):** expulsar una norma derogatoria no devuelve vigencia a la norma derogada antes ([`no_revival_when_repealer_expelled`](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/TC.lean#L424)).
 - **Precedentes vinculantes ([Ley 31307 art. VI TP](/md/normas/ley-31307.md#articulo-tp-vi)):** desde el 24/07/2021 exigen 5 votos conformes para crearse, modificarse o dejarse sin efecto (`57` catalogados del Informe 023-2025-MGS).
 
 ## 5. Ciclo parlamentario bicameral 2026-2031 (L0 SPLey)

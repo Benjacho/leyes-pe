@@ -2,7 +2,7 @@
 type: "lexicon"
 id: "lexicon"
 title: "Lexicón jurídico y parlamentario peruano"
-release: "v0.4.0"
+release: "v0.5.0"
 snapshot: "2026-12-10"
 terms_count: 24
 license: "MIT"

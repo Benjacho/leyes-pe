@@ -419,7 +419,7 @@ class Isolation(unittest.TestCase):
             p = subprocess.run([sys.executable, "-B", "-I", "-c",
                                 "import sys; sys.path.insert(0, sys.argv[1]); import leyes_pe; print(leyes_pe.__version__)", str(pkg.parent)],
                                capture_output=True, cwd=tmp, env=clean_env(), timeout=60)
-            self.assertEqual(p.stdout.decode().strip(), "0.4.0")
+            self.assertEqual(p.stdout.decode().strip(), "0.5.0")
 
     def test_data_dir_override_is_strict(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -542,7 +542,7 @@ class SchemaCommand(unittest.TestCase):
         code, env, err = run_json("schema")
         self.assertEqual(code, 0)
         self.assertEqual(err, "")
-        self.assertEqual((env["schema_version"], env["cli_version"], env["read_only"]), ("1.0", "0.4.0", True))
+        self.assertEqual((env["schema_version"], env["cli_version"], env["read_only"]), ("1.0", "0.5.0", True))
         for cmd in ("lint", "ref", "congreso", "tc", "schema"):
             self.assertIn(cmd, env["commands"])
         self.assertEqual(set(env["exit_codes"]), {"0", "1", "2", "3"})
@@ -705,7 +705,7 @@ class StaticContract(unittest.TestCase):
             "web/congreso.json": "leyes_pe/data/congreso.json",
             "web/tc.json": "leyes_pe/data/tc.json",
         })
-        self.assertIn('__version__ = "0.4.0"', LINT.read_text(encoding="utf-8"))
+        self.assertIn('__version__ = "0.5.0"', LINT.read_text(encoding="utf-8"))
 
     def test_skill_frontmatter(self):
         text = (ROOT / "skills" / "leyes-pe" / "SKILL.md").read_text(encoding="utf-8")

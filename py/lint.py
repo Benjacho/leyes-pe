@@ -33,7 +33,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from functools import lru_cache
 from pathlib import Path
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 SCHEMA_VERSION = "1.0"
 PROG = "leyes-pe"
 

@@ -30,8 +30,8 @@ El art. 29 del TUO de la Ley de Transparencia (D.S. N.° 021-2019-JUS) conserva 
 > …tículo 29.- Información que debe publicar el Organismo Supervisor de las Contrataciones del Estado (OSCE)
 
 ## Evidencia Lean
-- [PeLaw.Faults.F00.fault_F_6dd7a0cb61_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F00.lean#L55)
-- [PeLaw.Faults.F00.fault_F_6dd7a0cb61_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F00.lean#L56)
+- [PeLaw.Faults.F00.fault_F_6dd7a0cb61_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L55)
+- [PeLaw.Faults.F00.fault_F_6dd7a0cb61_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L56)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1250134

@@ -496,12 +496,22 @@ def project_vault_to_web(
         notes_index.append(entry)
 
     if write_files:
+        # Preserve deterministic Congress diffs under web/md/congreso/diffs/
+        saved_diffs: dict[str, bytes] = {}
+        diffs_sub = out_md_dir / "congreso" / "diffs"
+        if diffs_sub.exists():
+            for fp in sorted(diffs_sub.glob("*.md")):
+                saved_diffs[fp.name] = fp.read_bytes()
         if out_md_dir.exists():
             shutil.rmtree(out_md_dir)
         for rel_web, text in sorted(web_md_map.items()):
             dest = out_md_dir / rel_web
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(text, encoding="utf-8")
+        if saved_diffs:
+            diffs_sub.mkdir(parents=True, exist_ok=True)
+            for fname, data in saved_diffs.items():
+                (diffs_sub / fname).write_bytes(data)
 
     index_obj = {
         "v": 1,

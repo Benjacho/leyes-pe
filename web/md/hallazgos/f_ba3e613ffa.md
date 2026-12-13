@@ -28,8 +28,8 @@ tags: ["hallazgo", "rama/tributario", "familia/numeracion"]
 El texto consolidado del TUO Ley de Tributación Municipal (D.S. N.° 156-2004-EF) pasa del art. 79 al art. 81 sin que figure el art. 80.
 
 ## Evidencia Lean
-- [PeLaw.Faults.F00.fault_F_ba3e613ffa_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F00.lean#L50)
-- [PeLaw.Faults.F00.fault_F_ba3e613ffa_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F00.lean#L51)
+- [PeLaw.Faults.F00.fault_F_ba3e613ffa_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L50)
+- [PeLaw.Faults.F00.fault_F_ba3e613ffa_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L51)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H878702

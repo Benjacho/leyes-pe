@@ -30,8 +30,8 @@ El art. 167 del Nuevo Código Procesal Penal (D.L. N.° 957) conserva la denomin
 > …e la Nación, Fiscales Supremos, miembros del Consejo Nacional de la Magistratura, Jurado Nacional de Elecciones y del Consejo…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F04.fault_F_ad40c3b2c5_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F04.lean#L50)
-- [PeLaw.Faults.F04.fault_F_ad40c3b2c5_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F04.lean#L51)
+- [PeLaw.Faults.F04.fault_F_ad40c3b2c5_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L50)
+- [PeLaw.Faults.F04.fault_F_ad40c3b2c5_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L51)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682695

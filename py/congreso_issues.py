@@ -617,6 +617,8 @@ def evaluate_issue(
     reviews: list[dict] | dict | None,
     today: str,
     now: str | None = None,
+    *,
+    advance_confirm: bool = True,
 ) -> tuple[dict, dict]:
     """Pure transition: return (updated_issue, {"events", "warnings"}) without mutating inputs."""
     new = copy.deepcopy(issue)
@@ -878,7 +880,11 @@ def evaluate_issue(
             and str(pend.get("archivo_id")) == str(cand["archivo_id"])
             and pend.get("pdf_sha256") == cand["pdf_sha256"]
         )
-        runs = int(pend.get("runs") or 0) + 1 if same else 1
+        if same:
+            prev_runs = int(pend.get("runs") or 0)
+            runs = (prev_runs + 1) if advance_confirm else max(prev_runs, 1)
+        else:
+            runs = 1
         if runs >= CONFIRM_RUNS:
             previous = _reference(new, cand["pl"]).get("archivo_id")
             observe(cand)
@@ -963,6 +969,8 @@ def update_ledger(
     today: str,
     now: str | None = None,
     findings: list[dict] | None = None,
+    *,
+    advance_confirm: bool = True,
 ) -> tuple[dict, dict]:
     """Evaluate every issue; append (never renumber) issues for new findings."""
     new = copy.deepcopy(ledger)
@@ -1000,7 +1008,7 @@ def update_ledger(
             report["appended"].append({"no": no, "id": fid})
     out = []
     for issue in issues:
-        updated, rep = evaluate_issue(issue, obs_by_pl, reviews, today, now)
+        updated, rep = evaluate_issue(issue, obs_by_pl, reviews, today, now, advance_confirm=advance_confirm)
         out.append(updated)
         report["events"].extend(rep["events"])
         report["warnings"].extend(rep["warnings"])

@@ -31,8 +31,8 @@ El art. 260 de la Ley de Títulos Valores (Ley N.° 27287) conserva la denominac
 > …egistro Público del Mercado de Valores de la CONASEV, se observará en cuanto a las condiciones pa…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F05.fault_F_1af6b3a1ee_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F05.lean#L65)
-- [PeLaw.Faults.F05.fault_F_1af6b3a1ee_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F05.lean#L66)
+- [PeLaw.Faults.F05.fault_F_1af6b3a1ee_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L65)
+- [PeLaw.Faults.F05.fault_F_1af6b3a1ee_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L66)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H792056

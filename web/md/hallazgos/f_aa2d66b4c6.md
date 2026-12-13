@@ -31,8 +31,8 @@ El art. 26 del Código de los Niños y Adolescentes (Ley N.° 27337) conserva la
 > …omoción de la Mujer y del Desarrollo Humano (PROMUDEH) promoverá, en los medios de comunicación ma…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F00.fault_F_aa2d66b4c6_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F00.lean#L75)
-- [PeLaw.Faults.F00.fault_F_aa2d66b4c6_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F00.lean#L76)
+- [PeLaw.Faults.F00.fault_F_aa2d66b4c6_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L75)
+- [PeLaw.Faults.F00.fault_F_aa2d66b4c6_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L76)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682689

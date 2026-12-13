@@ -35,8 +35,8 @@ El art. 11 del TUO de la Ley de Transparencia (D.S. N.° 021-2019-JUS) sigue cit
 - La remisión queda como texto y no se enlaza: no se pudo probar en Lean 4 contra el corpus (artículo inexistente o derogado en el SPIJ).
 
 ## Evidencia Lean
-- [PeLaw.Faults.F04.fault_F_ba8b2f07e8_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F04.lean#L110)
-- [PeLaw.Faults.F04.fault_F_ba8b2f07e8_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F04.lean#L111)
+- [PeLaw.Faults.F04.fault_F_ba8b2f07e8_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L110)
+- [PeLaw.Faults.F04.fault_F_ba8b2f07e8_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L111)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1250134

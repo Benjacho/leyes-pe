@@ -30,8 +30,8 @@ El art. 8 de la Ley Orgánica de la ONPE (Ley N.° 26487) conserva la denominaci
 > …de Procesos Electorales. Es nombrado por el Consejo Nacional de la Magistratura por un período renovable de cuatro (4) años…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F03.fault_F_99fd4edb9b_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F03.lean#L57)
-- [PeLaw.Faults.F03.fault_F_99fd4edb9b_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F03.lean#L58)
+- [PeLaw.Faults.F03.fault_F_99fd4edb9b_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L57)
+- [PeLaw.Faults.F03.fault_F_99fd4edb9b_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L58)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H767438

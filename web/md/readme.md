@@ -1,11 +1,11 @@
 ---
 type: "readme"
 snapshot: "2026-12-10"
-version: "v0.4.0"
+version: "v0.5.0"
 tags: ["inicio"]
 ---
 
-# leyes-pe: bóveda Obsidian v0.4.0
+# leyes-pe: bóveda Obsidian v0.5.0
 
 Texto consolidado del Estado peruano, tomado del SPIJ (MINJUSDH) y congelado en el snapshot 2026-12-10. Cada norma es una nota; cada artículo es un encabezado.
 
@@ -49,4 +49,4 @@ El corpus produce 43 señales que no se publican como hallazgo: el documento SPI
 ## Enlaces
 - Sitio: https://leyes-pe.crafter.ing
 - Repositorio: https://github.com/crafter-research/leyes-pe
-- Release: https://github.com/crafter-research/leyes-pe/releases/tag/v0.4.0
+- Release: https://github.com/crafter-research/leyes-pe/releases/tag/v0.5.0

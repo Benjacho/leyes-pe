@@ -31,8 +31,8 @@ El art. 28 de la Ley General del Ambiente (Ley N.° 28611) conserva la denominac
 > …nado por causas naturales o tecnológicas, el CONAM, en coordinación con el Instituto Nacional d…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F03.fault_F_66b8dc3fe3_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F03.lean#L87)
-- [PeLaw.Faults.F03.fault_F_66b8dc3fe3_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F03.lean#L88)
+- [PeLaw.Faults.F03.fault_F_66b8dc3fe3_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L87)
+- [PeLaw.Faults.F03.fault_F_66b8dc3fe3_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L88)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H901891

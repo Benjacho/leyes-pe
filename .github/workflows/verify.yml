@@ -135,8 +135,11 @@ jobs:
       - name: Markdown vault web and lexicon tests
         run: python3 py/test_vault_web.py
 
-      - name: Congreso issue invariants
-        run: python3 py/congreso_issues.py check --against HEAD
+      - name: Congreso issue invariants and deterministic diffs
+        run: |
+          python3 py/congreso_issues.py check --against HEAD
+          python3 py/congreso_diff.py check
+          python3 py/test_congreso_diff.py
 
       - name: Obsidian vault tests
         run: |

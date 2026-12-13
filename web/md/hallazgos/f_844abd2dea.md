@@ -31,8 +31,8 @@ El art. 154 del Código de los Niños y Adolescentes (Ley N.° 27337) conserva l
 > La Policía Nacional coordina con PROMUDEH y con las instituciones de bienestar familia…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F05.fault_F_844abd2dea_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F05.lean#L70)
-- [PeLaw.Faults.F05.fault_F_844abd2dea_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F05.lean#L71)
+- [PeLaw.Faults.F05.fault_F_844abd2dea_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L70)
+- [PeLaw.Faults.F05.fault_F_844abd2dea_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L71)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682689

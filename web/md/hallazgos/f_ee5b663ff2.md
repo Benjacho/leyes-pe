@@ -31,8 +31,8 @@ El art. 245 de la Ley de Títulos Valores (Ley N.° 27287) conserva la denominac
 > …fiere, operará mediante anotación en cuenta. CONASEV queda facultada para expedir las disposicion…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F04.fault_F_ee5b663ff2_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F04.lean#L65)
-- [PeLaw.Faults.F04.fault_F_ee5b663ff2_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F04.lean#L66)
+- [PeLaw.Faults.F04.fault_F_ee5b663ff2_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L65)
+- [PeLaw.Faults.F04.fault_F_ee5b663ff2_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L66)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H792056

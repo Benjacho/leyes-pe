@@ -30,8 +30,8 @@ El art. 262-I de la Ley General de Sociedades (Ley N.° 26887) conserva la denom
 > …como en el Portal del Mercado de Valores de CONASEV.
 
 ## Evidencia Lean
-- [PeLaw.Faults.F03.fault_F_023abef32b_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F03.lean#L67)
-- [PeLaw.Faults.F03.fault_F_023abef32b_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F03.lean#L68)
+- [PeLaw.Faults.F03.fault_F_023abef32b_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L67)
+- [PeLaw.Faults.F03.fault_F_023abef32b_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L68)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H777285

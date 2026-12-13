@@ -37,8 +37,8 @@ Artículo derogado por el Literal b) de la Única Disposición Complementaria De
 - La remisión queda como texto y no se enlaza: no se pudo probar en Lean 4 contra el corpus (artículo inexistente o derogado en el SPIJ).
 
 ## Evidencia Lean
-- [PeLaw.Faults.F01.fault_F_6fe3ed81eb_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F01.lean#L109)
-- [PeLaw.Faults.F01.fault_F_6fe3ed81eb_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F01.lean#L110)
+- [PeLaw.Faults.F01.fault_F_6fe3ed81eb_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L109)
+- [PeLaw.Faults.F01.fault_F_6fe3ed81eb_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L110)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682684

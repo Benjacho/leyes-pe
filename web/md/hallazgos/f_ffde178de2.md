@@ -30,8 +30,8 @@ El art. 14 de la Ley Orgánica del RENIEC (Ley N.° 26497) conserva la denominac
 > Artículo 14.- Corresponde al Consejo Nacional de la Magistratura declarar la vacancia del cargo de Jefe del R…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F00.fault_F_ffde178de2_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F00.lean#L60)
-- [PeLaw.Faults.F00.fault_F_ffde178de2_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F00.lean#L61)
+- [PeLaw.Faults.F00.fault_F_ffde178de2_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L60)
+- [PeLaw.Faults.F00.fault_F_ffde178de2_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L61)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H767677

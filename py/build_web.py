@@ -349,7 +349,7 @@ TC_HTML = WEB / "tc.html"
 VAULT_HTML = WEB / "vault.html"
 VAULT_INDEX = WEB / "vault-index.json"
 EXPORT_SCRIPT = ROOT / "py" / "export_dataset.py"
-RELEASE_TAG = "v0.4.0"
+RELEASE_TAG = "v0.5.0"
 RELEASE_URL = f"{REPO_URL}/releases/tag/{RELEASE_TAG}"
 RELEASE_ASSETS = ("leyes-pe-articulos.jsonl", "leyes-pe-congreso-2026.jsonl", "leyes-pe-hallazgos.jsonl", "SHA256SUMS.txt")
 RELEASE_VAULT = "leyes-pe-obsidian-vault.zip"
@@ -3253,7 +3253,7 @@ def render_llms_txt(K: dict, cases: list[dict], CG: dict, full: bool = False) ->
 - [El plano de la legislación peruana]({SITE}/mapa): visualización interactiva de las {K['laws_total']} normas y {K['articles_total']} artículos en un solo plano, con arcos de remisiones vigentes y rotas, celdas fantasma y descarga PNG 1200x675.
 - [Bóveda normativa en Markdown]({SITE}/vault): visor web tipo Obsidian sobre las {K['vault_notes']} notas Markdown (85 normas, 11,029 artículos verbatim, 2,817 remisiones probadas en Lean 4, fallos TC y choques del Congreso) con grafo local, backlinks y consumo directo para agentes vía [`/ontologia.md`]({SITE}/ontologia.md), [`/lexicon.md`]({SITE}/lexicon.md) y [`/md/index.md`]({SITE}/md/index.md) (rutas en minúsculas ASCII, `text/markdown; charset=utf-8`; ej. `/md/normas/ley-32069.md`). Para consultar un artículo puntual sin descargar normas largas, usa `uvx leyes-pe ref <LEY> <ART>`.
 - [Tribunal Constitucional en Lean 4]({SITE}/tc): mapa interactivo de 12 fallos verificados con SHA-256 de tc.gob.pe frente al SPIJ, cronología de los 57 precedentes vinculantes (Informe 023-2025-MGS, 5 aristas y quiebre de 5 votos de julio 2021) y auditoría de 63 notas de inconstitucionalidad en 13 normas vigentes del SPIJ ({K['theorems_tc']} teoremas en PeLaw.TC y PeLaw.TCCases).
-- [Monitor del Congreso 2026-2031]({SITE}/congreso): censo bicameral de {K['cg_census']} expedientes, {K['cg_scanned']} proyectos activos escaneados y {K['cg_findings']} choques verificados palabra por palabra contra la Constitución y las leyes vigentes del SPIJ, con fichas citables, filtros por cámara, estado, bancada, categoría y severidad, y tarjetas PNG 1200x675.
+- [Monitor del Congreso 2026-2031]({SITE}/congreso): censo bicameral de {K['cg_census']} expedientes, {K['cg_scanned']} proyectos activos escaneados y {K['cg_findings']} choques verificados palabra por palabra contra la Constitución y las leyes vigentes del SPIJ, con fichas citables, filtros por cámara, estado, bancada, categoría y severidad, tarjetas PNG 1200x675, y la sección determinista [Antes vs. Después]({SITE}/congreso#cambios) (sin LLM) con evolución entre versiones oficiales del mismo proyecto, enmiendas frente al SPIJ, señales de impacto, preguntas del debate verificadas con SHA-256, descarga PNG 1:1 y Markdown en `{SITE}/md/congreso/diffs/<pl-slug>.md`.
 - [Mapa del Congreso 2026-2031]({SITE}/congreso/mapa): mapa interactivo a pantalla completa con dos escalas: los {K['cg_scanned']} proyectos activos con {K['cg_findings']} arcos de choque hacia {K['cg_norms']} normas vigentes del SPIJ, y el [censo completo de {K['cg_census']} expedientes]({SITE}/congreso/mapa?escala=censo) (un trazo por expediente, agrupados por cámara y etapa), con fichas citables, búsqueda en todo el censo y descarga PNG 1200x675.
 - [Linter legislativo]({SITE}/lint): audita en el navegador, sin enviar el texto a ningún servidor, cualquier proyecto de ley o norma contra las {K['laws_total']} normas del índice ({K['articles_total']} artículos): remisiones a artículos inexistentes o derogados, normas derogadas citadas como vigentes, entidades extintas, duplicados y saltos de numeración, rangos de multa imposibles, tramos superpuestos y señales de iniciativa de gasto (art. 79) o de modificación de contratos vigentes (art. 62). Reporte en Markdown y JSON.
 - [Feed RSS del monitor del Congreso]({SITE}/congreso/feed.xml): los {K['cg_findings']} choques verificados y los proyectos activos en agenda del Pleno o con dictamen (RSS 2.0).
@@ -4272,6 +4272,37 @@ def render_home_faq(faqs: list[tuple[str, str]]) -> str:
 
 CHANGELOG = (
     {
+        "v": "0.5.0",
+        "date": "2026-12-13",
+        "label": "13 dic 2026",
+        "title": "Antes vs. Después determinista en /congreso (cero LLM), visor /vault y Markdown crudo para agentes",
+        "stats": (("12", "proyectos con diff"), ("243", "notas .md en HTTP"), ("24", "términos en lexicon.md")),
+        "items": (
+            ("Antes vs. Después 100 % determinista (cero IA).",
+             "Nuevo motor <code>py/congreso_diff.py</code> en <a href=\"/congreso#cambios\">/congreso#cambios</a>: "
+             "alineación artículo por artículo entre versiones del mismo expediente (texto inicial, dictamen, "
+             "texto sustitutorio y autógrafa), contraste operativo frente al SPIJ vigente, señales literales "
+             "(fechas ISO, plazos, UIT, delegaciones a Reglamento y entidades), tarjeta descargable PNG 1:1 "
+             "(1080x1080) y FAQ ciudadana verificada por subcadena exacta contra el PDF oficial."),
+            ("Monitor fresco cada 4 horas en horario del Congreso.",
+             "Job ligero <code>detect</code> en <code>congreso-watch.yml</code> (12:00, 16:00, 20:00 y 00:00 Lima, "
+             "sin bajar PDFs ni generar commits vacíos) junto a la corrida diaria completa de las 08:00 Lima, "
+             "con resguardo <code>--no-advance-confirm</code> y respaldo <code>tesseract-ocr-spa</code>."),
+            ("Visor web /vault, ontologia.md y lexicon.md.",
+             "Las 85 normas (incluida la Constitución) y 243 notas de la bóveda se navegan directo en "
+             "<a href=\"/vault\">/vault</a> y se sirven como <code>text/markdown; charset=utf-8</code> en "
+             "<a href=\"/ontologia.md\">/ontologia.md</a>, <a href=\"/lexicon.md\">/lexicon.md</a>, "
+             "<code>/md/index.md</code> y <code>/md/congreso/diffs/&lt;slug&gt;.md</code>."),
+        ),
+        "links": (
+            ("Antes vs. Después", "/congreso#cambios"),
+            ("Visor /vault", "/vault"),
+            ("ontologia.md", "/ontologia.md"),
+            ("lexicon.md", "/lexicon.md"),
+            ("congreso-diffs.json", "/congreso-diffs.json"),
+        ),
+    },
+    {
         "v": "0.4.0",
         "date": "2026-12-12",
         "label": "12 dic 2026",
@@ -5029,6 +5060,9 @@ def build() -> tuple[str, str, dict]:
         "congreso.css": digest((WEB / "congreso.css").read_bytes()),
         "congreso.js": digest((WEB / "congreso.js").read_bytes()),
         "congreso.json": digest(cg_str),
+        "congreso-diff.css": digest((WEB / "congreso-diff.css").read_bytes()),
+        "congreso-diff.js": digest((WEB / "congreso-diff.js").read_bytes()),
+        "congreso-diffs.json": digest((WEB / "congreso-diffs.json").read_bytes()),
         "congreso-mapa.css": digest((WEB / "congreso-mapa.css").read_bytes()),
         "congreso-mapa.js": digest((WEB / "congreso-mapa.js").read_bytes()),
         "congreso-census.json": digest(census_str),
@@ -5120,7 +5154,7 @@ def main() -> int:
     for path, want in ((OUT, data_str), (INDEX, doc), (NOT_FOUND, info["not_found"])) + extra:
         if "\u2013" in want or "\u2014" in want:
             raise SystemExit(f"{path.relative_to(ROOT)}: generated output contains an en or em dash")
-    for name in ("congreso-mapa.css", "congreso-mapa.js", "lint.css", "lint.js", "styles.css", "app.js", "changelog.css", "tc.css", "tc.js", "vault.css", "vault.js"):
+    for name in ("congreso-mapa.css", "congreso-mapa.js", "congreso-diff.css", "congreso-diff.js", "lint.css", "lint.js", "styles.css", "app.js", "changelog.css", "tc.css", "tc.js", "vault.css", "vault.js"):
         src = (WEB / name).read_text(encoding="utf-8")
         if "\u2013" in src or "\u2014" in src:
             raise SystemExit(f"web/{name} contains an en or em dash")

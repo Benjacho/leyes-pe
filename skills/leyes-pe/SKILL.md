@@ -99,6 +99,7 @@ curl -fsSL https://leyes-pe.crafter.ing/ontologia.md          # Formal Lean 4 on
 curl -fsSL https://leyes-pe.crafter.ing/lexicon.md            # 24 Peruvian legal terms anchored to SPIJ articles
 curl -fsSL https://leyes-pe.crafter.ing/md/index.md           # Full index of 243 notes
 curl -fsSL https://leyes-pe.crafter.ing/md/normas/ley-32069.md
+curl -fsSL https://leyes-pe.crafter.ing/md/congreso/diffs/00040-2026-2031-s.md  # Deterministic Antes vs. Después diff
 ```
 
 For single-article lookups on large codes (`DL-295`, `DL-957`), prefer `leyes-pe ref <LAW> <ART>` over fetching the full `.md` file. Interactive web viewer: `https://leyes-pe.crafter.ing/vault?nota=normas/ley-32069#articulo-89`.

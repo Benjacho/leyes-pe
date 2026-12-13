@@ -14,7 +14,7 @@ import export_obsidian  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://leyes-pe.crafter.ing"
 REPO = "https://github.com/crafter-research/leyes-pe"
-RELEASE = "v0.4.0"
+RELEASE = "v0.5.0"
 VAULT = "leyes-pe-obsidian-vault.zip"
 STATE_LABELS = {
     "abierto": "Abierto",

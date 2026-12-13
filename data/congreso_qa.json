@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "MAPE_QA_1",
+      "pl": "00040-2026-2031-S",
+      "question": "¿La Ley MAPE obliga a firmar contratos de explotación con concesionarios?",
+      "article": "Art. 13, numerales 13.7 y 13.9",
+      "answer": "El numeral 13.7 dispone que el registro no impone un contrato al titular; pero el nuevo numeral 13.9 faculta al MINEM a dar por cumplido el requisito de contrato por 1 a 3 años vía resolución motivada si el titular percibe regalías, contraprestaciones o adquiere mineral del PPM/PMA dentro de su concesión (salvo proyectos de promoción de la inversión privada).",
+      "quote": "Cuando el titular de una concesión minera perciba regalías, contraprestaciones económicas o cualquier otro beneficio patrimonial, en dinero o en especie, o adquiera minerales provenientes de las actividades de explotación desarrolladas por un pequeño productor minero o productor minero artesanal dentro de su concesión, el MINEM da por cumplido el requisito de contar con contrato de explotación",
+      "archivo_id": 417929,
+      "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd"
+    },
+    {
+      "id": "MAPE_QA_2",
+      "pl": "00040-2026-2031-S",
+      "question": "¿El Banco de la Nación tiene la 'posibilidad' o la obligación de abrir cuentas?",
+      "article": "Art. 16, numeral 16.1",
+      "answer": "No es facultativo: el numeral 16.1 establece que el Banco de la Nación está obligado a abrir cuentas corrientes y de ahorro a solicitud de los comprendidos en el régimen único y en el plazo de adecuación, conforme a las normas de prevención de lavado de activos.",
+      "quote": "El Banco de la Nación está obligado a abrir cuentas corrientes y de ahorro a solicitud de las personas naturales o jurídicas comprendidas en el régimen único y en el plazo de adecuación al que se refiere la presente ley",
+      "archivo_id": 417929,
+      "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd"
+    },
+    {
+      "id": "MAPE_QA_3",
+      "pl": "00040-2026-2031-S",
+      "question": "¿Cuánto dura el plazo de adecuación después del cierre del REINFO y cuánto cambió en el Senado?",
+      "article": "Art. 5, numeral 5.2 y 1.ª DCT",
+      "answer": "El proceso del D.L. 1293 cierra el 31 de diciembre de 2026, pero el Senado duplicó el plazo de adecuación de 6 meses (30 de junio de 2027 en el texto de Diputados) a 12 meses: del 1 de enero de 2027 al 31 de diciembre de 2027.",
+      "quote": "El plazo de adecuación inicia el 1 de enero de 2027 y concluye el 31 de diciembre de 2027, acorde con lo estipulado en la Primera Disposición Complementaria Transitoria",
+      "archivo_id": 417929,
+      "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd"
+    },
+    {
+      "id": "MAPE_QA_4",
+      "pl": "00040-2026-2031-S",
+      "question": "¿Qué dispone la ley sobre la responsabilidad ambiental y el uso de mercurio?",
+      "article": "Art. 11 y 5.ª Disposición Complementaria Final",
+      "answer": "El art. 11 asigna la responsabilidad administrativa ambiental y de seguridad únicamente al operador con contrato (excepción en la 1.ª DCM si el titular participa o adquiere mineral). La 5.ª DCF fija la eliminación del mercurio al 31 de diciembre de 2030 y su prohibición desde el 1 de enero de 2031, delegando el cronograma anual al Reglamento.",
+      "quote": "A partir del 01 de enero de 2031, queda prohibido el uso de mercurio y de compuestos de mercurio en dichas actividades. El Reglamento aprueba el cronograma de reducción progresiva, con metas anuales verificables",
+      "archivo_id": 417929,
+      "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd"
+    }
+  ]
+}

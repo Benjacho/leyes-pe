@@ -57,7 +57,7 @@ SITE = "https://leyes-pe.crafter.ing"
 SPIJ_URL = "https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/{spij}"
 ZIP_DATE_TIME = (2026, 12, 10, 0, 0, 0)
 FILE_MODE = 0o644
-DEFAULT_TAG = "v0.4.0"
+DEFAULT_TAG = "v0.5.0"
 
 EXPECTED = {
     "norms": 85,

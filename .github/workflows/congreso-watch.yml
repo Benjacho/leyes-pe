@@ -2,8 +2,10 @@ name: congreso-watch
 
 on:
   schedule:
-    # 13:00 UTC = 08:00 America/Lima
+    # 13:00 UTC = 08:00 America/Lima (full daily run)
     - cron: "0 13 * * *"
+    # 17:00, 21:00, 01:00, 05:00 UTC = 12:00, 16:00, 20:00, 00:00 America/Lima (cheap detect)
+    - cron: "0 17,21,1,5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,10 +21,45 @@ env:
   TZ: America/Lima
 
 jobs:
+  detect:
+    name: Detect new SPLey bill versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+      is_full: ${{ steps.check.outputs.is_full }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check SPLey metadata for new versions
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.schedule }}" = "0 13 * * *" ]; then
+            echo "is_full=true" >> "$GITHUB_OUTPUT"
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "Full scheduled/manual run requested."
+            exit 0
+          fi
+          echo "is_full=false" >> "$GITHUB_OUTPUT"
+          python3 py/congreso_diff.py detect --max-bills 20
+          if grep -q "^changed=true$" "$GITHUB_OUTPUT"; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   snapshot:
     name: Daily SPLey bicameral snapshot
+    needs: detect
+    if: needs.detect.outputs.should_run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
     steps:
@@ -36,16 +73,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Issue lifecycle tests
-        run: python3 py/test_congreso_issues.py
+      - name: Issue lifecycle and diff tests
+        run: |
+          python3 py/test_congreso_issues.py
+          python3 py/test_congreso_diff.py
 
-      # py/congreso_ci.py shells out to pdftotext/pdftoppm (poppler) and openssl.
-      - name: Install poppler-utils and openssl
+      # py/congreso_ci.py shells out to pdftotext/pdftoppm (poppler) and openssl;
+      # py/congreso_diff.py uses tesseract-ocr-spa as a tagged OCR fallback for scanned Autógrafas.
+      - name: Install poppler-utils, tesseract-ocr-spa, and openssl
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends poppler-utils openssl
-          command -v pdftotext pdftoppm openssl
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-spa openssl
+          command -v pdftotext pdftoppm tesseract openssl
 
       # data/raw and data/parsed are not tracked in git. The SPLey scan degrades
       # silently without them (cross-law article checks need the SPIJ corpus), so
@@ -92,8 +132,28 @@ jobs:
 
       # Ubuntu has no macOS Vision OCR: scanned PDFs stay inconclusive and can never
       # move an issue (py/congreso_issues.py only trusts native pdftotext absences).
+      # Intraday detect-triggered runs pass --no-advance-confirm so 2/2 confirmation
+      # still requires two full daily runs.
       - name: Scan SPLey bicameral 2026-2031
-        run: python3 py/congreso_ci.py --disable-ocr
+        run: |
+          EXTRA=""
+          if [ "${{ needs.detect.outputs.is_full }}" != "true" ]; then
+            EXTRA="--no-advance-confirm"
+          fi
+          python3 py/congreso_ci.py --disable-ocr $EXTRA
+
+      - name: Restore SPLey diff PDF cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/spley_diff_cache
+          key: spley-diff-cache-v1-${{ hashFiles('data/congreso_versions.json') }}
+          restore-keys: |
+            spley-diff-cache-v1-
+
+      - name: Build deterministic Antes vs. Después diffs
+        run: |
+          python3 py/congreso_diff.py build --max-bills 16 --cache-dir /tmp/spley_diff_cache
+          python3 py/congreso_diff.py check
 
       - name: Rebuild site
         run: python3 py/build_web.py
@@ -166,7 +226,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          tracked="data/congreso_ci.json data/congreso_census_2026.json data/congreso_issues.json data/manifest.json web/"
+          tracked="data/congreso_ci.json data/congreso_census_2026.json data/congreso_issues.json data/congreso_versions.json data/manifest.json web/"
           changed=0
           git diff --quiet -- $tracked || changed=1
           git add -A -- $tracked

@@ -17,7 +17,7 @@ Verificación formal de legislación peruana en Lean 4 sobre MINJUSDH SPIJ, fall
 [![spij](https://img.shields.io/badge/SPIJ-85_normas_%C2%B7_11029_arts-9a6324?style=flat-square&labelColor=141413)](data/manifest.json)
 [![scope](https://img.shields.io/badge/scope-what_lean_proves-141413?style=flat-square&labelColor=141413)](WHAT_LEAN_PROVES.md)
 [![license](https://img.shields.io/badge/license-MIT-141413?style=flat-square&labelColor=141413)](LICENSE)
-[![release](https://img.shields.io/badge/dataset-v0.4.0-141413?style=flat-square&labelColor=141413)](https://github.com/crafter-research/leyes-pe/releases/tag/v0.4.0)
+[![release](https://img.shields.io/badge/dataset-v0.5.0-141413?style=flat-square&labelColor=141413)](https://github.com/crafter-research/leyes-pe/releases/tag/v0.5.0)
 
 </div>
 
@@ -25,7 +25,7 @@ Auditoría normativa reproducible de [Crafter Research](https://crafter.ing) (Li
 
 - **Observatorio público**: [leyes-pe.crafter.ing](https://leyes-pe.crafter.ing) ([plano de 11,029 artículos](https://leyes-pe.crafter.ing/mapa), [bóveda Markdown tipo Obsidian](https://leyes-pe.crafter.ing/vault), [Tribunal Constitucional en Lean 4](https://leyes-pe.crafter.ing/tc), [monitor del Congreso 2026-2031](https://leyes-pe.crafter.ing/congreso), [mapa del Congreso](https://leyes-pe.crafter.ing/congreso/mapa), [linter legislativo en el navegador](https://leyes-pe.crafter.ing/lint), [feed RSS del Congreso](https://leyes-pe.crafter.ing/congreso/feed.xml), [changelog](https://leyes-pe.crafter.ing/changelog), [ontologia.md](https://leyes-pe.crafter.ing/ontologia.md), [lexicon.md](https://leyes-pe.crafter.ing/lexicon.md), [llms.txt](https://leyes-pe.crafter.ing/llms.txt))
 - **Frontera epistémica y correcciones**: [`WHAT_LEAN_PROVES.md`](WHAT_LEAN_PROVES.md) (niveles Bommarito L0 a L4: L1 estructural + L2 cantidades/fechas/quórum + L3 reglas ejecutables de jerarquía y TC; L4 fuera de alcance) · [`CORRECTIONS.md`](CORRECTIONS.md) · [`PREREG.md`](PREREG.md) · [`CITATION.cff`](CITATION.cff)
-- **Datos abiertos**: [Release v0.4.0](https://github.com/crafter-research/leyes-pe/releases/tag/v0.4.0) con `leyes-pe-articulos.jsonl` (11,029 artículos del SPIJ listos para RAG y embeddings), `leyes-pe-congreso-2026.jsonl` (1,155 expedientes), `leyes-pe-hallazgos.jsonl`, `leyes-pe-obsidian-vault.zip` (243 notas de Obsidian: 85 normas enlazadas por las 2,817 remisiones probadas en Lean como `[[wikilinks]]`), más `ontologia.md`, `lexicon.md`, 13 notas `TC/` y `SHA256SUMS.txt` (`python3 py/export_dataset.py`)
+- **Datos abiertos**: [Release v0.5.0](https://github.com/crafter-research/leyes-pe/releases/tag/v0.5.0) con `leyes-pe-articulos.jsonl` (11,029 artículos del SPIJ listos para RAG y embeddings), `leyes-pe-congreso-2026.jsonl` (1,155 expedientes), `leyes-pe-hallazgos.jsonl`, `leyes-pe-obsidian-vault.zip` (243 notas de Obsidian: 85 normas enlazadas por las 2,817 remisiones probadas en Lean como `[[wikilinks]]`), más `ontologia.md`, `lexicon.md`, 13 notas `TC/` y `SHA256SUMS.txt` (`python3 py/export_dataset.py`)
 - **Verificación continua**: [GitHub Actions `verify.yml`](https://github.com/crafter-research/leyes-pe/actions/workflows/verify.yml) recompila con `lake build`, audita los 439 teoremas y las 1020 definiciones de `PeLaw` (0 `sorry`, 0 `native_decide`), corre el oráculo de mutación (`9+14`) y paridad Python/JS en Node, y bloquea la deriva del sitio; cada teorema citado en la web enlaza a su línea exacta (`#L…`) en GitHub
 - **Snapshot oficial**: [`data/manifest.json`](data/manifest.json) (85 normas de MINJUSDH SPIJ con SHA-256, corte 2026-12-10) + [`data/tc_catalog.json`](data/tc_catalog.json) (12 fallos del TC con SHA-256 de `tc.gob.pe` y 57 precedentes catalogados)
 - **Aviso legal**: los teoremas certifican hechos estructurales, aritméticos y textuales sobre el snapshot oficial; no constituyen dictamen ni asesoría legal
@@ -84,7 +84,7 @@ python3 py/test_congreso_issues.py
 python3 py/build_web.py
 python3 py/check_docs.py
 python3 py/test_export_obsidian.py
-python3 py/export_dataset.py --out /tmp/leyes-pe-release-v0.4.0
+python3 py/export_dataset.py --out /tmp/leyes-pe-release-v0.5.0
 ```
 
 Linter de una norma o proyecto de ley: en el navegador, sin servidor, en [leyes-pe.crafter.ing/lint](https://leyes-pe.crafter.ing/lint) (índice estático `web/lint-index.json` generado por `py/build_web.py`), o desde la terminal con el CLI `leyes-pe` (100 % offline, JSON automático sin TTY, exit code `2` en hallazgos críticos para CI y `skills/leyes-pe/SKILL.md` para agentes):
@@ -115,9 +115,9 @@ Manual para agentes (`npx skills add crafter-research/leyes-pe`): [`skills/leyes
 - `lean/PeLaw/`: kernel manual (`Kernel.lean`), pruebas aritméticas (`Logic.lean`), jerarquía normativa (`Hierarchy.lean`, `HierarchyCases.lean`), control constitucional (`TC.lean`, `TCCases.lean`) y shards generados (`Data/`, `Refs/`, `Faults/`)
 - `leyes_pe/` y `pyproject.toml`: paquete instalable del CLI `leyes-pe` (`lint`, `ref`/`cite`, `tc`, `congreso`, `schema`)
 - `skills/leyes-pe/SKILL.md`: manual del CLI para agentes de codificación e investigación
-- `py/`: pipeline SPIJ (`fetch_spij.py`, `parse_spij.py`, `extract_refs.py`, `checks.py`, `gen_lean.py`), auditoría y mutación (`audit_axioms.py`, `mutate_test.py`), paquete modular de control constitucional (`py/tc/{ids,spij_notes,fetch,gate,lean_gen,web,cli_cmd,obsidian}.py` + `py/test_tc.py`), CI del Congreso (`congreso_ci.py`, `congreso_issues.py`), CLI y paridad JS (`lint.py`, `test_lint_cli.py`), generador del sitio (`build_web.py`), dataset (`export_dataset.py`) y bóveda de Obsidian (`export_obsidian.py`)
-- `data/`: manifiesto SHA-256, remisiones (`refs.json`), hallazgos, lectura profunda de 3 familias, salida de SPLey, issues del Congreso, casos de jerarquía (`hierarchy.json`), catálogo/fallos/revisiones/extractos del TC (`tc_catalog.json`, `tc_rulings.json`, `tc_reviews.json`, `tc_text/`, `spij_tc_notes.json`), reporte de axiomas, mutación y `theorem_locs.json`
-- `web/`: sitio estático jurista-first desplegado en `https://leyes-pe.crafter.ing` (`/`, `/mapa`, `/tc`, `/congreso`, `/congreso/mapa`, `/lint`, `/changelog`, `/congreso/feed.xml`, `tc.json`)
+- `py/`: pipeline SPIJ (`fetch_spij.py`, `parse_spij.py`, `extract_refs.py`, `checks.py`, `gen_lean.py`), auditoría y mutación (`audit_axioms.py`, `mutate_test.py`), paquete modular de control constitucional (`py/tc/{ids,spij_notes,fetch,gate,lean_gen,web,cli_cmd,obsidian}.py` + `py/test_tc.py`), CI y diffs deterministas del Congreso (`congreso_ci.py`, `congreso_issues.py`, `congreso_diff.py`, `test_congreso_diff.py`), CLI y paridad JS (`lint.py`, `test_lint_cli.py`), generador del sitio (`build_web.py`), proyección Markdown web (`vault_web.py`, `test_vault_web.py`), dataset (`export_dataset.py`) y bóveda de Obsidian (`export_obsidian.py`)
+- `data/`: manifiesto SHA-256, remisiones (`refs.json`), hallazgos, lectura profunda de 3 familias, salida de SPLey, issues y versiones/QA del Congreso (`congreso_issues.json`, `congreso_versions.json`, `congreso_qa.json`), lexicón verificado (`lexicon.json`), casos de jerarquía (`hierarchy.json`), catálogo/fallos/revisiones/extractos del TC (`tc_catalog.json`, `tc_rulings.json`, `tc_reviews.json`, `tc_text/`, `spij_tc_notes.json`), reporte de axiomas, mutación y `theorem_locs.json`
+- `web/`: sitio estático jurista-first desplegado en `https://leyes-pe.crafter.ing` (`/`, `/mapa`, `/vault`, `/ontologia.md`, `/lexicon.md`, `/md/**/*.md`, `/tc`, `/congreso`, `/congreso#cambios`, `/congreso/mapa`, `/lint`, `/changelog`, `/congreso/feed.xml`, `tc.json`, `congreso-diffs.json`, `diffs/*.json`)
 
 ## License
 

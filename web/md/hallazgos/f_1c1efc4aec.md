@@ -30,8 +30,8 @@ El art. 21 de la Ley Orgánica de la Defensoría del Pueblo (Ley N.° 26520) con
 > …os del Tribunal Constitucional, miembros del Consejo Nacional de la Magistratura, Vocales de la Corte Suprema, Fiscales Supre…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F01.fault_F_1c1efc4aec_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F01.lean#L64)
-- [PeLaw.Faults.F01.fault_F_1c1efc4aec_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F01.lean#L65)
+- [PeLaw.Faults.F01.fault_F_1c1efc4aec_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L64)
+- [PeLaw.Faults.F01.fault_F_1c1efc4aec_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L65)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H767998

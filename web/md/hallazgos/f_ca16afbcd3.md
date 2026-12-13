@@ -34,8 +34,8 @@ El art. 478 del TUO del Código Procesal Civil (R.M. N.° 010-93-JUS) remite al 
 - La remisión queda como texto y no se enlaza: no se pudo probar en Lean 4 contra el corpus (artículo inexistente o derogado en el SPIJ).
 
 ## Evidencia Lean
-- [PeLaw.Faults.F01.fault_F_ca16afbcd3_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F01.lean#L114)
-- [PeLaw.Faults.F01.fault_F_ca16afbcd3_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F01.lean#L115)
+- [PeLaw.Faults.F01.fault_F_ca16afbcd3_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L114)
+- [PeLaw.Faults.F01.fault_F_ca16afbcd3_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L115)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682685

@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-13T09:15:00+00:00",
+  "bills": {
+    "00040-2026-2031-S": {
+      "estado": "AUTÓGRAFA",
+      "versions": [
+        {
+          "archivo_id": 417518,
+          "fecha": "2026-12-07",
+          "stage": "original",
+          "nombre": "PL 00040-2026-2031-S.pdf",
+          "sha256": "239b8254b48be8a2caab76daeaf13495dcfa9ef98ad16ea52932a38807ce6967",
+          "method": "pdftotext"
+        },
+        {
+          "archivo_id": 417669,
+          "fecha": "2026-12-10",
+          "stage": "dictamen",
+          "nombre": "PL 00040-2026-2031-S.pdf",
+          "sha256": "1737e1cc95d3d48006702e1ab78301038d4d223ecfab64a562cfc3334003a481",
+          "method": "vision_ocr_24p"
+        },
+        {
+          "archivo_id": 417929,
+          "fecha": "2026-12-12",
+          "stage": "sustitutorio",
+          "nombre": "TS PL 40-2026-2031-S.pdf",
+          "sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+          "method": "pdftotext"
+        },
+        {
+          "archivo_id": 417936,
+          "fecha": "2026-12-12",
+          "stage": "autografa",
+          "nombre": "seguimiento-adjunto-7216-2026-12-12-17-58-38-932-94816.pdf",
+          "sha256": "add9572e7691adab82b5dd4c11eac315e1036bddcd78cbea9c095a25dc1f0811",
+          "method": "vision_ocr_24p"
+        }
+      ]
+    },
+    "00019-2026-2031-CD": {
+      "estado": "EN DEBATE - PLENO",
+      "versions": [
+        {
+          "archivo_id": 412192,
+          "fecha": "2026-08-11",
+          "stage": "original",
+          "nombre": "PROYECTO DE LEY-00019-2026-2031-CD.pdf",
+          "sha256": "471f127c2f3c768c4184eb0ffe882107f58de65260e3d22627db314a6d4429ca",
+          "method": "vision_ocr_21p"
+        },
+        {
+          "archivo_id": 416745,
+          "fecha": "2026-11-24",
+          "stage": "dictamen",
+          "nombre": "PL-00019 (MAY).pdf",
+          "sha256": "465240d2b6666dc99580c0c8c176fe8ecec26b4387e39b2edf2d957ada5901ce",
+          "method": "pdftotext"
+        }
+      ]
+    },
+    "00077-2026-2031-CD": {
+      "estado": "APROBADO",
+      "versions": [
+        {
+          "archivo_id": 412779,
+          "fecha": "2026-08-20",
+          "stage": "original",
+          "nombre": "PROYECTO DE LEY- 00077-2026-2031-CD.pdf",
+          "sha256": "2bb7e0f14ae10271f5f14b943c5b16d103bac908f2b600a00ffa6e7744ffb3f4",
+          "method": "vision_ocr_12p"
+        },
+        {
+          "archivo_id": 416882,
+          "fecha": "2026-11-27",
+          "stage": "dictamen",
+          "nombre": "PL-77 (U).pdf",
+          "sha256": "83ab084e836af17af8493011332dd1b81eff48a19c9a64e0cd14c9ea29987796",
+          "method": "pdftotext"
+        }
+      ]
+    },
+    "00184-2026-2031-CD": {
+      "estado": "CON DICTAMEN",
+      "versions": [
+        {
+          "archivo_id": 413784,
+          "fecha": "2026-09-10",
+          "stage": "original",
+          "nombre": "PL-00184-2026-2031-CD.pdf",
+          "sha256": "ffdd519a89ee28be39d1f4cacd2a8c7b992d0e49a32e978f15a1cd20ce664a1a",
+          "method": "pdftotext"
+        },
+        {
+          "archivo_id": 417635,
+          "fecha": "2026-12-10",
+          "stage": "dictamen",
+          "nombre": "PL-184 (U).pdf",
+          "sha256": "7caa650d464cd93281123d5b3491f15b27926fcd96f168750733a228f5aac673",
+          "method": "vision_ocr_8p"
+        }
+      ]
+    },
+    "00410-2026-2031-CD": {
+      "estado": "CON DICTAMEN",
+      "versions": [
+        {
+          "archivo_id": 414310,
+          "fecha": "2026-09-21",
+          "stage": "original",
+          "nombre": "PL-00410-2026-2031-CD.pdf",
+          "sha256": "c8765c552ab02f4263d49ef5d0027cebb1c4efc13ac39604adbda8079a5873b8",
+          "method": "pdftotext"
+        },
+        {
+          "archivo_id": 417671,
+          "fecha": "2026-12-10",
+          "stage": "dictamen",
+          "nombre": "PL-410 (MAY).pdf",
+          "sha256": "63267a9b161bff74ac3d1eb112f6eb77e4201316816142913bf3ab7e1543f1bc",
+          "method": "pdftotext"
+        }
+      ]
+    },
+    "00721-2026-2031-CD": {
+      "estado": "CON DICTAMEN",
+      "versions": [
+        {
+          "archivo_id": 415713,
+          "fecha": "2026-10-30",
+          "stage": "original",
+          "nombre": "PL-00721-2026-2031-CD.pdf",
+          "sha256": "cca0ca6beb11ea101a5a22d140b4b3ca3bf53185167f46c5cffa3a25baed14fe",
+          "method": "pdftotext"
+        }
+      ]
+    },
+    "00006-2026-2031-CR": {
+      "estado": "EN COMISIÓN",
+      "versions": [
+        {
+          "archivo_id": 414600,
+          "fecha": "2026-10-02",
+          "stage": "original",
+          "nombre": "PL 00006-2026-2031-CR.pdf",
+          "sha256": "9acb060aaca35b5b1e91077c41c7a20fc032d52761a07ee29436cddb409d9469",
+          "method": "vision_ocr_8p"
+        }
+      ]
+    },
+    "00006-2026-2031-CD": {
+      "estado": "EN AGENDA DEL PLENO",
+      "versions": [
+        {
+          "archivo_id": 411725,
+          "fecha": "2026-08-05",
+          "stage": "original",
+          "nombre": "PROYECTO DE LEY-00006-2026-2031-CD.pdf",
+          "sha256": "8161763e7ebeaf6766a76a876795d9b02a4304f73ba2dce45a709cacb6bc47fb",
+          "method": "vision_ocr_8p"
+        },
+        {
+          "archivo_id": 417277,
+          "fecha": "2026-12-04",
+          "stage": "dictamen",
+          "nombre": "PL N° 00006 Y 00447 (U).pdf",
+          "sha256": "cf29aa2645e6b9aedb592730cd2dc73dbc0a83a3fbd865b1f696741ab0d484b4",
+          "method": "pdftotext"
+        }
+      ]
+    },
+    "00007-2026-2031-CR": {
+      "estado": "AUTÓGRAFA",
+      "versions": [
+        {
+          "archivo_id": 417935,
+          "fecha": "2026-12-12",
+          "stage": "original",
+          "nombre": "seguimiento-adjunto-7213-2026-12-12-15-38-17-532-29689.pdf",
+          "sha256": "40bc292ceb0fd875c22ac45374b445fdb624171c87db0e7ff0ad10e12b150613",
+          "method": "vision_ocr_2p"
+        }
+      ]
+    },
+    "00028-2026-2031-CD": {
+      "estado": "Expediente de propuesta legislativa remitida al senado de la república",
+      "versions": [
+        {
+          "archivo_id": 412441,
+          "fecha": "2026-08-12",
+          "stage": "original",
+          "nombre": "PROYECTO DE LEY-00028-2026-2031-CD.pdf",
+          "sha256": "ac87151d9b1aac024bdecf038872098cde79abfbf58b157ae1b10a4c37e88beb",
+          "method": "vision_ocr_8p"
+        },
+        {
+          "archivo_id": 416938,
+          "fecha": "2026-11-30",
+          "stage": "dictamen",
+          "nombre": "PL-00028 (U).pdf",
+          "sha256": "cecb4c126c4fbbdf6ea1003dd7d74ac5c22f5e27e3f85b0891d85077b5ade62d",
+          "method": "pdftotext"
+        },
+        {
+          "archivo_id": 417814,
+          "fecha": "2026-12-11",
+          "stage": "sustitutorio",
+          "nombre": "PL 28 - Extorsión (9.12.26).pdf",
+          "sha256": "4ab7bc9a1003e721a94f539d87644583b0f7a23d16a632c59af1eb2e9ae814c0",
+          "method": "vision_ocr_1p"
+        }
+      ]
+    },
+    "00030-2026-2031-CD": {
+      "estado": "APROBADO",
+      "versions": [
+        {
+          "archivo_id": 412443,
+          "fecha": "2026-08-13",
+          "stage": "original",
+          "nombre": "PROYECTO DE LEY-00030-2026-2031-CD.pdf",
+          "sha256": "67309132a931a894a538f42f4c330be23ade560639cbe5ec7651975ff93324dc",
+          "method": "vision_ocr_8p"
+        },
+        {
+          "archivo_id": 416883,
+          "fecha": "2026-11-27",
+          "stage": "dictamen",
+          "nombre": "PL-30 (MAY).pdf",
+          "sha256": "e7dd722e56d83161d3cacbdff90658f096731cc92d56b865d3a4d3719e16e862",
+          "method": "pdftotext"
+        }
+      ]
+    },
+    "00037-2026-2031-CD": {
+      "estado": "EN AGENDA DEL PLENO",
+      "versions": [
+        {
+          "archivo_id": 412457,
+          "fecha": "2026-08-14",
+          "stage": "original",
+          "nombre": "PROYECTO DE LEY- 00037-2026-2031-CD.pdf",
+          "sha256": "022eafa327e181bd378664bf9b5694de79a7b2c774c14654ab63a9dd01ab4ce9",
+          "method": "pdftotext"
+        },
+        {
+          "archivo_id": 416944,
+          "fecha": "2026-11-30",
+          "stage": "dictamen",
+          "nombre": "PL-00037 (MAY).pdf",
+          "sha256": "1474a531a196fa472fe51c33810336bf10f9b2d5ad34af62b7b83a7764f34882",
+          "method": "pdftotext"
+        }
+      ]
+    },
+    "00041-2026-2031-S": {
+      "estado": "APROBADO",
+      "versions": [
+        {
+          "archivo_id": 417641,
+          "fecha": "2026-12-10",
+          "stage": "original",
+          "nombre": "PL 00041-2026-2031-S.pdf",
+          "sha256": "41998ab8b7c8e5d944b15cc091ce242af900f1d4f5d0883de1f67a3aa5753794",
+          "method": "pdftotext"
+        }
+      ]
+    },
+    "00045-2026-2031-CD": {
+      "estado": "EN AGENDA DEL PLENO",
+      "versions": [
+        {
+          "archivo_id": 412545,
+          "fecha": "2026-08-17",
+          "stage": "original",
+          "nombre": "PROYECTO DE LEY-00045-2026-2031-CD.pdf",
+          "sha256": "dd9ff34af25599b49dba200f55f7baa27695f3f2966a561fb0be6de2642ca8b3",
+          "method": "pdftotext"
+        },
+        {
+          "archivo_id": 417554,
+          "fecha": "2026-12-07",
+          "stage": "dictamen",
+          "nombre": "Dict. PL 45 - Com. Salud.pdf",
+          "sha256": "af089ec5822e4028832c99aab8ad58d7cb1b028462a14b35989cde815f440669",
+          "method": "vision_ocr_8p"
+        }
+      ]
+    },
+    "00076-2026-2031-CD": {
+      "estado": "Expediente de propuesta legislativa remitida al senado de la república",
+      "versions": [
+        {
+          "archivo_id": 412778,
+          "fecha": "2026-08-20",
+          "stage": "original",
+          "nombre": "PROYECTO DE LEY-00076-2026-2031-CD.pdf",
+          "sha256": "080a626ec9826b8a78861941470f9c932d6814271657f35ffad9825665280de6",
+          "method": "pdftotext"
+        },
+        {
+          "archivo_id": 416491,
+          "fecha": "2026-11-17",
+          "stage": "dictamen",
+          "nombre": "PL-00076 (MAY).pdf",
+          "sha256": "5e03640bd498ddd897f0b65904e6971511af2a819214bdd1afd08e719f1f6936",
+          "method": "pdftotext"
+        }
+      ]
+    },
+    "00085-2026-2031-CD": {
+      "estado": "EN AGENDA DEL PLENO",
+      "versions": [
+        {
+          "archivo_id": 412845,
+          "fecha": "2026-08-21",
+          "stage": "original",
+          "nombre": "PROYECTO DE LEY-00085-2026-2031-CD.pdf",
+          "sha256": "2cd901a51a8885ea5974bec7a6485428cd13059bbe450c4a69726e18472bb5c2",
+          "method": "pdftotext"
+        },
+        {
+          "archivo_id": 417324,
+          "fecha": "2026-12-04",
+          "stage": "dictamen",
+          "nombre": "PL N° 00085 (MAY).pdf",
+          "sha256": "6f7dbf55812261d9b542612f4b2da73e49b1cc12c0dad58072922cbd3730f2c7",
+          "method": "pdftotext"
+        }
+      ]
+    }
+  }
+}

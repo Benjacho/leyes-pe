@@ -31,8 +31,8 @@ El art. 34 del Código de los Niños y Adolescentes (Ley N.° 27337) conserva la
 > …ncia con la política nacional dictada por el PROMUDEH.
 
 ## Evidencia Lean
-- [PeLaw.Faults.F05.fault_F_aad5b7c305_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F05.lean#L75)
-- [PeLaw.Faults.F05.fault_F_aad5b7c305_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F05.lean#L76)
+- [PeLaw.Faults.F05.fault_F_aad5b7c305_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L75)
+- [PeLaw.Faults.F05.fault_F_aad5b7c305_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L76)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682689

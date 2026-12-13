@@ -28,8 +28,8 @@ tags: ["hallazgo", "rama/descentralizacion", "familia/numeracion"]
 El texto consolidado de la Ordenanza Regional N.° 555-2026/GRP-CR (Gobierno Regional de Piura) pasa del art. 6 al art. 8 sin que figure el art. 7.
 
 ## Evidencia Lean
-- [PeLaw.Faults.F01.fault_F_00eba19cb8_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F01.lean#L54)
-- [PeLaw.Faults.F01.fault_F_00eba19cb8_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F01.lean#L55)
+- [PeLaw.Faults.F01.fault_F_00eba19cb8_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L54)
+- [PeLaw.Faults.F01.fault_F_00eba19cb8_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L55)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1459435

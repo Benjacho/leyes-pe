@@ -31,8 +31,8 @@ El art. 152 del Código de los Niños y Adolescentes (Ley N.° 27337) conserva l
 > …ivel nacional y coordina sus acciones con el PROMUDEH y con las instituciones debidamente autoriza…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F04.fault_F_fde6c80b9b_ok](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F04.lean#L70)
-- [PeLaw.Faults.F04.fault_F_fde6c80b9b_holds](https://github.com/crafter-research/leyes-pe/blob/v0.4.0/lean/PeLaw/Faults/F04.lean#L71)
+- [PeLaw.Faults.F04.fault_F_fde6c80b9b_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L70)
+- [PeLaw.Faults.F04.fault_F_fde6c80b9b_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L71)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682689

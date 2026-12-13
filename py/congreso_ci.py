@@ -662,6 +662,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--reviews", default=str(congreso_issues.REVIEWS_PATH), help="human-only review verdicts")
     ap.add_argument("--collisions", default=str(COLLISIONS_PATH))
     ap.add_argument("--disable-ocr", action="store_true", help="never OCR scanned PDFs (Ubuntu CI behaviour)")
+    ap.add_argument("--no-advance-confirm", action="store_true", help="do not advance pending_change 2/2 counter (used by intraday detect runs)")
     return ap.parse_args(argv)
 
 
@@ -863,7 +864,13 @@ def run_issue_tracker(
     today = congreso_issues.lima_date(report["scanned_at_utc"])
     now = congreso_issues.utc_stamp(report["scanned_at_utc"])
     new_ledger, rep = congreso_issues.update_ledger(
-        ledger, obs_by_pl, reviews, today, now, findings=collisions.get("findings")
+        ledger,
+        obs_by_pl,
+        reviews,
+        today,
+        now,
+        findings=collisions.get("findings"),
+        advance_confirm=not getattr(args, "no_advance_confirm", False),
     )
     Path(out_path).write_text(congreso_issues.dump_json(new_ledger), encoding="utf-8")
     states = rep["states"]

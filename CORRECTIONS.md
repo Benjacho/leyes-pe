@@ -4,6 +4,16 @@ Public ledger of modeling, citation, and data corrections applied across
 releases of `leyes-pe`. Every entry records what was wrong, how it was caught,
 and what regression test or kernel invariant prevents recurrence.
 
+## 2026-12-13 (`v0.4.0` post-release Ley MAPE verification)
+
+1. **`#06` (`PL_MAPE_3`, Art. 13.6 y 13.8 vs. Art. 17.8):** A second 2-family
+   review (`Opus 5.5` and `Fable 5.2`) of the full Texto Sustitutorio (`417929`)
+   and Autógrafa (`417936`) confirmed that the Senate also resolved the
+   competence clash between Arts. 13.6/13.8 and Art. 17.8 (moving contract
+   facilitation from `gobierno regional` to `MINEM`). Added `secondary_bill_quote`
+   for Art. 13.6 to `data/congreso_collisions.json` and transitioned `#06` from
+   `aprobado_con_error` to `corregido_verificado` (append-only history).
+
 ## 2026-12-13 (`v0.4.0` pre-release audit)
 
 Independent 2-family read-only review (`GPT-6.2 Sol` and `Claude Opus 5.5`) of

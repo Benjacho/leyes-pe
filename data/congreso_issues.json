@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T09:15:00Z",
+  "updated_at": "2026-12-13T10:05:00Z",
   "state_labels": {
     "abierto": "Abierto",
     "cambio_texto_revisar": "Texto cambió · en revisión",
@@ -46,9 +46,9 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
-        "result": "transicion",
-        "detail": "00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita indeterminada (0.84).",
+        "at": "2026-12-13T10:05:00Z",
+        "result": "sin_cambios",
+        "detail": "00040-2026-2031-S: AUTÓGRAFA, mismo documento (archivo 417929, Texto sustitutorio), cita indeterminada (0.84).",
         "observed": {
           "00040-2026-2031-S": {
             "estado": "AUTÓGRAFA",
@@ -123,9 +123,9 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
-        "result": "transicion",
-        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "at": "2026-12-13T10:05:00Z",
+        "result": "sin_cambios",
+        "detail": "00040-2026-2031-S: AUTÓGRAFA, mismo documento (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
         "observed": {
           "00040-2026-2031-S": {
             "estado": "AUTÓGRAFA",
@@ -193,9 +193,9 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
-        "result": "transicion",
-        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "at": "2026-12-13T10:05:00Z",
+        "result": "sin_cambios",
+        "detail": "00040-2026-2031-S: AUTÓGRAFA, mismo documento (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
         "observed": {
           "00040-2026-2031-S": {
             "estado": "AUTÓGRAFA",
@@ -263,9 +263,9 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
-        "result": "transicion",
-        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "at": "2026-12-13T10:05:00Z",
+        "result": "sin_cambios",
+        "detail": "00040-2026-2031-S: AUTÓGRAFA, mismo documento (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
         "observed": {
           "00040-2026-2031-S": {
             "estado": "AUTÓGRAFA",
@@ -333,9 +333,9 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
-        "result": "transicion",
-        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "at": "2026-12-13T10:05:00Z",
+        "result": "sin_cambios",
+        "detail": "00040-2026-2031-S: AUTÓGRAFA, mismo documento (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
         "observed": {
           "00040-2026-2031-S": {
             "estado": "AUTÓGRAFA",
@@ -372,13 +372,14 @@
       "pls": [
         "00040-2026-2031-S"
       ],
-      "state": "aprobado_con_error",
+      "state": "corregido_verificado",
       "since": "2026-12-13",
       "pending_change": null,
       "pre_archive_state": null,
       "quotes": {
         "00040-2026-2031-S": [
-          "El MINEM, con apoyo de los gobiernos regionales, facilita a solicitud de parte la negociación de contratos de explotación o cesión."
+          "El MINEM, con apoyo de los gobiernos regionales, facilita a solicitud de parte la negociación de contratos de explotación o cesión.",
+          "El productor que opera o pretende operar en un área de concesión ajena puede solicitar al gobierno regional competente que facilite la negociación de un contrato de explotación o cesión minera."
         ]
       },
       "baseline": {
@@ -397,15 +398,15 @@
           "stage": "Texto sustitutorio",
           "stage_rank": 3,
           "estado": "AUTÓGRAFA",
-          "quote": "present_exact",
+          "quote": "indeterminate",
           "date": "2026-12-13",
-          "reviewed": false
+          "reviewed": true
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "transicion",
-        "detail": "Documento más reciente de 00040-2026-2031-S: archivo 417929 (Texto sustitutorio), la cita sigue vigente; la línea base auditada no cambia. 00040-2026-2031-S: AUTÓGRAFA, documento nuevo (archivo 417929, Texto sustitutorio), cita presente (literal) (1.00).",
+        "detail": "00040-2026-2031-S: AUTÓGRAFA, mismo documento (archivo 417929, Texto sustitutorio), cita indeterminada (0.81).",
         "observed": {
           "00040-2026-2031-S": {
             "estado": "AUTÓGRAFA",
@@ -414,9 +415,9 @@
             "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
             "stage": "Texto sustitutorio",
             "method": "pdftotext",
-            "quote": "present_exact",
-            "ratio": 1.0,
-            "evidence": true
+            "quote": "indeterminate",
+            "ratio": 0.8065,
+            "evidence": false
           }
         }
       },
@@ -433,6 +434,20 @@
           "to": "aprobado_con_error",
           "reason": "SPLey registra aprobación (00040-2026-2031-S «AUTÓGRAFA») y la cita observada figura en el texto vigente",
           "pl": "00040-2026-2031-S"
+        },
+        {
+          "date": "2026-12-13",
+          "from": "aprobado_con_error",
+          "to": "corregido_verificado",
+          "reason": "Revisión humana verificada: archivo 417929 contiene la cita corregida y ya no la cita observada",
+          "pl": "00040-2026-2031-S",
+          "review": {
+            "pl": "00040-2026-2031-S",
+            "archivo_id": "417929",
+            "pdf_sha256": "dffdbcdb42afbb337e5d3de7341e3d215b012306bdf6cf89ab661a34ec5a30bd",
+            "reviewer": "railly",
+            "date": "2026-12-13"
+          }
         }
       ]
     },
@@ -462,7 +477,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00184-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 417635, Dictamen en mayoría), texto no nativo (vision_ocr_8p); una ausencia solo cuenta con pdftotext.",
         "observed": {
@@ -513,7 +528,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00184-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 417635, Dictamen en mayoría), texto no nativo (vision_ocr_8p); una ausencia solo cuenta con pdftotext.",
         "observed": {
@@ -564,7 +579,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00721-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 415713, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
         "observed": {
@@ -615,7 +630,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00721-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 415713, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
         "observed": {
@@ -666,7 +681,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00721-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 415713, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
         "observed": {
@@ -717,7 +732,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00721-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 415713, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
         "observed": {
@@ -768,7 +783,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00077-2026-2031-CD: APROBADO, aprobado en la Cámara de Diputados (primera cámara), mismo documento (archivo 416882, Dictamen en mayoría), texto incompleto (0 caracteres, mínimo 2000).",
         "observed": {
@@ -819,7 +834,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00077-2026-2031-CD: APROBADO, aprobado en la Cámara de Diputados (primera cámara), mismo documento (archivo 416882, Dictamen en mayoría), texto incompleto (0 caracteres, mínimo 2000).",
         "observed": {
@@ -870,7 +885,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00006-2026-2031-CR: EN COMISIÓN, mismo documento (archivo 414601, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
         "observed": {
@@ -921,7 +936,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00006-2026-2031-CR: EN COMISIÓN, mismo documento (archivo 414601, Proyecto de ley), texto incompleto (0 caracteres, mínimo 2000).",
         "observed": {
@@ -983,7 +998,7 @@
         }
       },
       "last_check": {
-        "at": "2026-12-13T09:15:00Z",
+        "at": "2026-12-13T10:05:00Z",
         "result": "sin_cambios",
         "detail": "00019-2026-2031-CD: EN DEBATE - PLENO, mismo documento (archivo 416745, Dictamen en mayoría), texto incompleto (0 caracteres, mínimo 2000). 00410-2026-2031-CD: CON DICTAMEN, mismo documento (archivo 417671, Dictamen en mayoría), texto incompleto (0 caracteres, mínimo 2000).",
         "observed": {

@@ -47,7 +47,7 @@ Auditoría normativa reproducible de [Crafter Research](https://crafter.ing) (Li
 | Control constitucional (`PeLaw.TC` + `PeLaw.TCCases`) | 38 teoremas (21 del modelo TC + 17 casos verificados contra `tc.gob.pe` y SPIJ) |
 | Oráculo de mutación (`py/mutate_test.py`) | 9 positivos probados + 14 negativos rechazados |
 | Proyectos de Ley 2026-2031 escaneados en vivo (SPLey v3.5.0) | 102 activos de alto impacto (de 1,155 bicamerales; 17 choques verificados) |
-| Seguimiento tipo issue de los choques (`data/congreso_issues.json`) | 17 (#01 a #17; Abierto: 11; Aprobado con la observación vigente: 5; Corregido · verificado: 1) |
+| Seguimiento tipo issue de los choques (`data/congreso_issues.json`) | 17 (#01 a #17; Abierto: 11; Aprobado con la observación vigente: 4; Corregido · verificado: 2) |
 
 ## Hallazgos críticos
 

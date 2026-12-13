@@ -285,6 +285,76 @@ select {
   color: var(--mute);
 }
 
+/* Editorial announcement ribbon for crafter-research/congreso-pe */
+
+.cg-banner {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 1px solid var(--hair);
+  font: 400 0.78rem/1.4 var(--sans);
+}
+
+.cg-banner-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.75rem;
+  padding: 0.46rem 0;
+  text-align: center;
+}
+
+.cg-banner-tag {
+  font: 600 0.64rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.44rem;
+  border-radius: 2px;
+  background: var(--alert);
+  color: #FAF9F6;
+}
+
+.cg-banner-txt {
+  color: var(--paper);
+}
+
+.cg-banner-txt code {
+  font: 500 0.74rem/1 var(--mono);
+  color: var(--paper);
+  background: transparent;
+  padding: 0;
+  opacity: 0.92;
+}
+
+.cg-banner-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cg-banner-cta {
+  font: 500 0.76rem/1 var(--sans);
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.cg-banner-cta:hover {
+  opacity: 0.78;
+}
+
+[data-theme="dark"] .cg-banner {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .cg-banner-txt,
+[data-theme="dark"] .cg-banner-txt code,
+[data-theme="dark"] .cg-banner-cta {
+  color: var(--ink);
+}
+
 /* topbar */
 
 .topbar {
@@ -3835,6 +3905,7 @@ h2 {
 }
 
 @media print {
+  .cg-banner,
   .topbar,
   .filters,
   .calc,

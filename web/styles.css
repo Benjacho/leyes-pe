@@ -344,6 +344,11 @@ select {
   opacity: 0.78;
 }
 
+.cg-banner ::selection {
+  background: var(--alert);
+  color: #FAF9F6;
+}
+
 [data-theme="dark"] .cg-banner {
   background: var(--paper-2);
   color: var(--ink);

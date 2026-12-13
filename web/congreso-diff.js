@@ -451,11 +451,15 @@
     });
     const lnkMd = el("a", "btn-cite", "Ver .md");
     lnkMd.href = `/md/congreso/diffs/${payload.slug}.md`;
+    const lnkGit = el("a", "btn-cite", "Historial Git ↗");
+    lnkGit.href = `https://github.com/crafter-research/congreso-pe/tree/main/2026-2031/${encodeURIComponent(payload.pl)}`;
+    lnkGit.target = "_blank";
+    lnkGit.rel = "noopener noreferrer";
     const lnkSpley = el("a", "btn-cite", "SPLey ↗");
     lnkSpley.href = payload.portal_url;
     lnkSpley.target = "_blank";
     lnkSpley.rel = "noopener noreferrer";
-    actions.append(btnPng, lnkMd, lnkSpley);
+    actions.append(btnPng, lnkMd, lnkGit, lnkSpley);
     head.append(actions);
     panel.append(head);
 

@@ -1,0 +1,85 @@
+name: congreso-mirror
+
+on:
+  workflow_run:
+    workflows: ["congreso-watch"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: congreso-mirror
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  LC_ALL: C.UTF-8
+  TZ: America/Lima
+
+jobs:
+  mirror:
+    name: Sync crafter-research/congreso-pe
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CONGRESO_MIRROR_TOKEN: ${{ secrets.CONGRESO_MIRROR_TOKEN }}
+    steps:
+      - name: Check mirror credentials
+        id: auth
+        run: |
+          if [ -z "$CONGRESO_MIRROR_TOKEN" ]; then
+            echo "::notice title=mirror token not configured::Set CONGRESO_MIRROR_TOKEN (GitHub App or scoped token for crafter-research/congreso-pe) to enable automated mirror pushes."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout leyes-pe main
+        if: steps.auth.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python 3.12
+        if: steps.auth.outputs.ready == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install poppler-utils and openssl
+        if: steps.auth.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils openssl
+
+      - name: Restore SPLey diff PDF cache
+        if: steps.auth.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/spley_diff_cache
+          key: spley-diff-cache-v1-${{ hashFiles('data/congreso_versions.json') }}
+          restore-keys: |
+            spley-diff-cache-v1-
+
+      - name: Clone congreso-pe mirror
+        if: steps.auth.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          git clone "https://x-access-token:${CONGRESO_MIRROR_TOKEN}@github.com/crafter-research/congreso-pe.git" /tmp/congreso-pe
+
+      - name: Incremental git backfill and push
+        if: steps.auth.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          python3 py/sync_congreso_repo.py backfill --target-dir /tmp/congreso-pe --max-bills 102 --cache-dir /tmp/spley_diff_cache --disable-ocr
+          cd /tmp/congreso-pe
+          git push origin main
+
+      - name: Sync hybrid Parent + Native Sub-issues
+        if: steps.auth.outputs.ready == 'true'
+        run: |
+          python3 py/sync_congreso_repo.py sync-issues --repo crafter-research/congreso-pe --lock-issues

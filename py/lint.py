@@ -2830,7 +2830,7 @@ COMMANDS = ("lint", "ref", "cite", "congreso", "tc", "schema")
 LEGACY_FLAGS = ("--file", "--stdin", "--spij-id")
 
 HELP = f"""\
-Agent-first, read-only CLI over the leyes-pe SPIJ index (85 laws, 11,029 articles) and the
+Agent-first, read-only CLI over the leyes-pe SPIJ index (85 laws, 11,032 articles) and the
 Congreso 2026-2031 collision monitor. Same engine as https://leyes-pe.crafter.ing/lint.
 
 Output is JSON whenever stdout is not a TTY; --json and --human force a mode.

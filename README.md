@@ -14,7 +14,7 @@ Verificación formal de legislación peruana en Lean 4 sobre MINJUSDH SPIJ, fall
 [![verify](https://github.com/crafter-research/leyes-pe/actions/workflows/verify.yml/badge.svg)](https://github.com/crafter-research/leyes-pe/actions/workflows/verify.yml)
 [![lean](https://img.shields.io/badge/lean_4.36-439_theorems-1b5e4a?style=flat-square&labelColor=141413)](lean-toolchain)
 [![controls](https://img.shields.io/badge/mutations-9_pos_%2B_14_neg-1b5e4a?style=flat-square&labelColor=141413)](py/mutate_test.py)
-[![spij](https://img.shields.io/badge/SPIJ-85_normas_%C2%B7_11029_arts-9a6324?style=flat-square&labelColor=141413)](data/manifest.json)
+[![spij](https://img.shields.io/badge/SPIJ-85_normas_%C2%B7_11032_arts-9a6324?style=flat-square&labelColor=141413)](data/manifest.json)
 [![scope](https://img.shields.io/badge/scope-what_lean_proves-141413?style=flat-square&labelColor=141413)](WHAT_LEAN_PROVES.md)
 [![license](https://img.shields.io/badge/license-MIT-141413?style=flat-square&labelColor=141413)](LICENSE)
 [![release](https://img.shields.io/badge/dataset-v0.5.0-141413?style=flat-square&labelColor=141413)](https://github.com/crafter-research/leyes-pe/releases/tag/v0.5.0)
@@ -27,10 +27,10 @@ Auditoría normativa reproducible de [Crafter Research](https://crafter.ing) en 
 
 ## Enlaces rápidos
 
-- **Observatorio:** [leyes-pe.crafter.ing](https://leyes-pe.crafter.ing) · [plano de 11,029 artículos](https://leyes-pe.crafter.ing/mapa) · [bóveda Markdown `/vault`](https://leyes-pe.crafter.ing/vault) · [Tribunal Constitucional `/tc`](https://leyes-pe.crafter.ing/tc) · [Congreso y Antes vs. Después `/congreso`](https://leyes-pe.crafter.ing/congreso) · [mapa Congreso](https://leyes-pe.crafter.ing/congreso/mapa) · [linter `/lint`](https://leyes-pe.crafter.ing/lint) · [changelog](https://leyes-pe.crafter.ing/changelog) · [RSS](https://leyes-pe.crafter.ing/congreso/feed.xml)
+- **Observatorio:** [leyes-pe.crafter.ing](https://leyes-pe.crafter.ing) · [plano de 11,032 artículos](https://leyes-pe.crafter.ing/mapa) · [bóveda Markdown `/vault`](https://leyes-pe.crafter.ing/vault) · [Tribunal Constitucional `/tc`](https://leyes-pe.crafter.ing/tc) · [Congreso y Antes vs. Después `/congreso`](https://leyes-pe.crafter.ing/congreso) · [mapa Congreso](https://leyes-pe.crafter.ing/congreso/mapa) · [linter `/lint`](https://leyes-pe.crafter.ing/lint) · [changelog](https://leyes-pe.crafter.ing/changelog) · [RSS](https://leyes-pe.crafter.ing/congreso/feed.xml)
 - **Archivo Git del Congreso (bot):** [crafter-research/congreso-pe](https://github.com/crafter-research/congreso-pe) (commits por versión oficial + suscripción en Issues)
 - **Para agentes (HTTP `text/markdown`):** [ontologia.md](https://leyes-pe.crafter.ing/ontologia.md) · [lexicon.md](https://leyes-pe.crafter.ing/lexicon.md) · [llms.txt](https://leyes-pe.crafter.ing/llms.txt) · manual [`SKILL.md`](skills/leyes-pe/SKILL.md)
-- **Datos abiertos ([Release v0.5.0](https://github.com/crafter-research/leyes-pe/releases/tag/v0.5.0)):** `leyes-pe-articulos.jsonl` (11,029 artículos del SPIJ listos para RAG y embeddings), `leyes-pe-congreso-2026.jsonl` (1,155 expedientes), `leyes-pe-hallazgos.jsonl`, `leyes-pe-obsidian-vault.zip` (243 notas de Obsidian: 85 normas enlazadas por las 2,817 remisiones probadas en Lean como `[[wikilinks]]`) y `SHA256SUMS.txt`
+- **Datos abiertos ([Release v0.5.0](https://github.com/crafter-research/leyes-pe/releases/tag/v0.5.0)):** `leyes-pe-articulos.jsonl` (11,032 artículos del SPIJ listos para RAG y embeddings), `leyes-pe-congreso-2026.jsonl` (1,155 expedientes), `leyes-pe-hallazgos.jsonl`, `leyes-pe-obsidian-vault.zip` (243 notas de Obsidian: 85 normas enlazadas por las 2,817 remisiones probadas en Lean como `[[wikilinks]]`) y `SHA256SUMS.txt`
 - **CI:** [`verify.yml`](https://github.com/crafter-research/leyes-pe/actions/workflows/verify.yml) compila Lean 4 y audita los 439 teoremas y las 1020 definiciones de `PeLaw` (0 `sorry`, 0 `native_decide`) en cada push
 
 ## Uso rápido (CLI y agentes)
@@ -60,7 +60,7 @@ curl -fsSL https://leyes-pe.crafter.ing/md/normas/con-1993.md
 | Métrica | Valor |
 | --- | --- |
 | Normas modeladas en Lean 4 | 85 (82 vigentes, 3 derogadas) |
-| Artículos modelados | 11,029 (10,388 vigentes, 641 derogados) |
+| Artículos modelados | 11,032 (10,391 vigentes, 641 derogados) |
 | Referencias cruzadas examinadas en catálogo (`data/refs.json`) | 2,848 (2,817 probadas vivas + 31 rotas: 20 confirmadas, 11 retenidas por `DL-635`; tasa confirmada 7.0 por 1,000; más 271 fuera de catálogo, 3,119 extraídas) |
 | Referencias cruzadas probadas vivas (`decide +kernel`) | 2,817 |
 | Inconsistencias certificadas con `Evidence` en Lean 4 | 122 |

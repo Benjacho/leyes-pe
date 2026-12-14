@@ -17,8 +17,9 @@ Key SPIJ HTML conventions handled explicitly:
    often quote articles of *other* laws inside Modificatorias; we parse them into a
    dedicated section so external quoted articles never pollute the law's article tree.
 5. Heading quirks: drop-cap split `A rtículo`, short dash designators only (`108-B`, never
-   `115- PROCESO`), Roman Título Preliminar articles up to `XX`, and `CONCORDANCIAS:` entries whose
-   parenthesis SPIJ never closed (they must not swallow the next article heading).
+   `115- PROCESO`), Roman Título Preliminar articles up to `XX` (a lowercase `l` typed for `I`, as in
+   `Artículo Vl.`, is read as `I`), and `CONCORDANCIAS:` entries whose parenthesis SPIJ never closed
+   (they must not swallow the next article heading).
 6. Italic-only articles (no roman-type version follows) stay omitted, except when the italic text is
    the replacement printed right after `cuyo texto es el siguiente` with no later superseding note,
    or the note suspends the article; article-level notes such as `(*) Derogado por ...` or
@@ -234,7 +235,9 @@ def normalize_art_num(m: re.Match) -> str | None:
     if m.groupdict().get("ordinal"):
         return ORDINALS_MAP.get(m.group("ordinal").upper())
     if m.group("roman"):
-        r = m.group("roman").upper()
+        # SPIJ types some Título Preliminar numerals with a lowercase `l` for `I` (`Artículo Vl.`, `Vll.`,
+        # `Vlll.` in the Código Procesal Penal, H682695); an uppercase `L` still fails the I..XX check.
+        r = m.group("roman").replace("l", "I").upper()
         if not ROMAN_VALID_RE.match(r):
             return None
         return f"TP-{r}"

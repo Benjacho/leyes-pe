@@ -11,7 +11,7 @@ Texto consolidado del Estado peruano, tomado del SPIJ (MINJUSDH) y congelado en 
 
 ## Cifras exactas
 - Normas: 85 (82 vigentes, 3 derogadas)
-- Artículos: 11,029 (10,388 vigentes, 641 derogados)
+- Artículos: 11,032 (10,391 vigentes, 641 derogados)
 - Remisiones probadas en Lean 4: 2,817
 - Hallazgos publicados: 93
 - Señales retenidas y excluidas: 43

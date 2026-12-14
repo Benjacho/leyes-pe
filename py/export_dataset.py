@@ -3,7 +3,7 @@
 
 Reads the audited artifacts in this repository and writes six ready-to-load files:
 
-  leyes-pe-articulos.jsonl      one row per SPIJ article (85 norms, 11 029 rows)
+  leyes-pe-articulos.jsonl      one row per SPIJ article (85 norms, 11 032 rows)
   leyes-pe-congreso-2026.jsonl  one row per 2026-2031 bicameral bill (1 155 rows)
   leyes-pe-hallazgos.jsonl      published SPIJ findings + Congress collisions
   leyes-pe-obsidian-vault.zip   Obsidian vault built by py/export_obsidian.py

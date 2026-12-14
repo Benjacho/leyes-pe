@@ -149,7 +149,7 @@ class TestCounts(unittest.TestCase):
     def test_stats_contract(self):
         s = stats()
         self.assertEqual(s["norms"], 85)
-        self.assertEqual(s["articles"], 11029)
+        self.assertEqual(s["articles"], 11032)
         self.assertEqual(s["ref_links"], 2817)
         self.assertEqual(s["findings"], 93)
         self.assertEqual(s["held"], 43)
@@ -161,13 +161,13 @@ class TestCounts(unittest.TestCase):
         total = 0
         for rel in note_paths("Normas/"):
             total += sum(1 for h in headings(vault_texts()[rel]) if ARTICLE_RE.match(f"## {h}"))
-        self.assertEqual(total, 11029)
+        self.assertEqual(total, 11032)
 
     def test_readme_has_exact_counts(self):
         readme = vault_texts()["README.md"]
         for fragment in (
             "Normas: 85",
-            "Artículos: 11,029",
+            "Artículos: 11,032",
             "Remisiones probadas en Lean 4: 2,817",
             "Hallazgos publicados: 93",
             "Señales retenidas y excluidas: 43",

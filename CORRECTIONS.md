@@ -4,6 +4,21 @@ Public ledger of modeling, citation, and data corrections applied across
 releases of `leyes-pe`. Every entry records what was wrong, how it was caught,
 and what regression test or kernel invariant prevents recurrence.
 
+## 2026-12-13 (post-`v0.5.0` Código Procesal Penal segmentation)
+
+1. **Three Título Preliminar articles merged into `TP-V` (`DL-957`, `H682695`):**
+   SPIJ prints the headings of Arts. VI, VII and VIII of the Título Preliminar
+   with a lowercase `l` in place of `I` (`Artículo Vl.`, `Vll.`, `Vlll.`).
+   `py/parse_spij.py` uppercased the numeral to `VL...`, rejected it as an
+   invalid Roman number and left the three articles inside the text of `TP-V`,
+   so the lint index and the open dataset had no entry for `TP-VI`, `TP-VII`
+   or `TP-VIII`. Caught by checking the coverage of the code in a downstream
+   index against the raw SPIJ HTML. `normalize_art_num` now reads a lowercase
+   `l` as `I`: `DL-957` goes from 595 to 598 articles (corpus 11,029 to 11,032;
+   in force 10,388 to 10,391) and no other norm changes. The 445 reference
+   endpoints that point into `DL-957` shift three positions in `PeLaw.Refs.*`
+   (still 2,817 live + 31 broken). Regression test: `py/test_parse_spij.py`.
+
 ## 2026-12-13 (`v0.4.0` post-release Ley MAPE verification)
 
 1. **`#06` (`PL_MAPE_3`, Art. 13.6 y 13.8 vs. Art. 17.8):** A second 2-family

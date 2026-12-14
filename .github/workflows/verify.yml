@@ -126,6 +126,9 @@ jobs:
             echo "::notice title=web drift check skipped::data/parsed is not tracked in git; run py/fetch_spij.py and py/parse_spij.py (or restore the spij-corpus cache) to enable it"
           fi
 
+      - name: SPIJ parser heading tests
+        run: python3 py/test_parse_spij.py
+
       - name: Congreso issue lifecycle tests
         run: python3 py/test_congreso_issues.py
 

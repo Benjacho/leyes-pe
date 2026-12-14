@@ -40,7 +40,7 @@
     "generated_at": "2026-12-10",
     "stats": {
       "laws": 85,
-      "articles": 11029,
+      "articles": 11032,
       "repealed": 641,
       "agencies": 10
     },
@@ -134,7 +134,7 @@
           "Código Procesal Penal",
           "Decreto Legislativo 957"
         ],
-        "a": "1-566,TP-I,TP-II,TP-III,TP-IV,TP-V,TP-IX,TP-X,68-A,119-A,201-A,221-A,230-A,261-A,268-A,268-B,287-A,292-A,312-A,313-A,341-A,473-A,476-A,481-A,521-A,521-B,521-C,523-A,523-B,544-A",
+        "a": "1-566,TP-I,TP-II,TP-III,TP-IV,TP-V,TP-VI,TP-VII,TP-VIII,TP-IX,TP-X,68-A,119-A,201-A,221-A,230-A,261-A,268-A,268-B,287-A,292-A,312-A,313-A,341-A,473-A,476-A,481-A,521-A,521-B,521-C,523-A,523-B,544-A",
         "r": "",
         "max_num": 566
       },

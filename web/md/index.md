@@ -6,7 +6,7 @@ tags: ["inicio"]
 
 # Inicio: bóveda legal del Perú
 
-Corpus SPIJ congelado el 2026-12-10: 85 normas, 11,029 artículos y 2,817 remisiones probadas en Lean 4.
+Corpus SPIJ congelado el 2026-12-10: 85 normas, 11,032 artículos y 2,817 remisiones probadas en Lean 4.
 
 ## Lectura primero
 - [Cómo usar esta bóveda](/md/readme.md)

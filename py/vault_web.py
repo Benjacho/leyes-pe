@@ -202,7 +202,7 @@ def render_ontologia_md(
 
     thms_total = axioms.get("theorems_audited", 439)
     laws_n = summary.get("laws_total", 85)
-    arts_n = summary.get("articles_total", 11029)
+    arts_n = summary.get("articles_total", 11032)
     live_refs = summary.get("refs_proved_live", 2817)
     tc_rulings = tc_stats.get("rulingsVerified", 12)
     tc_precs = tc_stats.get("precedentsCatalog", 57)

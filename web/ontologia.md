@@ -20,7 +20,7 @@ Especificación legible por agentes y humanos del modelo formal de legislación 
 | Nivel | Qué cubre en leyes-pe | Quién verifica |
 | --- | --- | --- |
 | L0 Procedencia oficial | Hashes SHA-256 de `85` normas SPIJ, `12` fallos `tc.gob.pe` y PDFs SPLey | Verificadores Python SHA-256 |
-| L1 Estructura y remisiones | `11,029` artículos y `2,817` remisiones probadas vivas + `31` rotas | Kernel Lean 4 (`PeLaw.Kernel`, `Refs`, `Faults`) |
+| L1 Estructura y remisiones | `11,032` artículos y `2,817` remisiones probadas vivas + `31` rotas | Kernel Lean 4 (`PeLaw.Kernel`, `Refs`, `Faults`) |
 | L2 Cantidades, fechas y quórum | Tramos UIT, calendario `YYYYMMDD` (`nextDay`) y quórum 5 de 7 | Kernel Lean 4 (`PeLaw.Logic`, `Hierarchy`, `TC`) |
 | L3 Reglas ejecutables | Jerarquía de 4 rangos, competencia territorial, expulsión total/parcial TC, no reviviscencia y precedentes | Kernel Lean 4 (`defeats`, `defeatsTC`, `liveAt`, `bindingAt`) |
 | L4 Juicio jurídico y textura abierta | Proporcionalidad, derogación tácita, doctrina no vinculante, ECI y ponderación de hechos | Fuera de alcance formal (solo humanos y cortes) |

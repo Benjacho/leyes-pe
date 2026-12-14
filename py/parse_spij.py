@@ -40,7 +40,7 @@ RAW_DIR = ROOT / "data" / "raw"
 PARSED_DIR = ROOT / "data" / "parsed"
 
 EDITORIAL_RE = re.compile(
-    r"^(?:\(\*+\)|\(\d+\)\s*(?:De\s+conformidad\s+con|Art[ií]culo\s+(?:modificad|sustituid|derogad|incorporad|adicionad)|(?:Este|El\s+presente)\s+art[ií]culo\s+(?:ser[áa]|fue|ha\s+sido|queda|qued[óo])\s+derogad|Derogad[oa]\s+por|Inciso\s+(?:modificad|sustituid|derogad|incorporad)|Numeral\s+(?:modificad|sustituid|derogad|incorporad)|P[aá]rrafo\s+(?:modificad|sustituid|derogad|incorporad)|T[ií]tulo\s+(?:modificad|sustituid)|Texto\s+seg[úu]n|Ver\s+)|CONCORDANCIAS?\s*(?::|NORMATIVA|AL\s+)?|Enlace\s+Web\s*:|JURISPRUDENCIA(?:\s+DE\s+LA\s+CORTE.*|\s+VINCULANTE.*)?$|SENTENCIAS\s+EN\s+CASACI[ÓO]N|PROCESOS\s+CONSTITUCIONALES$|NOTA\s+SPIJ|SEPARATA\s+ESPECIAL|\(SEPARATA\s+ESPECIAL\)|CAS\.\s+\d+)",
+    r"^(?:\(\*+\)|\(\d+\)\s*(?:De\s+conformidad\s+con|Art[ií]culo\s+(?:\d+(?:\s*-\s*[A-Z]{1,2})?\)?\s+)?(?:modificad|sustituid|derogad|incorporad|adicionad)|(?:Este|El\s+presente)\s+art[ií]culo\s+(?:ser[áa]|fue|ha\s+sido|queda|qued[óo])\s+derogad|Derogad[oa]\s+por|Inciso\s+(?:modificad|sustituid|derogad|incorporad)|Numeral\s+(?:modificad|sustituid|derogad|incorporad)|P[aá]rrafo\s+(?:modificad|sustituid|derogad|incorporad)|T[ií]tulo\s+(?:modificad|sustituid)|Texto\s+seg[úu]n|Ver\s+)|CONCORDANCIAS?\s*(?::|NORMATIVA|AL\s+)?|Enlace\s+Web\s*:|JURISPRUDENCIA(?:\s+DE\s+LA\s+CORTE.*|\s+VINCULANTE.*)?$|SENTENCIAS\s+EN\s+CASACI[ÓO]N|PROCESOS\s+CONSTITUCIONALES$|NOTA\s+SPIJ|SEPARATA\s+ESPECIAL|\(SEPARATA\s+ESPECIAL\)|CAS\.\s+\d+)",
     re.I,
 )
 
@@ -74,11 +74,12 @@ ART_WORD = r"A\s?rt[ií]culo"
 
 # Match Peruvian article headings (optional TUO footnote `(10)` and optional opening quote for SPIJ modified blocks).
 # A dash suffix is a short designator (`108-B`, `4-AB`, `16-1`), never the first word of the epigraph (`115- PROCESO`).
+# SPIJ also types the designator letter after a space (`Artículo 401 A.-` in the Código Penal, H1373649).
 ART_HDR_RE = re.compile(
     r'^(?:\(\d+\)\s*)?[“"«]?\s*' + ART_WORD + r'\s+'
     r'(?:(?P<ordinal>' + ORDINAL_ALT + r')\b|'
     r'(?P<roman>[IVXLCDM]+)|'
-    r'(?P<num>\d+(?:\s*-\s*(?:[A-Z]{1,2}|\d{1,3})(?![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])|\s*(?:°|º)?\s*(?:bis|ter|qu[aá]ter))?)|'
+    r'(?P<num>\d+(?:\s*-\s*(?:[A-Z]{1,2}|\d{1,3})(?![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])|\s+[A-Z](?=\s*\.-)|\s*(?:°|º)?\s*(?:bis|ter|qu[aá]ter))?)|'
     r'(?P<unico>[ÚU]nico))\s*'
     r'(?:[°ºo])?\s*(?:\.-|-|\.|(?:\s*:\s*)|(?=\s+[A-ZÁÉÍÓÚÑ])|$)',
     re.I,

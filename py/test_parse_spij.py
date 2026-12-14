@@ -45,5 +45,29 @@ class RomanHeadingTests(unittest.TestCase):
         self.assertEqual(ps.heading_num("Artículo 566 Ejecución de las penas.-"), "566")
 
 
+class LetterDesignationTests(unittest.TestCase):
+    def test_letter_after_a_space_is_part_of_the_designation(self) -> None:
+        """SPIJ H1373649 (Código Penal, arts. 201-452) prints article 401-A as `Artículo 401 A.-`."""
+        self.assertEqual(ps.heading_num("Artículo 401 A.- En todo caso, los donativos, dádivas o presentes"), "401-A")
+
+    def test_an_epigraph_is_not_a_designation(self) -> None:
+        cases = {
+            "Artículo 401. Enriquecimiento ilícito": "401",
+            "Artículo 12 Objeto de la Ley": "12",
+            "Artículo 5 A la entrada en vigencia": "5",
+            "Artículo 401-B.- Los bienes decomisados": "401-B",
+        }
+        for heading, expected in cases.items():
+            with self.subTest(heading=heading):
+                self.assertEqual(ps.heading_num(heading), expected)
+
+    def test_a_note_about_a_lettered_article_is_editorial(self) -> None:
+        """`(2) Artículo 303-A) modificado por ...` was read as the heading of article 303."""
+        note = "(2) Artículo 303-A) modificado por el Artículo 2 de la Ley N° 28950, publicada el 16 enero 2007, cuyo texto es el siguiente:"
+        self.assertTrue(ps.EDITORIAL_RE.match(note))
+        self.assertTrue(ps.MOD_FOLLOWS_RE.match(note))
+        self.assertFalse(ps.EDITORIAL_RE.match("Artículo 303.- Pena de expulsión"))
+
+
 if __name__ == "__main__":
     unittest.main()

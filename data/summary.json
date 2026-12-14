@@ -7,15 +7,15 @@
   "articles_in_force": 10391,
   "articles_repealed": 641,
   "refs_proved_live": 2817,
-  "findings_total": 122,
+  "findings_total": 120,
   "findings_by_family": {
-    "numbering": 38,
+    "numbering": 36,
     "outdated": 48,
     "reference": 31,
     "wording": 5
   },
   "findings_by_kind": {
-    "duplicateArt": 32,
+    "duplicateArt": 30,
     "missingArt": 17,
     "repealedArt": 9,
     "repealedLaw": 5,
@@ -25,7 +25,7 @@
   },
   "findings_by_law": {
     "DL-1440": 2,
-    "DL-295": 2,
+    "DL-295": 1,
     "DL-635": 37,
     "DL-654": 2,
     "DL-957": 1,
@@ -53,6 +53,6 @@
     "OR-PIURA-H1459435": 1,
     "OR-PIURA-H1459436": 1,
     "OR-UCAYALI-H1458887": 1,
-    "RM-010-93-JUS": 4
+    "RM-010-93-JUS": 3
   }
 }

@@ -9,7 +9,7 @@ origen: "auto"
 norma: "RM-010-93-JUS"
 articulo: "480"
 rama: "civil"
-teoremas: ["PeLaw.Faults.F02.fault_F_1aeb0b8cb7_ok", "PeLaw.Faults.F02.fault_F_1aeb0b8cb7_holds"]
+teoremas: ["PeLaw.Faults.F00.fault_F_1aeb0b8cb7_ok", "PeLaw.Faults.F00.fault_F_1aeb0b8cb7_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_1aeb0b8cb7"
 tags: ["hallazgo", "rama/civil", "familia/derogada"]
@@ -33,8 +33,8 @@ El art. 480 del TUO del Código Procesal Civil (R.M. N.° 010-93-JUS) remite al 
 - La remisión queda como texto y no se enlaza: no se pudo probar en Lean 4 contra el corpus (artículo inexistente o derogado en el SPIJ).
 
 ## Evidencia Lean
-- [PeLaw.Faults.F02.fault_F_1aeb0b8cb7_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L110)
-- [PeLaw.Faults.F02.fault_F_1aeb0b8cb7_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L111)
+- [PeLaw.Faults.F00.fault_F_1aeb0b8cb7_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L110)
+- [PeLaw.Faults.F00.fault_F_1aeb0b8cb7_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L111)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682685

@@ -1,8 +1,8 @@
 {
-  "theorems_audited": 439,
-  "theorems_verified": 439,
+  "theorems_audited": 435,
+  "theorems_verified": 435,
   "theorems_by_module": {
-    "PeLaw.Faults": 244,
+    "PeLaw.Faults": 240,
     "PeLaw.Hierarchy": 16,
     "PeLaw.HierarchyCases": 14,
     "PeLaw.Kernel": 5,
@@ -66,8 +66,8 @@
   "native_decide_used": false,
   "sorry_used": false,
   "environment_scan": {
-    "theorem_constants": 984,
-    "user_theorems": 439,
+    "theorem_constants": 978,
+    "user_theorems": 435,
     "unlocated_user_theorems": [],
     "module_mismatches": [],
     "forbidden_hits": [],
@@ -79,7 +79,7 @@
     "native_decide_used": false,
     "sorry_used": false,
     "declarations": {
-      "defn": 1020
+      "defn": 1018
     },
     "declaration_forbidden_hits": [],
     "declaration_axioms_used": [

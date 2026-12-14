@@ -9,7 +9,7 @@ origen: "auto"
 norma: "DL-295"
 articulo: "549"
 rama: "civil"
-teoremas: ["PeLaw.Faults.F01.fault_F_6fe3ed81eb_ok", "PeLaw.Faults.F01.fault_F_6fe3ed81eb_holds"]
+teoremas: ["PeLaw.Faults.F05.fault_F_6fe3ed81eb_ok", "PeLaw.Faults.F05.fault_F_6fe3ed81eb_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_6fe3ed81eb"
 tags: ["hallazgo", "rama/civil", "familia/derogada"]
@@ -37,8 +37,8 @@ Artículo derogado por el Literal b) de la Única Disposición Complementaria De
 - La remisión queda como texto y no se enlaza: no se pudo probar en Lean 4 contra el corpus (artículo inexistente o derogado en el SPIJ).
 
 ## Evidencia Lean
-- [PeLaw.Faults.F01.fault_F_6fe3ed81eb_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L109)
-- [PeLaw.Faults.F01.fault_F_6fe3ed81eb_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L110)
+- [PeLaw.Faults.F05.fault_F_6fe3ed81eb_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L104)
+- [PeLaw.Faults.F05.fault_F_6fe3ed81eb_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L105)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682684

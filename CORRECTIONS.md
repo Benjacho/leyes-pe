@@ -4,6 +4,27 @@ Public ledger of modeling, citation, and data corrections applied across
 releases of `leyes-pe`. Every entry records what was wrong, how it was caught,
 and what regression test or kernel invariant prevents recurrence.
 
+## 2026-12-14 (post-`v0.5.0` lettered-article segmentation)
+
+1. **Two articles read under the number of their neighbour (`DL-295`, `H682684`;
+   `RM-010-93-JUS`, `H682685`):** SPIJ types the designator letter of two
+   incorporated articles after a space instead of a dash (`Artículo 659 F.-` in
+   the Código Civil, `Artículo 647 A.-` in the TUO del Código Procesal Civil).
+   `ART_HDR_RE` in `py/parse_spij.py` accepted a suffix only after a dash, so
+   both were read as a second article `659` and a second article `647`. The
+   dataset had no `659-F` or `647-A`, and `py/checks.py` reported each pair as
+   a `duplicateArt` finding (`F_81ca1846bc`, `F_34261e22ba`) that the laws do
+   not have. Caught by a downstream index keyed by norm and article, where the
+   second row replaced the first. The heading pattern now takes a single
+   capital letter after a space as part of the designation when `.-` follows:
+   the two articles become `659-F` and `647-A`, both findings disappear
+   (122 to 120 automatic findings; 439 to 435 theorems) and the article totals
+   do not change. A numbered note that names the article it is about
+   (`(2) Artículo 303-A) modificado por ...`, in the second SPIJ document of
+   the Código Penal) is now read as an editorial note, not as the heading of
+   article 303. No other norm changes. Regression test:
+   `py/test_parse_spij.py`.
+
 ## 2026-12-13 (post-`v0.5.0` Código Procesal Penal segmentation)
 
 1. **Three Título Preliminar articles merged into `TP-V` (`DL-957`, `H682695`):**

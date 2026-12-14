@@ -56,7 +56,7 @@ class TestProjectedWebVault(unittest.TestCase):
         self.assertLess(len(self.raw_idx), 100 * 1024, "vault-index.json exceeds 100 KB budget")
         self.assertEqual(self.idx["v"], 1)
         self.assertEqual(self.idx["notes_count"], len(self.notes))
-        self.assertEqual(len(self.notes), 243)
+        self.assertEqual(len(self.notes), 241)
 
     def test_slugs_injective_lowercase_ascii_and_files_exist(self) -> None:
         seen: set[str] = set()

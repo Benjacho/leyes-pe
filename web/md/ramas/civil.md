@@ -2,14 +2,14 @@
 type: "rama"
 clave: "civil"
 normas: 5
-hallazgos: 21
+hallazgos: 19
 tags: ["rama-moc", "rama/civil"]
 ---
 
 # Civil, familia y procesal civil
 
 - **Normas:** 5
-- **Hallazgos publicados:** 21
+- **Hallazgos publicados:** 19
 - **Inicio:** [00 Inicio](/md/index.md)
 
 ## Normas
@@ -23,7 +23,6 @@ tags: ["rama-moc", "rama/civil"]
 - [Mención a una entidad reemplazada: PROMUDEH](/md/hallazgos/f_0465460c28.md)
 - [Remite al art. 326 de la misma norma, derogado](/md/hallazgos/f_1aeb0b8cb7.md)
 - [Mención a una entidad reemplazada: PROMUDEH](/md/hallazgos/f_31cf992a68.md)
-- [El art. 647 aparece 2 veces](/md/hallazgos/f_34261e22ba.md)
 - [Mención a una entidad reemplazada: PROMUDEH](/md/hallazgos/f_46cf660ca8.md)
 - [Mención a una entidad reemplazada: PROMUDEH](/md/hallazgos/f_4a05b85b46.md)
 - [Remite al art. 471 de la misma norma, derogado](/md/hallazgos/f_520f075c25.md)
@@ -31,7 +30,6 @@ tags: ["rama-moc", "rama/civil"]
 - [Mención a una entidad reemplazada: PROMUDEH](/md/hallazgos/f_6a110f3568.md)
 - [Remite al art. 580 de la misma norma, derogado](/md/hallazgos/f_6fe3ed81eb.md)
 - [Mención a una entidad reemplazada: PROMUDEH](/md/hallazgos/f_70047b6971.md)
-- [El art. 659 aparece 2 veces](/md/hallazgos/f_81ca1846bc.md)
 - [Mención a una entidad reemplazada: PROMUDEH](/md/hallazgos/f_844abd2dea.md)
 - [Mención a una entidad reemplazada: PROMUDEH](/md/hallazgos/f_9ac60404cc.md)
 - [Mención a una entidad reemplazada: PROMUDEH](/md/hallazgos/f_aa2d66b4c6.md)

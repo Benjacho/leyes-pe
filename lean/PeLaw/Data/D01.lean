@@ -689,7 +689,7 @@ def law_DL_295 : Law := {
     ⟨"659-C", Status.inForce, []⟩,
     ⟨"659-D", Status.inForce, []⟩,
     ⟨"659-E", Status.inForce, []⟩,
-    ⟨"659", Status.inForce, []⟩,
+    ⟨"659-F", Status.inForce, []⟩,
     ⟨"659-G", Status.inForce, []⟩,
     ⟨"659-H", Status.inForce, []⟩,
     ⟨"660", Status.inForce, []⟩,

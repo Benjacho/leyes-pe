@@ -9,7 +9,7 @@ origen: "auto"
 norma: "LEY-28611"
 articulo: "139"
 rama: "ambiental"
-teoremas: ["PeLaw.Faults.F02.fault_F_be8ad803ff_ok", "PeLaw.Faults.F02.fault_F_be8ad803ff_holds"]
+teoremas: ["PeLaw.Faults.F00.fault_F_be8ad803ff_ok", "PeLaw.Faults.F00.fault_F_be8ad803ff_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_be8ad803ff"
 tags: ["hallazgo", "rama/ambiental", "familia/entidad"]
@@ -31,8 +31,8 @@ El art. 139 de la Ley General del Ambiente (Ley N.° 28611) conserva la denomina
 > 139.1 El Consejo Nacional del Ambiente - CONAM, implementa, dentro del Sistema Nacional de…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F02.fault_F_be8ad803ff_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L85)
-- [PeLaw.Faults.F02.fault_F_be8ad803ff_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L86)
+- [PeLaw.Faults.F00.fault_F_be8ad803ff_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L85)
+- [PeLaw.Faults.F00.fault_F_be8ad803ff_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L86)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H901891

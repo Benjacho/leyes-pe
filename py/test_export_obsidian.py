@@ -95,7 +95,7 @@ class TestZipShape(unittest.TestCase):
 
     def test_folder_inventory(self):
         self.assertEqual(len(note_paths("Normas/")), 85)
-        self.assertEqual(len(note_paths("Hallazgos/")), 93)
+        self.assertEqual(len(note_paths("Hallazgos/")), 91)
         self.assertEqual(len(note_paths("Ramas/")), 15)
         self.assertEqual(len(note_paths("Congreso/Choques/")), 17)
         self.assertEqual(len(note_paths("Congreso/Proyectos/")), 16)
@@ -151,7 +151,7 @@ class TestCounts(unittest.TestCase):
         self.assertEqual(s["norms"], 85)
         self.assertEqual(s["articles"], 11032)
         self.assertEqual(s["ref_links"], 2817)
-        self.assertEqual(s["findings"], 93)
+        self.assertEqual(s["findings"], 91)
         self.assertEqual(s["held"], 43)
         self.assertEqual(s["collisions"], 17)
         self.assertEqual(s["bills"], 16)
@@ -169,7 +169,7 @@ class TestCounts(unittest.TestCase):
             "Normas: 85",
             "Artículos: 11,032",
             "Remisiones probadas en Lean 4: 2,817",
-            "Hallazgos publicados: 93",
+            "Hallazgos publicados: 91",
             "Señales retenidas y excluidas: 43",
             "Choques verificados del Congreso: 17",
             "Proyectos con lectura profunda: 16",
@@ -213,14 +213,14 @@ class TestHeadings(unittest.TestCase):
                     self.assertIn(f"## Artículo {token} ({k})\n", text, f"{lid}: missing suffix {k} for {token}")
                 self.assertNotIn(f"## Artículo {token} ({count + 1})\n", text)
 
-    def test_all_32_duplicate_groups_resolved(self):
+    def test_all_30_duplicate_groups_resolved(self):
         ctx = sources()
         groups = 0
         for lid, parsed in ctx["parsed"].items():
             counts = Counter(a["num"] for a in parsed["articles"])
             groups += sum(1 for c in counts.values() if c > 1)
             self.assertTrue(counts)
-        self.assertEqual(groups, 32)
+        self.assertEqual(groups, 30)
 
 
 class TestStatutoryText(unittest.TestCase):
@@ -375,7 +375,7 @@ class TestFindings(unittest.TestCase):
         ctx = sources()
         published = {e["id"] for e in ctx["entries"]}
         held = {e["id"] for e in ctx["held"]}
-        self.assertEqual(len(published), 93)
+        self.assertEqual(len(published), 91)
         self.assertEqual(len(held), 43)
         on_disk = {Path(rel).stem for rel in note_paths("Hallazgos/")}
         self.assertEqual(on_disk, published)

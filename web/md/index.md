@@ -68,8 +68,8 @@ Corpus SPIJ congelado el 2026-12-10: 85 normas, 11,032 artículos y 2,817 remisi
 - [Expediente 00559-2026-2031-CD](/md/congreso/proyectos/00559-2026-2031-cd.md): PROPOSICIÓN LEGISLATIVA QUE ESTABLECE LA RESPONSABILIDAD PENAL DE ADULTOS PARA ADOLESCENTES DE 14 A 17 AÑOS POR DELITOS GRAVES
 - [Expediente 00721-2026-2031-CD](/md/congreso/proyectos/00721-2026-2031-cd.md): PROPOSICIÓN LEGISLATIVA PARA GARANTIZAR LOS DERECHOS DE TRABAJADORES DE LAS EMPRESAS PRESTADORAS DE SERVICIOS DE AGUA POTABLE Y SANEAMIENTO PÚBLICAS DE ACCIONARIADO MUNICIPAL.
 
-## Hallazgos (93)
-Los 93 hallazgos publicados cuelgan de su rama en cada MOC de rama. Las 43 señales retenidas no forman parte de esta bóveda; ver [README](/md/readme.md).
+## Hallazgos (91)
+Los 91 hallazgos publicados cuelgan de su rama en cada MOC de rama. Las 43 señales retenidas no forman parte de esta bóveda; ver [README](/md/readme.md).
 
 ### Lectura jurídica verificada (14)
 - [El Reglamento eleva a 100 UIT el tope de multas coercitivas fijado en 10 UIT por la Ley 29733](/md/hallazgos/dr_016_2024_130_vs_29733_40.md)

@@ -2,119 +2,117 @@ import PeLaw.Kernel
 import PeLaw.Data.D00
 import PeLaw.Data.D01
 import PeLaw.Data.D02
-import PeLaw.Data.D03
 import PeLaw.Data.D04
-import PeLaw.Data.D05
 import PeLaw.Data.D06
+import PeLaw.Data.D07
 
 namespace PeLaw.Faults.F03
 open PeLaw
 open PeLaw.Data.D00
 open PeLaw.Data.D01
 open PeLaw.Data.D02
-open PeLaw.Data.D03
 open PeLaw.Data.D04
-open PeLaw.Data.D05
 open PeLaw.Data.D06
+open PeLaw.Data.D07
 
-/-- duplicateArt in DL-635 Art. 173: Duplicate article designation '173' (3 occurrences) in DL-635 -/
-def ev_F_18308d9dc3 : Evidence := Evidence.duplicateArt law_DL_635 "173"
-theorem fault_F_18308d9dc3_ok : ev_F_18308d9dc3.check = true := by decide +kernel
-theorem fault_F_18308d9dc3_holds : ev_F_18308d9dc3.Holds := Evidence.check_sound fault_F_18308d9dc3_ok
+/-- duplicateArt in DL-635 Art. 189-B: Duplicate article designation '189-B' (3 occurrences) in DL-635 -/
+def ev_F_5d4b03c12f : Evidence := Evidence.duplicateArt law_DL_635 "189-B"
+theorem fault_F_5d4b03c12f_ok : ev_F_5d4b03c12f.check = true := by decide +kernel
+theorem fault_F_5d4b03c12f_holds : ev_F_5d4b03c12f.Holds := Evidence.check_sound fault_F_5d4b03c12f_ok
 
-/-- duplicateArt in DL-635 Art. 216: Duplicate article designation '216' (2 occurrences) in DL-635 -/
-def ev_F_985a948cea : Evidence := Evidence.duplicateArt law_DL_635 "216"
-theorem fault_F_985a948cea_ok : ev_F_985a948cea.check = true := by decide +kernel
-theorem fault_F_985a948cea_holds : ev_F_985a948cea.Holds := Evidence.check_sound fault_F_985a948cea_ok
+/-- duplicateArt in DL-635 Art. 220: Duplicate article designation '220' (3 occurrences) in DL-635 -/
+def ev_F_bb90560ed3 : Evidence := Evidence.duplicateArt law_DL_635 "220"
+theorem fault_F_bb90560ed3_ok : ev_F_bb90560ed3.check = true := by decide +kernel
+theorem fault_F_bb90560ed3_holds : ev_F_bb90560ed3.Holds := Evidence.check_sound fault_F_bb90560ed3_ok
 
-/-- duplicateArt in DL-635 Art. 272: Duplicate article designation '272' (2 occurrences) in DL-635 -/
-def ev_F_6374675a3b : Evidence := Evidence.duplicateArt law_DL_635 "272"
-theorem fault_F_6374675a3b_ok : ev_F_6374675a3b.check = true := by decide +kernel
-theorem fault_F_6374675a3b_holds : ev_F_6374675a3b.Holds := Evidence.check_sound fault_F_6374675a3b_ok
+/-- duplicateArt in DL-635 Art. 296: Duplicate article designation '296' (3 occurrences) in DL-635 -/
+def ev_F_9540dce6ed : Evidence := Evidence.duplicateArt law_DL_635 "296"
+theorem fault_F_9540dce6ed_ok : ev_F_9540dce6ed.check = true := by decide +kernel
+theorem fault_F_9540dce6ed_holds : ev_F_9540dce6ed.Holds := Evidence.check_sound fault_F_9540dce6ed_ok
 
-/-- duplicateArt in DL-635 Art. 317: Duplicate article designation '317' (2 occurrences) in DL-635 -/
-def ev_F_b7ea2a214e : Evidence := Evidence.duplicateArt law_DL_635 "317"
-theorem fault_F_b7ea2a214e_ok : ev_F_b7ea2a214e.check = true := by decide +kernel
-theorem fault_F_b7ea2a214e_holds : ev_F_b7ea2a214e.Holds := Evidence.check_sound fault_F_b7ea2a214e_ok
+/-- duplicateArt in DL-635 Art. 319: Duplicate article designation '319' (3 occurrences) in DL-635 -/
+def ev_F_e668c60131 : Evidence := Evidence.duplicateArt law_DL_635 "319"
+theorem fault_F_e668c60131_ok : ev_F_e668c60131.check = true := by decide +kernel
+theorem fault_F_e668c60131_holds : ev_F_e668c60131.Holds := Evidence.check_sound fault_F_e668c60131_ok
 
-/-- duplicateArt in DL-635 Art. 75: Duplicate article designation '75' (4 occurrences) in DL-635 -/
-def ev_F_b3e7868ce6 : Evidence := Evidence.duplicateArt law_DL_635 "75"
-theorem fault_F_b3e7868ce6_ok : ev_F_b3e7868ce6.check = true := by decide +kernel
-theorem fault_F_b3e7868ce6_holds : ev_F_b3e7868ce6.Holds := Evidence.check_sound fault_F_b3e7868ce6_ok
+/-- duplicateArt in DL-635 Art. UNICO: Duplicate article designation 'UNICO' (2 occurrences) in DL-635 -/
+def ev_F_be3aa1009e : Evidence := Evidence.duplicateArt law_DL_635 "UNICO"
+theorem fault_F_be3aa1009e_ok : ev_F_be3aa1009e.check = true := by decide +kernel
+theorem fault_F_be3aa1009e_holds : ev_F_be3aa1009e.Holds := Evidence.check_sound fault_F_be3aa1009e_ok
 
-/-- skippedArt in DL-635 Art. 262: Skipped article number 263 between Art. 262 and Art. 264 in DL-635 -/
-def ev_F_5041d5e179 : Evidence := Evidence.skippedArt law_DL_635 309 310 "262" "264" "263"
-theorem fault_F_5041d5e179_ok : ev_F_5041d5e179.check = true := by decide +kernel
-theorem fault_F_5041d5e179_holds : ev_F_5041d5e179.Holds := Evidence.check_sound fault_F_5041d5e179_ok
+/-- skippedArt in DL-635 Art. 317: Skipped article number 318 between Art. 317 and Art. 319 in DL-635 -/
+def ev_F_fb9de31d6c : Evidence := Evidence.skippedArt law_DL_635 327 329 "317" "319" "318"
+theorem fault_F_fb9de31d6c_ok : ev_F_fb9de31d6c.check = true := by decide +kernel
+theorem fault_F_fb9de31d6c_holds : ev_F_fb9de31d6c.Holds := Evidence.check_sound fault_F_fb9de31d6c_ok
 
-/-- staleAgency in DL-1440 Art. 3: Obsolete institution 'Consejo Nacional de la Magistratura' cited in live Art. 3 of DL-1440. Reemplazado por la Junta Nacional de Justicia (Ley N.° 30904, 2019) -/
-def ev_F_0399a926c8 : Evidence := Evidence.staleAgency "o Nacional de Identificación y Estado Civil, " "Consejo Nacional de la Magistratura" ", Defensoría del Pueblo, Tribunal Constitucio" "o Nacional de Identificación y Estado Civil, Consejo Nacional de la Magistratura, Defensoría del Pueblo, Tribunal Constitucio" "2. Ministerio Público, Jurado Nacional de Elecciones, Oficina Nacional de Procesos Electorales, Registr" "nal y Contraloría General de la República." "2. Ministerio Público, Jurado Nacional de Elecciones, Oficina Nacional de Procesos Electorales, Registro Nacional de Identificación y Estado Civil, Consejo Nacional de la Magistratura, Defensoría del Pueblo, Tribunal Constitucional y Contraloría General de la República."
-theorem fault_F_0399a926c8_ok : ev_F_0399a926c8.check = true := by decide +kernel
-theorem fault_F_0399a926c8_holds : ev_F_0399a926c8.Holds := Evidence.check_sound fault_F_0399a926c8_ok
+/-- staleAgency in DS-021-2019-JUS Art. 29: Obsolete institution 'OSCE' cited in live Art. 29 of DS-021-2019-JUS. Reemplazado por el OECE bajo la Ley N.° 32069 (vigente desde 2025) -/
+def ev_F_634d8cca9a : Evidence := Evidence.staleAgency "Supervisor de las Contrataciones del Estado (" "OSCE" ")" "Supervisor de las Contrataciones del Estado (OSCE)" "Artículo 29.- Información que debe publicar el Organismo " "" "Artículo 29.- Información que debe publicar el Organismo Supervisor de las Contrataciones del Estado (OSCE)"
+theorem fault_F_634d8cca9a_ok : ev_F_634d8cca9a.check = true := by decide +kernel
+theorem fault_F_634d8cca9a_holds : ev_F_634d8cca9a.Holds := Evidence.check_sound fault_F_634d8cca9a_ok
 
-/-- staleAgency in LEY-26487 Art. 8: Obsolete institution 'Consejo Nacional de la Magistratura' cited in live Art. 8 of LEY-26487. Reemplazado por la Junta Nacional de Justicia (Ley N.° 30904, 2019) -/
-def ev_F_99fd4edb9b : Evidence := Evidence.staleAgency " de Procesos Electorales. Es nombrado por el " "Consejo Nacional de la Magistratura" " por un período renovable de cuatro (4) años " " de Procesos Electorales. Es nombrado por el Consejo Nacional de la Magistratura por un período renovable de cuatro (4) años " "Artículo 8.- El Jefe es la autoridad máxima de la Oficina Nacional" "y mediante concurso público. Está afecto a las mismas incompatibilidades previstas por los integrantes del Pleno del Jurado Nacional de Elecciones." "Artículo 8.- El Jefe es la autoridad máxima de la Oficina Nacional de Procesos Electorales. Es nombrado por el Consejo Nacional de la Magistratura por un período renovable de cuatro (4) años y mediante concurso público. Está afecto a las mismas incompatibilidades previstas por los integrantes del Pleno del Jurado Nacional de Elecciones."
-theorem fault_F_99fd4edb9b_ok : ev_F_99fd4edb9b.check = true := by decide +kernel
-theorem fault_F_99fd4edb9b_holds : ev_F_99fd4edb9b.Holds := Evidence.check_sound fault_F_99fd4edb9b_ok
+/-- staleAgency in LEY-26497 Art. 12: Obsolete institution 'Consejo Nacional de la Magistratura' cited in live Art. 12 of LEY-26497. Reemplazado por la Junta Nacional de Justicia (Ley N.° 30904, 2019) -/
+def ev_F_63f468a43b : Evidence := Evidence.staleAgency "ivil sólo puede ser removido por acuerdo del " "Consejo Nacional de la Magistratura" " y en virtud de la comisión de actos que, a s" "ivil sólo puede ser removido por acuerdo del Consejo Nacional de la Magistratura y en virtud de la comisión de actos que, a s" "Artículo 12.- El Jefe del Registro Nacional de Identificación y Estado C" "u juicio constituyan falta grave. Se considera falta grave a título enunciativo más no limitativo, la comisión de actos que comprometan la dignidad del cargo o la desmerezcan en el concepto público." "Artículo 12.- El Jefe del Registro Nacional de Identificación y Estado Civil sólo puede ser removido por acuerdo del Consejo Nacional de la Magistratura y en virtud de la comisión de actos que, a su juicio constituyan falta grave. Se considera falta grave a título enunciativo más no limitativo, la comisión de actos que comprometan la dignidad del cargo o la desmerezcan en el concepto público."
+theorem fault_F_63f468a43b_ok : ev_F_63f468a43b.check = true := by decide +kernel
+theorem fault_F_63f468a43b_holds : ev_F_63f468a43b.Holds := Evidence.check_sound fault_F_63f468a43b_ok
 
-/-- staleAgency in LEY-26702 Art. 54: Obsolete institution 'CONASEV' cited in live Art. 54 of LEY-26702. Renombrada Superintendencia del Mercado de Valores - SMV (Ley N.° 29782, 2011) -/
-def ev_F_7fe1be2335 : Evidence := Evidence.staleAgency "El Presidente de la " "CONASEV" ", el Superintendente, los trabajadores de amb" "El Presidente de la CONASEV, el Superintendente, los trabajadores de amb" "" "as instituciones, así como sus cónyuges, no pueden ser titulares de acciones de empresa alguna en los sistemas financiero o de seguros." "El Presidente de la CONASEV, el Superintendente, los trabajadores de ambas instituciones, así como sus cónyuges, no pueden ser titulares de acciones de empresa alguna en los sistemas financiero o de seguros."
-theorem fault_F_7fe1be2335_ok : ev_F_7fe1be2335.check = true := by decide +kernel
-theorem fault_F_7fe1be2335_holds : ev_F_7fe1be2335.Holds := Evidence.check_sound fault_F_7fe1be2335_ok
+/-- staleAgency in LEY-26859 Art. 113: Obsolete institution 'Consejo Nacional de la Magistratura' cited in live Art. 113 of LEY-26859. Reemplazado por la Junta Nacional de Justicia (Ley N.° 30904, 2019) -/
+def ev_F_d992f68230 : Evidence := Evidence.staleAgency "os miembros del Tribunal Constitucional, del " "Consejo Nacional de la Magistratura" ", del Poder Judicial, del Ministerio Público," "os miembros del Tribunal Constitucional, del Consejo Nacional de la Magistratura, del Poder Judicial, del Ministerio Público," "b) L" " de los organismos integrantes del Sistema Electoral y el Defensor del Pueblo;" "b) Los miembros del Tribunal Constitucional, del Consejo Nacional de la Magistratura, del Poder Judicial, del Ministerio Público, de los organismos integrantes del Sistema Electoral y el Defensor del Pueblo;"
+theorem fault_F_d992f68230_ok : ev_F_d992f68230.check = true := by decide +kernel
+theorem fault_F_d992f68230_holds : ev_F_d992f68230.Holds := Evidence.check_sound fault_F_d992f68230_ok
 
-/-- staleAgency in LEY-26887 Art. 262-I: Obsolete institution 'CONASEV' cited in live Art. 262-I of LEY-26887. Renombrada Superintendencia del Mercado de Valores - SMV (Ley N.° 29782, 2011) -/
-def ev_F_023abef32b : Evidence := Evidence.staleAgency " como en el Portal del Mercado de Valores de " "CONASEV" "." " como en el Portal del Mercado de Valores de CONASEV." "Dicha difusión deberá ser efectuada anualmente y durante el segundo trimestre de cada año en la página web de la sociedad y del fiduciario, así" "" "Dicha difusión deberá ser efectuada anualmente y durante el segundo trimestre de cada año en la página web de la sociedad y del fiduciario, así como en el Portal del Mercado de Valores de CONASEV."
-theorem fault_F_023abef32b_ok : ev_F_023abef32b.check = true := by decide +kernel
-theorem fault_F_023abef32b_holds : ev_F_023abef32b.Holds := Evidence.check_sound fault_F_023abef32b_ok
+/-- staleAgency in LEY-27287 Art. 260: Obsolete institution 'CONASEV' cited in live Art. 260 of LEY-27287. Renombrada Superintendencia del Mercado de Valores - SMV (Ley N.° 29782, 2011) -/
+def ev_F_1af6b3a1ee : Evidence := Evidence.staleAgency "egistro Público del Mercado de Valores de la " "CONASEV" ", se observará en cuanto a las condiciones pa" "egistro Público del Mercado de Valores de la CONASEV, se observará en cuanto a las condiciones pa" "Para los Certificados de Suscripción Preferente emitidos por sociedades cuyas Acciones u Obligaciones convertibles se encuentren inscritos en el R" "ra su emisión y negociación prefentemente la Ley del Mercado de Valores; mientras que para los Certificados de Suscripción Preferente emitidos por sociedades no inscritas en el mencionado Registro, se observará preferentemente para esos fines la Ley General de Sociedades." "Para los Certificados de Suscripción Preferente emitidos por sociedades cuyas Acciones u Obligaciones convertibles se encuentren inscritos en el Registro Público del Mercado de Valores de la CONASEV, se observará en cuanto a las condiciones para su emisión y negociación prefentemente la Ley del Mercado de Valores; mientras que para los Certificados de Suscripción Preferente emitidos por sociedades no inscritas en el mencionado Registro, se observará preferentemente para esos fines la Ley General de Sociedades."
+theorem fault_F_1af6b3a1ee_ok : ev_F_1af6b3a1ee.check = true := by decide +kernel
+theorem fault_F_1af6b3a1ee_holds : ev_F_1af6b3a1ee.Holds := Evidence.check_sound fault_F_1af6b3a1ee_ok
 
-/-- staleAgency in LEY-27287 Art. 279: Obsolete institution 'CONASEV' cited in live Art. 279 of LEY-27287. Renombrada Superintendencia del Mercado de Valores - SMV (Ley N.° 29782, 2011) -/
-def ev_F_e2107811df : Evidence := Evidence.staleAgency "2. " "CONASEV" ": Comisión Nacional Supervisora de Empresas y" "2. CONASEV: Comisión Nacional Supervisora de Empresas y" "" " Valores." "2. CONASEV: Comisión Nacional Supervisora de Empresas y Valores."
-theorem fault_F_e2107811df_ok : ev_F_e2107811df.check = true := by decide +kernel
-theorem fault_F_e2107811df_holds : ev_F_e2107811df.Holds := Evidence.check_sound fault_F_e2107811df_ok
+/-- staleAgency in LEY-27337 Art. 154: Obsolete institution 'PROMUDEH' cited in live Art. 154 of LEY-27337. Renombrado MIMDES (2002) y luego MIMP (2012) -/
+def ev_F_844abd2dea : Evidence := Evidence.staleAgency "La Policía Nacional coordina con " "PROMUDEH" " y con las instituciones de bienestar familia" "La Policía Nacional coordina con PROMUDEH y con las instituciones de bienestar familia" "" "r debidamente autorizadas por éste, la capacitación del personal que desempeñará las funciones propias de la Policía especializada." "La Policía Nacional coordina con PROMUDEH y con las instituciones de bienestar familiar debidamente autorizadas por éste, la capacitación del personal que desempeñará las funciones propias de la Policía especializada."
+theorem fault_F_844abd2dea_ok : ev_F_844abd2dea.check = true := by decide +kernel
+theorem fault_F_844abd2dea_holds : ev_F_844abd2dea.Holds := Evidence.check_sound fault_F_844abd2dea_ok
 
-/-- staleAgency in LEY-27337 Art. 31: Obsolete institution 'PROMUDEH' cited in live Art. 31 of LEY-27337. Renombrado MIMDES (2002) y luego MIMP (2012) -/
-def ev_F_9ac60404cc : Evidence := Evidence.staleAgency "ue desarrollan las instancias ejecutivas. El " "PROMUDEH" " coordinará con dichas entidades técnicas reg" "ue desarrollan las instancias ejecutivas. El PROMUDEH coordinará con dichas entidades técnicas reg" "Los gobiernos regionales y locales establecerán, dentro de sus respectivas jurisdicciones, entidades técnicas semejantes al Ente Rector del sistema, las que tendrán a su cargo la normatividad, los registros, la supervisión y la evaluación de las acciones q" "ionales y locales el cumplimiento de sus funciones." "Los gobiernos regionales y locales establecerán, dentro de sus respectivas jurisdicciones, entidades técnicas semejantes al Ente Rector del sistema, las que tendrán a su cargo la normatividad, los registros, la supervisión y la evaluación de las acciones que desarrollan las instancias ejecutivas. El PROMUDEH coordinará con dichas entidades técnicas regionales y locales el cumplimiento de sus funciones."
-theorem fault_F_9ac60404cc_ok : ev_F_9ac60404cc.check = true := by decide +kernel
-theorem fault_F_9ac60404cc_holds : ev_F_9ac60404cc.Holds := Evidence.check_sound fault_F_9ac60404cc_ok
+/-- staleAgency in LEY-27337 Art. 34: Obsolete institution 'PROMUDEH' cited in live Art. 34 of LEY-27337. Renombrado MIMDES (2002) y luego MIMP (2012) -/
+def ev_F_aad5b7c305 : Evidence := Evidence.staleAgency "ncia con la política nacional dictada por el " "PROMUDEH" "." "ncia con la política nacional dictada por el PROMUDEH." "Los planes, programas y acciones se desarrollarán teniendo en cuenta la situación social y cultural del niño y del adolescente, en concorda" "" "Los planes, programas y acciones se desarrollarán teniendo en cuenta la situación social y cultural del niño y del adolescente, en concordancia con la política nacional dictada por el PROMUDEH."
+theorem fault_F_aad5b7c305_ok : ev_F_aad5b7c305.check = true := by decide +kernel
+theorem fault_F_aad5b7c305_holds : ev_F_aad5b7c305.Holds := Evidence.check_sound fault_F_aad5b7c305_ok
 
-/-- staleAgency in LEY-27337 Art. 39: Obsolete institution 'PROMUDEH' cited in live Art. 39 of LEY-27337. Renombrado MIMDES (2002) y luego MIMP (2012) -/
-def ev_F_0465460c28 : Evidence := Evidence.staleAgency "s nacionales de asistencia especializada. El " "PROMUDEH" " convocará para la ejecución de estos program" "s nacionales de asistencia especializada. El PROMUDEH convocará para la ejecución de estos program" "El niño y el adolescente víctimas de la violencia armada y/o desplazados de su lugar de origen serán atendidos mediante programa" "as a organismos públicos y privados, tanto nacionales como internacionales, competentes en la materia." "El niño y el adolescente víctimas de la violencia armada y/o desplazados de su lugar de origen serán atendidos mediante programas nacionales de asistencia especializada. El PROMUDEH convocará para la ejecución de estos programas a organismos públicos y privados, tanto nacionales como internacionales, competentes en la materia."
-theorem fault_F_0465460c28_ok : ev_F_0465460c28.check = true := by decide +kernel
-theorem fault_F_0465460c28_holds : ev_F_0465460c28.Holds := Evidence.check_sound fault_F_0465460c28_ok
+/-- staleAgency in LEY-27337 Art. 58: Obsolete institution 'PROMUDEH' cited in live Art. 58 of LEY-27337. Renombrado MIMDES (2002) y luego MIMP (2012) -/
+def ev_F_31cf992a68 : Evidence := Evidence.staleAgency "El " "PROMUDEH" ", en coordinación con el Sector Trabajo y con" "El PROMUDEH, en coordinación con el Sector Trabajo y con" "" "sulta con los gremios laborales y empresariales, establecerá periódicamente una relación de trabajos y actividades peligrosas o nocivas para la salud física o moral de los adolescentes en las que no deberá ocupárseles." "El PROMUDEH, en coordinación con el Sector Trabajo y consulta con los gremios laborales y empresariales, establecerá periódicamente una relación de trabajos y actividades peligrosas o nocivas para la salud física o moral de los adolescentes en las que no deberá ocupárseles."
+theorem fault_F_31cf992a68_ok : ev_F_31cf992a68.check = true := by decide +kernel
+theorem fault_F_31cf992a68_holds : ev_F_31cf992a68.Holds := Evidence.check_sound fault_F_31cf992a68_ok
 
-/-- staleAgency in LEY-28611 Art. 28: Obsolete institution 'CONAM' cited in live Art. 28 of LEY-28611. Absorbido por el Ministerio del Ambiente - MINAM (D.L. N.° 1013, 2008) -/
-def ev_F_66b8dc3fe3 : Evidence := Evidence.staleAgency "nado por causas naturales o tecnológicas, el " "CONAM" ", en coordinación con el Instituto Nacional d" "nado por causas naturales o tecnológicas, el CONAM, en coordinación con el Instituto Nacional d" "En caso de ocurrencia de algún daño ambiental súbito y significativo ocasio" "e Defensa Civil y el Ministerio de Salud u otras entidades con competencia ambiental, debe declarar la Emergencia Ambiental y establecer planes especiales en el marco de esta Declaratoria. Por ley y su reglamento se regula el procedimiento y la declaratoria de dicha Emergencia." "En caso de ocurrencia de algún daño ambiental súbito y significativo ocasionado por causas naturales o tecnológicas, el CONAM, en coordinación con el Instituto Nacional de Defensa Civil y el Ministerio de Salud u otras entidades con competencia ambiental, debe declarar la Emergencia Ambiental y establecer planes especiales en el marco de esta Declaratoria. Por ley y su reglamento se regula el procedimiento y la declaratoria de dicha Emergencia."
-theorem fault_F_66b8dc3fe3_ok : ev_F_66b8dc3fe3.check = true := by decide +kernel
-theorem fault_F_66b8dc3fe3_holds : ev_F_66b8dc3fe3.Holds := Evidence.check_sound fault_F_66b8dc3fe3_ok
+/-- staleAgency in LEY-28611 Art. 33: Obsolete institution 'CONAM' cited in live Art. 33 of LEY-28611. Absorbido por el Ministerio del Ambiente - MINAM (D.L. N.° 1013, 2008) -/
+def ev_F_d84c4c0a5d : Evidence := Evidence.staleAgency "D. CONSEJO DIRECTIVO N° 004-2007-" "CONAM" "-CD (Aprueban propuesta de Límites Máximos Pe" "D. CONSEJO DIRECTIVO N° 004-2007-CONAM-CD (Aprueban propuesta de Límites Máximos Pe" "" "rmisibles (LMP) de Emisiones Gaseosas y Partículas del Subsector Electricidad)" "D. CONSEJO DIRECTIVO N° 004-2007-CONAM-CD (Aprueban propuesta de Límites Máximos Permisibles (LMP) de Emisiones Gaseosas y Partículas del Subsector Electricidad)"
+theorem fault_F_d84c4c0a5d_ok : ev_F_d84c4c0a5d.check = true := by decide +kernel
+theorem fault_F_d84c4c0a5d_holds : ev_F_d84c4c0a5d.Holds := Evidence.check_sound fault_F_d84c4c0a5d_ok
 
-/-- missingArt in DL-635 Art. 203: Cites Art. 204 of DL-635, which does not exist in DL-635 -/
-def ev_F_19023d87c4 : Evidence := Evidence.missingArt law_DL_635 "204" "" "Artículo 204, inc 4:\nDICE:\n4. Se trata de bienes del Estado o destinados a servicios públicos" " o de comunidades campesinas nativas." "Artículo 204, inc 4:\nDICE:\n4. Se trata de bienes del Estado o destinados a servicios públicos o de comunidades campesinas nativas."
-theorem fault_F_19023d87c4_ok : ev_F_19023d87c4.check = true := by decide +kernel
-theorem fault_F_19023d87c4_holds : ev_F_19023d87c4.Holds := Evidence.check_sound fault_F_19023d87c4_ok
+/-- missingArt in DL-635 Art. 319: Cites Art. 313 of DL-635, which does not exist in DL-635 -/
+def ev_F_ca0d579076 : Evidence := Evidence.missingArt law_DL_635 "313" "6.- Privativa de libertad no menor de veinte años, si como efecto de " "la comisión de los hechos contenidos en el artículo 313 se producen lesiones graves o muerte, siempre que el agente haya podido preveer" " estos resultados." "6.- Privativa de libertad no menor de veinte años, si como efecto de la comisión de los hechos contenidos en el artículo 313 se producen lesiones graves o muerte, siempre que el agente haya podido preveer estos resultados."
+theorem fault_F_ca0d579076_ok : ev_F_ca0d579076.check = true := by decide +kernel
+theorem fault_F_ca0d579076_holds : ev_F_ca0d579076.Holds := Evidence.check_sound fault_F_ca0d579076_ok
 
-/-- missingArt in DS-021-2019-JUS Art. 4: Cites Art. 377 of DL-635, which does not exist in DL-635 -/
-def ev_F_ab69560dee : Evidence := Evidence.missingArt law_DL_635 "377" "Los funcionarios o servidores públicos que incumplieran con las disposiciones a que se refiere esta Ley serán sancionados por la comisión de una falta grave, pudiendo ser incluso denunciados penalmente por la comisión de delito de Abuso " "de Autoridad a que hace referencia el artículo 377 del Código Penal.\nEl cumplimiento de esta disposición no podrá dar lugar a" " represalias contra los funcionarios responsables de entregar la información solicitada." "Los funcionarios o servidores públicos que incumplieran con las disposiciones a que se refiere esta Ley serán sancionados por la comisión de una falta grave, pudiendo ser incluso denunciados penalmente por la comisión de delito de Abuso de Autoridad a que hace referencia el artículo 377 del Código Penal.\nEl cumplimiento de esta disposición no podrá dar lugar a represalias contra los funcionarios responsables de entregar la información solicitada."
-theorem fault_F_ab69560dee_ok : ev_F_ab69560dee.check = true := by decide +kernel
-theorem fault_F_ab69560dee_holds : ev_F_ab69560dee.Holds := Evidence.check_sound fault_F_ab69560dee_ok
+/-- missingArt in LEY-26702 Art. 351: Cites Art. 378 of DL-635, which does not exist in DL-635 -/
+def ev_F_61718a2a87 : Evidence := Evidence.missingArt law_DL_635 "378" "Quien desatienda el requerimiento a que se refiere el párrafo anterior, queda incurso en el delito de abuso de " "autoridad previsto en el primer párrafo del artículo 378 del Código Penal.\nAdicionalmente, el Superintendente formulará la denuncia" " que corresponda, con el objeto de que se promueva acción penal contra los infractores, proceso en el cual la Superintendencia será considerada como agraviada. Le corresponde, por tanto, constituirse como parte civil y ofrecer las pruebas necesarias para esclarecer el delito." "Quien desatienda el requerimiento a que se refiere el párrafo anterior, queda incurso en el delito de abuso de autoridad previsto en el primer párrafo del artículo 378 del Código Penal.\nAdicionalmente, el Superintendente formulará la denuncia que corresponda, con el objeto de que se promueva acción penal contra los infractores, proceso en el cual la Superintendencia será considerada como agraviada. Le corresponde, por tanto, constituirse como parte civil y ofrecer las pruebas necesarias para esclarecer el delito."
+theorem fault_F_61718a2a87_ok : ev_F_61718a2a87.check = true := by decide +kernel
+theorem fault_F_61718a2a87_holds : ev_F_61718a2a87.Holds := Evidence.check_sound fault_F_61718a2a87_ok
 
-/-- missingArt in LEY-27287 Art. 255: Cites Art. 285 of LEY-27287, which does not exist in LEY-27287 -/
-def ev_F_0896fed234 : Evidence := Evidence.missingArt law_LEY_27287 "285" "representar derechos o índices referidos a otros valores mobiliarios e instrumentos financieros, o la combinación de los derechos antes señalados o los que la ley permita " "y/o los que las autoridades señaladas en el Artículo 285 determinen y autoricen.\n255.6 Los valores mobiliarios constituyen títulos ejecutivos" " conforme a la ley procesal, sin que se requiera de su protesto para el ejercicio de las acciones derivadas de ellos." "representar derechos o índices referidos a otros valores mobiliarios e instrumentos financieros, o la combinación de los derechos antes señalados o los que la ley permita y/o los que las autoridades señaladas en el Artículo 285 determinen y autoricen.\n255.6 Los valores mobiliarios constituyen títulos ejecutivos conforme a la ley procesal, sin que se requiera de su protesto para el ejercicio de las acciones derivadas de ellos."
-theorem fault_F_0896fed234_ok : ev_F_0896fed234.check = true := by decide +kernel
-theorem fault_F_0896fed234_holds : ev_F_0896fed234.Holds := Evidence.check_sound fault_F_0896fed234_ok
+/-- missingArt in LEY-32069 Art. 100: Cites Art. 252 of DS-006-2026-JUS, which does not exist in DS-006-2026-JUS -/
+def ev_F_9d9d0b078b : Evidence := Evidence.missingArt law_DS_006_2026_JUS "252" "100.3. Las infracciones establecidas en el presente artículo prescriben, a los cuatro años de cometidas, " "en concordancia con lo establecido en el artículo 252 del Texto Único Ordenado de la Ley 27444, Ley del Procedimiento Administrativo" " General, aprobado mediante Decreto Supremo 004-2019-JUS." "100.3. Las infracciones establecidas en el presente artículo prescriben, a los cuatro años de cometidas, en concordancia con lo establecido en el artículo 252 del Texto Único Ordenado de la Ley 27444, Ley del Procedimiento Administrativo General, aprobado mediante Decreto Supremo 004-2019-JUS."
+theorem fault_F_9d9d0b078b_ok : ev_F_9d9d0b078b.check = true := by decide +kernel
+theorem fault_F_9d9d0b078b_holds : ev_F_9d9d0b078b.Holds := Evidence.check_sound fault_F_9d9d0b078b_ok
 
-/-- repealedArt in DS-055-99-EF Art. 35: Relative 'el artículo anterior' points to Art. 34-A of DS-055-99-EF, which is repealed -/
-def ev_F_c88be6a955 : Evidence := Evidence.repealedArt law_DS_055_99_EF 36 "34-A" "" "El saldo a favor establecido en el artículo anterior se deducirá del Impuesto Bruto, si" " lo hubiere, de cargo del mismo sujeto. De no ser posible esa deducción en el período por no existir operaciones gravadas o ser éstas insuficientes para absorber dicho saldo, el exportador podrá compensarlo automáticamente con la deuda tributaria por pagos a cuenta y de regularización del Impuesto a la Renta." "El saldo a favor establecido en el artículo anterior se deducirá del Impuesto Bruto, si lo hubiere, de cargo del mismo sujeto. De no ser posible esa deducción en el período por no existir operaciones gravadas o ser éstas insuficientes para absorber dicho saldo, el exportador podrá compensarlo automáticamente con la deuda tributaria por pagos a cuenta y de regularización del Impuesto a la Renta."
-theorem fault_F_c88be6a955_ok : ev_F_c88be6a955.check = true := by decide +kernel
-theorem fault_F_c88be6a955_holds : ev_F_c88be6a955.Holds := Evidence.check_sound fault_F_c88be6a955_ok
+/-- repealedArt in LEY-26702 Art. 333: Cites Art. 332 of LEY-26702, which is repealed in SPIJ -/
+def ev_F_00b09383d7 : Evidence := Evidence.repealedArt law_LEY_26702 338 "332" "Artículo " "333.- EXCEPCION A LOS PLAZOS INDICADOS EN EL ARTICULO 332.\nNo están incluidos en los plazos referidos en el artículo anterior, aquellos" " casos regulados por leyes específicas nacionales o convenios internacionales, los que así se estipule en la respectiva póliza tales como las indemnizaciones por siniestros ocasionados exclusivamente por robo o hurto de automóviles, aquellos donde se haya iniciado un proceso arbitral, y aquellos donde se haya iniciado un proceso judicial en que no sea parte la compañía de seguros." "Artículo 333.- EXCEPCION A LOS PLAZOS INDICADOS EN EL ARTICULO 332.\nNo están incluidos en los plazos referidos en el artículo anterior, aquellos casos regulados por leyes específicas nacionales o convenios internacionales, los que así se estipule en la respectiva póliza tales como las indemnizaciones por siniestros ocasionados exclusivamente por robo o hurto de automóviles, aquellos donde se haya iniciado un proceso arbitral, y aquellos donde se haya iniciado un proceso judicial en que no sea parte la compañía de seguros."
+theorem fault_F_00b09383d7_ok : ev_F_00b09383d7.check = true := by decide +kernel
+theorem fault_F_00b09383d7_holds : ev_F_00b09383d7.Holds := Evidence.check_sound fault_F_00b09383d7_ok
 
-/-- repealedArt in RM-010-93-JUS Art. 491: Cites Art. 471 of RM-010-93-JUS, which is repealed in SPIJ -/
-def ev_F_520f075c25 : Evidence := Evidence.repealedArt law_RM_010_93_JUS 482 "471" "9. Veinte días para la realización de la audiencia de " "pruebas, conforme al segundo párrafo del Artículo 471.\n10. Cinco días para la realización de las audiencias especial y complementaria," " de ser el caso." "9. Veinte días para la realización de la audiencia de pruebas, conforme al segundo párrafo del Artículo 471.\n10. Cinco días para la realización de las audiencias especial y complementaria, de ser el caso."
-theorem fault_F_520f075c25_ok : ev_F_520f075c25.check = true := by decide +kernel
-theorem fault_F_520f075c25_holds : ev_F_520f075c25.Holds := Evidence.check_sound fault_F_520f075c25_ok
+/-- repealedLaw in DS-115-2025-PCM Art. 3: In-force article cites TUO anterior de la Ley Nº 27444 (D.S. Nº 004-2019-JUS, derogado) (repealed by DS-006-2026-JUS) -/
+def ev_F_8c8f33f534 : Evidence := Evidence.repealedLaw law_DS_004_2019_JUS "a) Las entidades de la Administración Pública establecidas en el artículo I del Título Preliminar del Texto Único Ordenado de la Ley Nº 27444, Ley del Procedimiento " "Administrativo General, aprobado mediante Decreto Supremo Nº 004-2019-JUS, o norma que lo sustituya." "" "a) Las entidades de la Administración Pública establecidas en el artículo I del Título Preliminar del Texto Único Ordenado de la Ley Nº 27444, Ley del Procedimiento Administrativo General, aprobado mediante Decreto Supremo Nº 004-2019-JUS, o norma que lo sustituya."
+theorem fault_F_8c8f33f534_ok : ev_F_8c8f33f534.check = true := by decide +kernel
+theorem fault_F_8c8f33f534_holds : ev_F_8c8f33f534.Holds := Evidence.check_sound fault_F_8c8f33f534_ok
 
-/-- unbalancedDelims in DS-133-2013-EF Art. 33: Unbalanced parentheses in Art. 33 of DS-133-2013-EF -/
-def ev_F_3cf4340947 : Evidence := Evidence.unbalancedDelims "(El segundo párrafo fue derogado por el Artículo 14 del Decreto Legislativo Nº 953, publicado el 5 de febrero de 2004."
-theorem fault_F_3cf4340947_ok : ev_F_3cf4340947.check = true := by decide +kernel
-theorem fault_F_3cf4340947_holds : ev_F_3cf4340947.Holds := Evidence.check_sound fault_F_3cf4340947_ok
+/-- unbalancedDelims in LEY-27785 Art. 17: Unbalanced parentheses in Art. 17 of LEY-27785 -/
+def ev_F_76249472fc : Evidence := Evidence.unbalancedDelims "R. N° 391-2008-CG(Aprueban Modelo de Categorización de Entidades para establecer niveles remunerativos de Jefes de los Órganos de Control Institucional de las Entidades bajo el"
+theorem fault_F_76249472fc_ok : ev_F_76249472fc.check = true := by decide +kernel
+theorem fault_F_76249472fc_holds : ev_F_76249472fc.Holds := Evidence.check_sound fault_F_76249472fc_ok
 
 end PeLaw.Faults.F03

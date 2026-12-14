@@ -9,7 +9,7 @@ origen: "auto"
 norma: "DL-957"
 articulo: "167"
 rama: "penal"
-teoremas: ["PeLaw.Faults.F04.fault_F_ad40c3b2c5_ok", "PeLaw.Faults.F04.fault_F_ad40c3b2c5_holds"]
+teoremas: ["PeLaw.Faults.F02.fault_F_ad40c3b2c5_ok", "PeLaw.Faults.F02.fault_F_ad40c3b2c5_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_ad40c3b2c5"
 tags: ["hallazgo", "rama/penal", "familia/entidad"]
@@ -30,8 +30,8 @@ El art. 167 del Nuevo Código Procesal Penal (D.L. N.° 957) conserva la denomin
 > …e la Nación, Fiscales Supremos, miembros del Consejo Nacional de la Magistratura, Jurado Nacional de Elecciones y del Consejo…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F04.fault_F_ad40c3b2c5_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L50)
-- [PeLaw.Faults.F04.fault_F_ad40c3b2c5_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L51)
+- [PeLaw.Faults.F02.fault_F_ad40c3b2c5_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L50)
+- [PeLaw.Faults.F02.fault_F_ad40c3b2c5_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L51)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682695

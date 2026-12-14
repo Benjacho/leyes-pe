@@ -4,14 +4,14 @@ id: "ontologia"
 title: "Ontología normativa de leyes-pe"
 release: "v0.5.0"
 snapshot: "2026-12-10"
-theorems_verified: 439
+theorems_verified: 435
 license: "MIT"
 canonical_url: "https://leyes-pe.crafter.ing/ontologia.md"
 ---
 
 # Ontología normativa de leyes-pe
 
-Especificación legible por agentes y humanos del modelo formal de legislación peruana verificado en Lean 4.36.0 (`439` teoremas auditados, `0 sorry`, `0 native_decide`, cero Mathlib). Complemento directo de [lexicon.md](/md/lexicon.md).
+Especificación legible por agentes y humanos del modelo formal de legislación peruana verificado en Lean 4.36.0 (`435` teoremas auditados, `0 sorry`, `0 native_decide`, cero Mathlib). Complemento directo de [lexicon.md](/md/lexicon.md).
 
 > Aviso epistémico: esta ontología fija hechos estructurales, temporales, aritméticos y de vigencia probables en máquina. No elimina la interpretación política ni judicial (nivel L4), reservada por la Constitución al Parlamento y a los tribunales.
 

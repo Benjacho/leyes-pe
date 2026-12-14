@@ -200,7 +200,7 @@ def render_ontologia_md(
     def ref_lex(label: str) -> str:
         return f"[[Lexicon|{label}]]" if for_vault else f"[{label}](/lexicon.md)"
 
-    thms_total = axioms.get("theorems_audited", 439)
+    thms_total = axioms.get("theorems_audited", 435)
     laws_n = summary.get("laws_total", 85)
     arts_n = summary.get("articles_total", 11032)
     live_refs = summary.get("refs_proved_live", 2817)

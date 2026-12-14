@@ -9,7 +9,7 @@ origen: "auto"
 norma: "LEY-26497"
 articulo: "14"
 rama: "electoral"
-teoremas: ["PeLaw.Faults.F00.fault_F_ffde178de2_ok", "PeLaw.Faults.F00.fault_F_ffde178de2_holds"]
+teoremas: ["PeLaw.Faults.F04.fault_F_ffde178de2_ok", "PeLaw.Faults.F04.fault_F_ffde178de2_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_ffde178de2"
 tags: ["hallazgo", "rama/electoral", "familia/entidad"]
@@ -30,8 +30,8 @@ El art. 14 de la Ley Orgánica del RENIEC (Ley N.° 26497) conserva la denominac
 > Artículo 14.- Corresponde al Consejo Nacional de la Magistratura declarar la vacancia del cargo de Jefe del R…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F00.fault_F_ffde178de2_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L60)
-- [PeLaw.Faults.F00.fault_F_ffde178de2_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L61)
+- [PeLaw.Faults.F04.fault_F_ffde178de2_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L53)
+- [PeLaw.Faults.F04.fault_F_ffde178de2_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L54)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H767677

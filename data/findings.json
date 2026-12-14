@@ -1,19 +1,5 @@
 [
   {
-    "id": "F_81ca1846bc",
-    "family": "numbering",
-    "kind": "duplicateArt",
-    "how": "proved",
-    "src_law": "DL-295",
-    "src_art": "659",
-    "dst_law": "DL-295",
-    "dst_art": "659",
-    "quote": "Artículo 659 appears 2 times",
-    "quote_pos": 0,
-    "art_text": "",
-    "reason": "Duplicate article designation '659' (2 occurrences) in DL-295"
-  },
-  {
     "id": "F_34f502fbd1",
     "family": "numbering",
     "kind": "duplicateArt",
@@ -432,20 +418,6 @@
     "quote_pos": 0,
     "art_text": "",
     "reason": "Duplicate article designation '2' (2 occurrences) in OR-PIURA-H1459436"
-  },
-  {
-    "id": "F_34261e22ba",
-    "family": "numbering",
-    "kind": "duplicateArt",
-    "how": "proved",
-    "src_law": "RM-010-93-JUS",
-    "src_art": "647",
-    "dst_law": "RM-010-93-JUS",
-    "dst_art": "647",
-    "quote": "Artículo 647 appears 2 times",
-    "quote_pos": 0,
-    "art_text": "",
-    "reason": "Duplicate article designation '647' (2 occurrences) in RM-010-93-JUS"
   },
   {
     "id": "F_e9649ec6ac",

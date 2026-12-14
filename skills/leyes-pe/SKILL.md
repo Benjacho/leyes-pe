@@ -92,12 +92,12 @@ leyes-pe congreso --ley CON-1993 --sev alta | jq '.findings[] | {id, title, law:
 
 ## Reading the Markdown vault over HTTP
 
-All 243 vault notes (85 SPIJ norms verbatim, 13 TC rulings, 17 Congress collisions, 93 findings, 15 branches, plus `ontologia.md` and `lexicon.md`) are served directly as `text/markdown; charset=utf-8` with lowercase ASCII slugs and standard Markdown links:
+All 241 vault notes (85 SPIJ norms verbatim, 13 TC rulings, 17 Congress collisions, 91 findings, 15 branches, plus `ontologia.md` and `lexicon.md`) are served directly as `text/markdown; charset=utf-8` with lowercase ASCII slugs and standard Markdown links:
 
 ```bash
 curl -fsSL https://leyes-pe.crafter.ing/ontologia.md          # Formal Lean 4 ontology (L0-L4, Kelsen tiers, TC quorum)
 curl -fsSL https://leyes-pe.crafter.ing/lexicon.md            # 24 Peruvian legal terms anchored to SPIJ articles
-curl -fsSL https://leyes-pe.crafter.ing/md/index.md           # Full index of 243 notes
+curl -fsSL https://leyes-pe.crafter.ing/md/index.md           # Full index of 241 notes
 curl -fsSL https://leyes-pe.crafter.ing/md/normas/ley-32069.md
 curl -fsSL https://leyes-pe.crafter.ing/md/congreso/diffs/00040-2026-2031-s.md  # Deterministic Antes vs. Después diff
 ```

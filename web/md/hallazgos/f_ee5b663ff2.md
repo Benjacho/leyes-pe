@@ -9,7 +9,7 @@ origen: "auto"
 norma: "LEY-27287"
 articulo: "245"
 rama: "empresarial"
-teoremas: ["PeLaw.Faults.F04.fault_F_ee5b663ff2_ok", "PeLaw.Faults.F04.fault_F_ee5b663ff2_holds"]
+teoremas: ["PeLaw.Faults.F02.fault_F_ee5b663ff2_ok", "PeLaw.Faults.F02.fault_F_ee5b663ff2_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_ee5b663ff2"
 tags: ["hallazgo", "rama/empresarial", "familia/entidad"]
@@ -31,8 +31,8 @@ El art. 245 de la Ley de Títulos Valores (Ley N.° 27287) conserva la denominac
 > …fiere, operará mediante anotación en cuenta. CONASEV queda facultada para expedir las disposicion…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F04.fault_F_ee5b663ff2_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L65)
-- [PeLaw.Faults.F04.fault_F_ee5b663ff2_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F04.lean#L66)
+- [PeLaw.Faults.F02.fault_F_ee5b663ff2_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L65)
+- [PeLaw.Faults.F02.fault_F_ee5b663ff2_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L66)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H792056

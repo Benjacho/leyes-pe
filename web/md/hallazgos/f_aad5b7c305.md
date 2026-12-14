@@ -9,7 +9,7 @@ origen: "auto"
 norma: "LEY-27337"
 articulo: "34"
 rama: "civil"
-teoremas: ["PeLaw.Faults.F05.fault_F_aad5b7c305_ok", "PeLaw.Faults.F05.fault_F_aad5b7c305_holds"]
+teoremas: ["PeLaw.Faults.F03.fault_F_aad5b7c305_ok", "PeLaw.Faults.F03.fault_F_aad5b7c305_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_aad5b7c305"
 tags: ["hallazgo", "rama/civil", "familia/entidad"]
@@ -31,8 +31,8 @@ El art. 34 del Código de los Niños y Adolescentes (Ley N.° 27337) conserva la
 > …ncia con la política nacional dictada por el PROMUDEH.
 
 ## Evidencia Lean
-- [PeLaw.Faults.F05.fault_F_aad5b7c305_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L75)
-- [PeLaw.Faults.F05.fault_F_aad5b7c305_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L76)
+- [PeLaw.Faults.F03.fault_F_aad5b7c305_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L75)
+- [PeLaw.Faults.F03.fault_F_aad5b7c305_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L76)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682689

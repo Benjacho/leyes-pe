@@ -436,7 +436,7 @@ CG_THEOREMS = {
         "PeLaw.Logic.pl00721_tima_gap_above_1m",
     ),
 }
-MAPA_PINNED = {"laws": 85, "articles": 11032, "inForce": 10391, "repealed": 641, "refsLive": 2817, "published": 93}
+MAPA_PINNED = {"laws": 85, "articles": 11032, "inForce": 10391, "repealed": 641, "refsLive": 2817, "published": 91}
 RAMA_SHORT = {
     "constitucional": "Constitucional",
     "civil": "Civil",
@@ -5019,7 +5019,7 @@ def build() -> tuple[str, str, dict]:
         "Bóveda normativa peruana en Markdown",
         vault_desc,
         "og.png",
-        "Visor web tipo Obsidian de leyes-pe con 243 archivos Markdown, ontologia.md, lexicon.md, grafo local y backlinks.",
+        "Visor web tipo Obsidian de leyes-pe con 241 archivos Markdown, ontologia.md, lexicon.md, grafo local y backlinks.",
     )
     vault_ld = _ld_script([{
         "@type": "WebPage",

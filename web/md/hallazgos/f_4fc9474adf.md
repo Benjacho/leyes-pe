@@ -9,7 +9,7 @@ origen: "auto"
 norma: "LEY-30057"
 articulo: "52"
 rama: "laboral"
-teoremas: ["PeLaw.Faults.F01.fault_F_4fc9474adf_ok", "PeLaw.Faults.F01.fault_F_4fc9474adf_holds"]
+teoremas: ["PeLaw.Faults.F05.fault_F_4fc9474adf_ok", "PeLaw.Faults.F05.fault_F_4fc9474adf_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_4fc9474adf"
 tags: ["hallazgo", "rama/laboral", "familia/entidad"]
@@ -31,8 +31,8 @@ El art. 52 de la Ley del Servicio Civil (Ley N.Â° 30057) conserva la denominaciÃ
 > 5) Miembros del Consejo Nacional de la Magistratura.
 
 ## Evidencia Lean
-- [PeLaw.Faults.F01.fault_F_4fc9474adf_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L94)
-- [PeLaw.Faults.F01.fault_F_4fc9474adf_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L95)
+- [PeLaw.Faults.F05.fault_F_4fc9474adf_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L89)
+- [PeLaw.Faults.F05.fault_F_4fc9474adf_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L90)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1081863

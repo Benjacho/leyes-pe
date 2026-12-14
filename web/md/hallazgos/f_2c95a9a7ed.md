@@ -9,7 +9,7 @@ origen: "auto"
 norma: "LEY-26487"
 articulo: "14"
 rama: "electoral"
-teoremas: ["PeLaw.Faults.F01.fault_F_2c95a9a7ed_ok", "PeLaw.Faults.F01.fault_F_2c95a9a7ed_holds"]
+teoremas: ["PeLaw.Faults.F05.fault_F_2c95a9a7ed_ok", "PeLaw.Faults.F05.fault_F_2c95a9a7ed_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_2c95a9a7ed"
 tags: ["hallazgo", "rama/electoral", "familia/entidad"]
@@ -30,8 +30,8 @@ El art. 14 de la Ley Orgánica de la ONPE (Ley N.° 26487) conserva la denominac
 > …e) Destitución por el Consejo Nacional de la Magistratura.
 
 ## Evidencia Lean
-- [PeLaw.Faults.F01.fault_F_2c95a9a7ed_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L59)
-- [PeLaw.Faults.F01.fault_F_2c95a9a7ed_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L60)
+- [PeLaw.Faults.F05.fault_F_2c95a9a7ed_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L54)
+- [PeLaw.Faults.F05.fault_F_2c95a9a7ed_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L55)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H767438

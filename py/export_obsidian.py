@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build the leyes-pe Obsidian vault release (Python stdlib only).
 
-One note per norm (85), one per published finding (93), one per verified
+One note per norm (85), one per published finding (91), one per verified
 Congress collision (17) and one per deep-reviewed bill (16), plus the MOCs,
 the shared vault manifest and a minimal .obsidian configuration.
 
 Every emission rule is enforced by `validate()` before the zip is written:
 
-  - exact counts: 85 norms, 11 032 article headings, 93 findings (the 43 held
+  - exact counts: 85 norms, 11 032 article headings, 91 findings (the 43 held
     signals never reach the vault), 17 collisions, 16 bills, <= 300 files
   - unique, sanitized `## Artículo <num>` headings
   - statutory text verbatim; only Lean-proven remisiones become wikilinks
@@ -63,14 +63,14 @@ EXPECTED = {
     "norms": 85,
     "articles": 11032,
     "ref_links": 2817,
-    "findings": 93,
+    "findings": 91,
     "held": 43,
     "collisions": 17,
     "bills": 16,
     "ramas": 15,
     "tc_notes": 13,
     "guide_notes": 2,
-    "files": 247,
+    "files": 245,
     "max_files": 300,
     "max_note_bytes": 4 * 1024 * 1024,
     "max_zip_bytes": 20 * 1024 * 1024,

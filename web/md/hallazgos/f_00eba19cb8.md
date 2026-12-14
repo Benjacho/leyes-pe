@@ -9,7 +9,7 @@ origen: "auto"
 norma: "OR-PIURA-H1459435"
 articulo: "6"
 rama: "descentralizacion"
-teoremas: ["PeLaw.Faults.F01.fault_F_00eba19cb8_ok", "PeLaw.Faults.F01.fault_F_00eba19cb8_holds"]
+teoremas: ["PeLaw.Faults.F05.fault_F_00eba19cb8_ok", "PeLaw.Faults.F05.fault_F_00eba19cb8_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_00eba19cb8"
 tags: ["hallazgo", "rama/descentralizacion", "familia/numeracion"]
@@ -28,8 +28,8 @@ tags: ["hallazgo", "rama/descentralizacion", "familia/numeracion"]
 El texto consolidado de la Ordenanza Regional N.° 555-2026/GRP-CR (Gobierno Regional de Piura) pasa del art. 6 al art. 8 sin que figure el art. 7.
 
 ## Evidencia Lean
-- [PeLaw.Faults.F01.fault_F_00eba19cb8_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L54)
-- [PeLaw.Faults.F01.fault_F_00eba19cb8_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F01.lean#L55)
+- [PeLaw.Faults.F05.fault_F_00eba19cb8_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L49)
+- [PeLaw.Faults.F05.fault_F_00eba19cb8_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L50)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1459435

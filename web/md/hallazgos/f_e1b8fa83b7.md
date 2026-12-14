@@ -9,7 +9,7 @@ origen: "auto"
 norma: "LEY-27337"
 articulo: "38"
 rama: "civil"
-teoremas: ["PeLaw.Faults.F02.fault_F_e1b8fa83b7_ok", "PeLaw.Faults.F02.fault_F_e1b8fa83b7_holds"]
+teoremas: ["PeLaw.Faults.F00.fault_F_e1b8fa83b7_ok", "PeLaw.Faults.F00.fault_F_e1b8fa83b7_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_e1b8fa83b7"
 tags: ["hallazgo", "rama/civil", "familia/entidad"]
@@ -31,8 +31,8 @@ El art. 38 del Código de los Niños y Adolescentes (Ley N.° 27337) conserva la
 > …s procedimientos policiales y judiciales. El PROMUDEH promueve y establece programas preventivos d…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F02.fault_F_e1b8fa83b7_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L80)
-- [PeLaw.Faults.F02.fault_F_e1b8fa83b7_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L81)
+- [PeLaw.Faults.F00.fault_F_e1b8fa83b7_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L80)
+- [PeLaw.Faults.F00.fault_F_e1b8fa83b7_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L81)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H682689

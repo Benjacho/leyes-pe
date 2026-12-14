@@ -9,7 +9,7 @@ origen: "auto"
 norma: "LEY-32069"
 articulo: "93"
 rama: "contratacion"
-teoremas: ["PeLaw.Faults.F02.fault_F_ffb0e09f06_ok", "PeLaw.Faults.F02.fault_F_ffb0e09f06_holds"]
+teoremas: ["PeLaw.Faults.F00.fault_F_ffb0e09f06_ok", "PeLaw.Faults.F00.fault_F_ffb0e09f06_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_ffb0e09f06"
 tags: ["hallazgo", "rama/contratacion", "familia/derogada"]
@@ -35,8 +35,8 @@ El art. 93 de la Ley General de Contrataciones Públicas (Ley N.° 32069) sigue 
 - La remisión queda como texto y no se enlaza: no se pudo probar en Lean 4 contra el corpus (artículo inexistente o derogado en el SPIJ).
 
 ## Evidencia Lean
-- [PeLaw.Faults.F02.fault_F_ffb0e09f06_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L115)
-- [PeLaw.Faults.F02.fault_F_ffb0e09f06_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F02.lean#L116)
+- [PeLaw.Faults.F00.fault_F_ffb0e09f06_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L115)
+- [PeLaw.Faults.F00.fault_F_ffb0e09f06_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F00.lean#L116)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1379381

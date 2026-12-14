@@ -9,7 +9,7 @@ origen: "auto"
 norma: "LEY-28611"
 articulo: "33"
 rama: "ambiental"
-teoremas: ["PeLaw.Faults.F05.fault_F_d84c4c0a5d_ok", "PeLaw.Faults.F05.fault_F_d84c4c0a5d_holds"]
+teoremas: ["PeLaw.Faults.F03.fault_F_d84c4c0a5d_ok", "PeLaw.Faults.F03.fault_F_d84c4c0a5d_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_d84c4c0a5d"
 tags: ["hallazgo", "rama/ambiental", "familia/entidad"]
@@ -31,8 +31,8 @@ El art. 33 de la Ley General del Ambiente (Ley N.° 28611) conserva la denominac
 > D. CONSEJO DIRECTIVO N° 004-2007-CONAM-CD (Aprueban propuesta de Límites Máximos Pe…
 
 ## Evidencia Lean
-- [PeLaw.Faults.F05.fault_F_d84c4c0a5d_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L85)
-- [PeLaw.Faults.F05.fault_F_d84c4c0a5d_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L86)
+- [PeLaw.Faults.F03.fault_F_d84c4c0a5d_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L85)
+- [PeLaw.Faults.F03.fault_F_d84c4c0a5d_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L86)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H901891

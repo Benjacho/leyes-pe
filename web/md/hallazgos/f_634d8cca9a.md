@@ -9,7 +9,7 @@ origen: "auto"
 norma: "DS-021-2019-JUS"
 articulo: "29"
 rama: "administrativo"
-teoremas: ["PeLaw.Faults.F05.fault_F_634d8cca9a_ok", "PeLaw.Faults.F05.fault_F_634d8cca9a_holds"]
+teoremas: ["PeLaw.Faults.F03.fault_F_634d8cca9a_ok", "PeLaw.Faults.F03.fault_F_634d8cca9a_holds"]
 snapshot: "2026-12-10"
 url: "https://leyes-pe.crafter.ing/#h-F_634d8cca9a"
 tags: ["hallazgo", "rama/administrativo", "familia/entidad"]
@@ -30,8 +30,8 @@ El art. 29 del TUO de la Ley de Transparencia (D.S. N.° 021-2019-JUS) conserva 
 > …Supervisor de las Contrataciones del Estado (OSCE)
 
 ## Evidencia Lean
-- [PeLaw.Faults.F05.fault_F_634d8cca9a_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L50)
-- [PeLaw.Faults.F05.fault_F_634d8cca9a_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F05.lean#L51)
+- [PeLaw.Faults.F03.fault_F_634d8cca9a_ok](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L50)
+- [PeLaw.Faults.F03.fault_F_634d8cca9a_holds](https://github.com/crafter-research/leyes-pe/blob/v0.5.0/lean/PeLaw/Faults/F03.lean#L51)
 
 ## Fuentes oficiales
 - SPIJ: https://spij.minjus.gob.pe/spij-ext-web/#/detallenorma/H1250134

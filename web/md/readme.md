@@ -13,12 +13,12 @@ Texto consolidado del Estado peruano, tomado del SPIJ (MINJUSDH) y congelado en 
 - Normas: 85 (82 vigentes, 3 derogadas)
 - Artículos: 11,032 (10,391 vigentes, 641 derogados)
 - Remisiones probadas en Lean 4: 2,817
-- Hallazgos publicados: 93
+- Hallazgos publicados: 91
 - Señales retenidas y excluidas: 43
 - Choques verificados del Congreso: 17
 - Proyectos con lectura profunda: 16
 - Ramas: 15
-- Archivos del vault (incluido este README y el manifiesto): 247
+- Archivos del vault (incluido este README y el manifiesto): 245
 
 ## Cómo navegar
 - [00 Inicio](/md/index.md) es el mapa de mapas: ramas, choques del Congreso y proyectos.

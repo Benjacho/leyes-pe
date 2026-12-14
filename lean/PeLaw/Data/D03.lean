@@ -671,7 +671,7 @@ def law_RM_010_93_JUS : Law := {
     ⟨"645", Status.inForce, []⟩,
     ⟨"646", Status.inForce, []⟩,
     ⟨"647", Status.inForce, []⟩,
-    ⟨"647", Status.inForce, []⟩,
+    ⟨"647-A", Status.inForce, []⟩,
     ⟨"648", Status.inForce, []⟩,
     ⟨"649", Status.inForce, []⟩,
     ⟨"650", Status.inForce, []⟩,
